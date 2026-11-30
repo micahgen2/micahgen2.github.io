@@ -1375,13 +1375,7 @@
     .timeline-item p { font-size: 0.92rem; }
 
     /* Homelab rack */
-    .status-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.25rem; padding: 0.75rem 1rem; background: rgba(16, 185, 129, 0.07); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.82rem; }
-    .status-panel[hidden] { display: none; }
-    .status-panel.offline { background: rgba(248, 113, 113, 0.07); border-color: rgba(248, 113, 113, 0.3); }
-    .status-panel.offline .status-pill { background: rgba(248, 113, 113, 0.1); border-color: rgba(248, 113, 113, 0.3); color: #f87171; }
-    .status-panel.offline .status-dot { background-color: #f87171; box-shadow: 0 0 8px #f87171; animation: none; }
-    .status-note { color: var(--text-dim); font-size: 0.78rem; }
-    .rack-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; align-items: start; }
+        .rack-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; align-items: start; }
     .rack { background: #070a12; border: 1px solid var(--border-medium); border-radius: var(--radius-md); padding: 0.75rem; display: flex; flex-direction: column; gap: 0.6rem; }
     .rack-unit { display: flex; align-items: center; gap: 0.75rem; width: 100%; text-align: left; background: #0d1322; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.7rem 0.9rem; color: var(--text-main); font-family: var(--font-mono); cursor: pointer; transition: border-color 0.2s, background 0.2s; }
     .rack-unit:hover, .rack-unit[aria-pressed="true"] { border-color: var(--border-accent); background: var(--accent-glow); }
@@ -2294,15 +2288,7 @@
             </div>
           </div>
 
-          <!-- Live status panel: hidden until STATUS_ENDPOINT (bottom of page) is set
-               to a public HTTPS URL. A successful fetch shows the live uptime; a
-               failed fetch shows "pc offline" instead. No fake status is ever shown. -->
-          <div class="status-panel" id="status-panel" hidden>
-            <span class="status-pill"><span class="status-dot"></span><span id="live-uptime-text">fetching live status…</span></span>
-            <span class="status-note" id="live-host-text"></span>
-          </div>
-
-          <div class="rack-wrap">
+                    <div class="rack-wrap">
             <div class="rack" role="list" aria-label="Homelab rack">
               <button type="button" class="rack-unit" role="listitem" data-unit="ryzen" data-service="" aria-pressed="true">
                 <span class="rack-leds" aria-hidden="true"><span class="led"></span><span class="led led-amber"></span></span>
@@ -2840,98 +2826,6 @@
         .catch(function (err) {
           console.warn('Live GitHub stats unavailable, keeping static values.', err);
         });
-    })();
-
-    // =========================================================================
-    // LIVE STATUS — Micah's own PC uptime + service checks (optional)
-    // STATUS_ENDPOINT: public HTTPS URL of the uptime endpoint (no trailing
-    // slash, no /uptime path), e.g. "https://uptime.yourdomain.net".
-    // Leave it "" (disabled) until the endpoint is running on Micah's PC and
-    // exposed over HTTPS (Tailscale Funnel, Cloudflare Tunnel or Caddy —
-    // README in workspace/your_files/uptime-endpoint/). When disabled or
-    // unreachable, the site silently shows the static homelab list with no
-    // live data. No fake status is ever shown. The number is the PC's
-    // uptime, not the homelab server's.
-    // To add a status source later (e.g. Uptime Kuma), point STATUS_ENDPOINT
-    // at any service that answers GET /uptime with the same JSON shape.
-    // =========================================================================
-    const STATUS_ENDPOINT = 'https://desktop-7kb5q81.tail23e5cd.ts.net';
-
-    // --- PURE STATUS LOGIC (no DOM access; unit-tested in Node) ---
-    function renderLiveStatus(data) {
-      const uptime = (data && data.uptime) ? String(data.uptime) : null;
-      const host = (data && data.hostname) ? String(data.hostname) : '';
-      const os = (data && data.os) ? String(data.os) : '';
-      const osRel = (data && data.os_release) ? String(data.os_release) : '';
-      const label = uptime ? ('pc uptime: ' + uptime) : null;
-      const sub = [host, os, osRel].filter(Boolean).join(' · ');
-      const services = Array.isArray(data && data.services) ? data.services.map(function (svc) {
-        return { name: String(svc.name || ''), status: svc.status === 'up' ? 'up' : 'down', latency_ms: (typeof svc.latency_ms === 'number') ? svc.latency_ms : null };
-      }) : [];
-      return { label: label, sub: sub, services: services };
-    }
-    function renderOfflineStatus(lastSeen) {
-      // lastSeen: {at: ms epoch, uptime: string} | null — from localStorage.
-      const label = 'pc offline';
-      let sub = 'endpoint unreachable — pc is off, asleep, or the tunnel is down';
-      if (lastSeen && typeof lastSeen.at === 'number') {
-        const d = new Date(lastSeen.at);
-        if (!isNaN(d.getTime())) {
-          sub = 'last seen ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + (lastSeen.uptime ? ' · was ' + String(lastSeen.uptime) : '');
-        }
-      }
-      return { label: label, sub: sub };
-    }
-    // --- END PURE STATUS LOGIC ---
-
-    (function fetchLiveStatus() {
-      if (!STATUS_ENDPOINT) return;
-      const base = STATUS_ENDPOINT.endsWith('/') ? STATUS_ENDPOINT.slice(0, -1) : STATUS_ENDPOINT;
-      const panel = document.getElementById('status-panel');
-      const uptimeText = document.getElementById('live-uptime-text');
-      const hostText = document.getElementById('live-host-text');
-      function showOffline() {
-        let lastSeen = null;
-        try { lastSeen = JSON.parse(window.localStorage.getItem('liveStatusLastSeen') || 'null'); } catch (e) { lastSeen = null; }
-        const off = renderOfflineStatus(lastSeen);
-        if (!panel || !uptimeText) return;
-        uptimeText.textContent = off.label;
-        if (hostText) hostText.textContent = off.sub;
-        panel.classList.add('offline');
-        panel.hidden = false;
-      }
-      function storeLastSeen(data) {
-        try {
-          window.localStorage.setItem('liveStatusLastSeen', JSON.stringify({ at: Date.now(), uptime: data.uptime || null }));
-        } catch (e) { /* storage unavailable (private mode) — offline note just won't have a last-seen time */ }
-      }
-      let timeoutId = null;
-      const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-      if (controller) timeoutId = setTimeout(function () { controller.abort(); }, 5000);
-      fetch(base + '/uptime', controller ? { signal: controller.signal } : undefined)
-        .then(function (res) { if (!res.ok) throw new Error('status ' + res.status); return res.json(); })
-        .then(function (data) {
-          if (timeoutId) clearTimeout(timeoutId);
-          if (!data || data.status !== 'ok') { showOffline(); return; }
-          const live = renderLiveStatus(data);
-          if (!live.label) { showOffline(); return; }
-          storeLastSeen(data);
-          if (!panel || !uptimeText) return;
-          uptimeText.textContent = live.label;
-          if (hostText) hostText.textContent = live.sub;
-          panel.hidden = false;
-          live.services.forEach(function (svc) {
-            document.querySelectorAll('.rack-unit').forEach(function (unit) {
-              if ((unit.getAttribute('data-service') || '') === svc.name) {
-                const slot = unit.querySelector('.rack-status');
-                if (slot) {
-                  slot.innerHTML = '<span class="' + svc.status + '">● ' + svc.status + (svc.latency_ms !== null ? ' · ' + svc.latency_ms + 'ms' : '') + '</span>';
-                }
-              }
-            });
-          });
-        })
-        .catch(function (err) { if (timeoutId) clearTimeout(timeoutId); console.warn('Live status unavailable, showing offline state.', err); showOffline(); });
     })();
 
     // =========================================================================
