@@ -1475,8 +1475,9 @@
     .to-top:hover { background: rgba(var(--accent-rgb), 0.16); }
 
     /* Command palette */
-    .palette-overlay { position: fixed; inset: 0; z-index: 300; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding: 14vh 1rem 1rem; }
+    .palette-overlay { position: fixed; inset: 0; z-index: 300; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: none; align-items: flex-start; justify-content: center; padding: 14vh 1rem 1rem; }
     .palette-overlay[hidden] { display: none; }
+    .palette-overlay.open { display: flex; }
     .palette { width: 100%; max-width: 560px; background: var(--bg-surface-elevated); border: 1px solid var(--border-medium); border-radius: var(--radius-md); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6); overflow: hidden; }
     .palette-input-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-subtle); }
     .palette-input-row > span { color: var(--accent); font-family: var(--font-mono); font-size: 1.1rem; }
@@ -3335,6 +3336,7 @@
       if (!overlay || !input) return;
       input.value = '';
       overlay.hidden = false;
+      overlay.classList.add('open');
       paletteOpen = true;
       renderPalette('');
       input.focus();
@@ -3343,6 +3345,7 @@
       const overlay = document.getElementById('palette-overlay');
       if (!overlay) return;
       overlay.hidden = true;
+      overlay.classList.remove('open');
       paletteOpen = false;
     }
     function buildPaletteItems() {
