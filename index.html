@@ -16,12 +16,12 @@
        push binary files, so upload og-image.png to the repo root once (GitHub web
        UI drag-and-drop) and this tag starts working. og-image.svg is in the repo
        as a vector version in the meantime. -->
-  <meta property="og:image" content="https://micahgen2.github.io/og-image.png" />
+  <meta property="og:image" content="https://desktop-tbmlhbe.tail23e5cd.ts.net/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Micah Gentry — dev // sysadmin // builder" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://micahgen2.github.io/og-image.png" />
+  <meta name="twitter:image" content="https://desktop-tbmlhbe.tail23e5cd.ts.net/og.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -1375,7 +1375,14 @@
     .timeline-item p { font-size: 0.92rem; }
 
     /* Homelab rack */
-        .rack-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; align-items: start; }
+    .botlog-panel { display: block; }
+    .botlog-panel[hidden] { display: none; }
+    .botlog-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+    .botlog-list { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+    .botlog-list li { display: flex; justify-content: space-between; gap: 1rem; }
+    .botlog-list .botlog-when { color: var(--text-dim); white-space: nowrap; }
+    .botlog-summary { color: var(--text-dim); font-size: 0.78rem; }
+    .rack-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; align-items: start; }
     .rack { background: #070a12; border: 1px solid var(--border-medium); border-radius: var(--radius-md); padding: 0.75rem; display: flex; flex-direction: column; gap: 0.6rem; }
     .rack-unit { display: flex; align-items: center; gap: 0.75rem; width: 100%; text-align: left; background: #0d1322; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.7rem 0.9rem; color: var(--text-main); font-family: var(--font-mono); cursor: pointer; transition: border-color 0.2s, background 0.2s; }
     .rack-unit:hover, .rack-unit[aria-pressed="true"] { border-color: var(--border-accent); background: var(--accent-glow); }
@@ -2288,6 +2295,17 @@
             </div>
           </div>
 
+          <!-- Recent crawlers panel: hidden until BOTLOG_ENDPOINT (bottom of
+               page) is set to a public HTTPS URL and /bots returns real
+               visits. A failed fetch leaves it hidden — no fake data. -->
+          <div class="botlog-panel" id="botlog-panel" hidden>
+            <div class="botlog-head">
+              <span class="status-pill"><span class="status-dot"></span><span id="botlog-title">recent crawlers…</span></span>
+              <span class="botlog-summary" id="botlog-summary"></span>
+            </div>
+            <ul class="botlog-list" id="botlog-list"></ul>
+          </div>
+
                     <div class="rack-wrap">
             <div class="rack" role="list" aria-label="Homelab rack">
               <button type="button" class="rack-unit" role="listitem" data-unit="ryzen" data-service="" aria-pressed="true">
@@ -2829,8 +2847,86 @@
     })();
 
     // =========================================================================
-    // HERO TAGLINE TYPING EFFECT
+    // BOT LOGGER — recent crawlers on this site (optional)
+    // BOTLOG_ENDPOINT: public HTTPS URL of the primary botlog server (no
+    // trailing slash), e.g. "https://oracle-vm.tail23e5cd.ts.net". This is
+    // the Linux box — always on. Same hosting as the old uptime endpoint:
+    // python botlog.py + Tailscale Funnel. Leave it "" (disabled) until
+    // the endpoint is running — the beacon and the panel both no-op when
+    // it is empty.
+    // BOTLOG_ENDPOINT_FALLBACK: the Windows PC's funnel URL, e.g.
+    // "https://my-pc.tail23e5cd.ts.net". The crawlers panel falls back to
+    // it when the primary is down. The beacon and og:image only ever hit
+    // the primary — leave the fallback "" if the Windows box isn't running
+    // the logger.
+    // See workspace/your_files/bot-logger/README.md. The JS beacon only
+    // sees crawlers that run JavaScript (Googlebot, Bingbot, Applebot);
+    // link-preview fetchers (Twitterbot etc.) are caught by /og.png,
+    // which is why og:image points at the endpoint (Step 2 below).
     // =========================================================================
+    const BOTLOG_ENDPOINT = 'https://desktop-tbmlhbe.tail23e5cd.ts.net';
+    const BOTLOG_ENDPOINT_FALLBACK = '';
+
+    // --- Bot beacon: one fire-and-forget POST per page load. The payload
+    // is sent as text/plain on purpose — that keeps it a CORS "simple"
+    // request, so no preflight can drop the beacon. The server reads the
+    // user-agent from the header; the body only carries path + referrer.
+    // Best-effort: any failure is swallowed, the page never notices.
+    // Fires at the primary only — sendBeacon can't report failure, so
+    // there is no fallback here.
+    (function sendBotBeacon() {
+      if (!BOTLOG_ENDPOINT) return;
+      const base = BOTLOG_ENDPOINT.endsWith('/') ? BOTLOG_ENDPOINT.slice(0, -1) : BOTLOG_ENDPOINT;
+      try {
+        const payload = JSON.stringify({ path: window.location.pathname, ref: document.referrer || '' });
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(base + '/beacon', new Blob([payload], { type: 'text/plain' }));
+        } else {
+          fetch(base + '/beacon', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: payload, keepalive: true }).catch(function () {});
+        }
+      } catch (e) { /* beacon is best-effort */ }
+    })();
+
+    // --- Recent crawlers panel: fetches '/bots' from the primary, and
+    // falls back to the Windows endpoint when the primary is down or has
+    // no visits yet. Renders the last 8 bot visits. Stays hidden when
+    // both are down or empty — no fake data.
+    (function fetchBotLog() {
+      const bases = [BOTLOG_ENDPOINT, BOTLOG_ENDPOINT_FALLBACK].map(function (u) { return (u || '').replace(/\/$/, ''); }).filter(Boolean);
+      if (!bases.length) return;
+      const panel = document.getElementById('botlog-panel');
+      const title = document.getElementById('botlog-title');
+      const summary = document.getElementById('botlog-summary');
+      const list = document.getElementById('botlog-list');
+      if (!panel || !list) return;
+      function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+      function when(ts) { try { const d = new Date(ts); return d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
+      function render(data) {
+        if (title) title.textContent = 'recent crawlers · ' + data.total_bot_visits + ' logged';
+        if (summary && data.summary) {
+          summary.textContent = Object.keys(data.summary).slice(0, 4).map(function (n) { return n + ' ×' + data.summary[n].count; }).join(' · ');
+        }
+        list.innerHTML = data.visits.map(function (v) {
+          return '<li><span>' + esc(v.bot || 'unknown') + (v.verified === false ? ' (unverified)' : '') + ' · ' + esc(v.path || '/') + '</span><span class="botlog-when">' + esc(when(v.ts)) + '</span></li>';
+        }).join('');
+        panel.hidden = false;
+      }
+      function tryBase(i) {
+        if (i >= bases.length) return; // both down — panel stays hidden
+        let timeoutId = null;
+        const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        if (controller) timeoutId = setTimeout(function () { controller.abort(); }, 5000);
+        fetch(bases[i] + '/bots?n=8', controller ? { signal: controller.signal } : undefined)
+          .then(function (res) { if (!res.ok) throw new Error('status ' + res.status); return res.json(); })
+          .then(function (data) {
+            if (timeoutId) clearTimeout(timeoutId);
+            if (!data || data.status !== 'ok' || !data.visits || !data.visits.length) { tryBase(i + 1); return; }
+            render(data);
+          })
+          .catch(function () { if (timeoutId) clearTimeout(timeoutId); tryBase(i + 1); });
+      }
+      tryBase(0);
+    })();
     (function typeRoles() {
       const el = document.getElementById('role-typer');
       if (!el) return;
