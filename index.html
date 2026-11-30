@@ -1441,11 +1441,61 @@
       .file-tree.open { transform: translateX(0); }
       .tree-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 110; }
     }
+
+    /* Professional polish — scroll progress, palette, filters, to-top */
+    ::selection { background: rgba(var(--accent-rgb), 0.35); color: var(--text-bright); }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: rgba(var(--accent-rgb), 0.35); border-radius: 999px; border: 2px solid var(--bg-base); }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(var(--accent-rgb), 0.55); }
+
+    #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 200; background: var(--accent-gradient); box-shadow: 0 0 12px var(--accent-glow-strong); }
+
+    .navbar.scrolled { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); background: rgba(14, 20, 35, 0.92); }
+
+    .palette-btn { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-sm); padding: 0.35rem 0.6rem; cursor: pointer; }
+    .palette-btn:hover { color: var(--text-main); border-color: var(--border-accent); }
+
+    /* Filter chips (projects) + repo search */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.25rem; }
+    .filter-chip { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 999px; padding: 0.4rem 0.85rem; cursor: pointer; transition: color 0.2s, border-color 0.2s, background 0.2s; }
+    .filter-chip:hover { color: var(--text-main); border-color: var(--border-accent); }
+    .filter-chip.active { color: var(--text-bright); background: rgba(var(--accent-rgb), 0.16); border-color: var(--border-accent); }
+    .repo-search { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin: 0 0 1.25rem; }
+    .repo-search input { flex: 1; min-width: 220px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-main); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 0.6rem 0.9rem; outline: none; }
+    .repo-search input:focus { border-color: var(--border-accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .repo-count { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim); }
+    .project-card.is-hidden { display: none; }
+    .project-card { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+    .project-card:hover { transform: translateY(-4px); border-color: var(--border-accent); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+
+    /* Back to top */
+    .to-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 90; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-accent); background: var(--bg-surface-elevated); color: var(--accent); font-size: 1.1rem; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity 0.25s ease, transform 0.25s ease; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+    .to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .to-top:hover { background: rgba(var(--accent-rgb), 0.16); }
+
+    /* Command palette */
+    .palette-overlay { position: fixed; inset: 0; z-index: 300; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding: 14vh 1rem 1rem; }
+    .palette { width: 100%; max-width: 560px; background: var(--bg-surface-elevated); border: 1px solid var(--border-medium); border-radius: var(--radius-md); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6); overflow: hidden; }
+    .palette-input-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-subtle); }
+    .palette-input-row > span { color: var(--accent); font-family: var(--font-mono); font-size: 1.1rem; }
+    .palette-input-row input { flex: 1; background: transparent; border: none; outline: none; color: var(--text-main); font-family: var(--font-body); font-size: 1rem; }
+    .palette-input-row kbd, .palette-footer kbd { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-bottom-width: 2px; border-radius: 5px; padding: 0.1rem 0.35rem; }
+    .palette-list { list-style: none; margin: 0; padding: 0.4rem; max-height: 320px; overflow-y: auto; }
+    .palette-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.7rem; border-radius: var(--radius-sm); cursor: pointer; color: var(--text-main); }
+    .palette-item.selected { background: rgba(var(--accent-rgb), 0.14); }
+    .palette-item .palette-icon { color: var(--accent); font-family: var(--font-mono); width: 1.25rem; text-align: center; flex-shrink: 0; }
+    .palette-item .palette-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .palette-item .palette-kind { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim); flex-shrink: 0; }
+    .palette-empty { padding: 1rem; text-align: center; color: var(--text-dim); font-size: 0.9rem; }
+    .palette-footer { display: flex; gap: 1rem; padding: 0.6rem 1rem; border-top: 1px solid var(--border-subtle); color: var(--text-dim); font-size: 0.75rem; }
+    @media (prefers-reduced-motion: reduce) { .project-card { transition: none; } .to-top { transition: none; } }
   </style>
   <noscript><style>#boot-screen { display: none; } .reveal { opacity: 1 !important; transform: none !important; } #hero-net { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to content</a>
+  <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Boot sequence overlay (JS fills the lines, ~1s, click / any key skips) -->
   <div id="boot-screen" aria-hidden="true"><pre id="boot-lines"></pre><div class="boot-skip">press any key or click to skip</div></div>
@@ -1521,6 +1571,7 @@
             </div>
           </div>
           <button id="crt-toggle" class="crt-toggle" aria-pressed="false" title="CRT mode — scanlines + glow">CRT</button>
+          <button id="palette-btn" class="palette-btn" title="Command palette — Ctrl+K" aria-label="Open command palette">⌘K</button>
         </div>
       </nav>
     </header>
@@ -1764,9 +1815,17 @@
           <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">featured_repos</span>
         </div>
 
+        <div class="filter-row" id="project-filters" role="group" aria-label="Filter projects">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="game">🎮 Game</button>
+          <button class="filter-chip" data-filter="infra">🖥️ Infra</button>
+          <button class="filter-chip" data-filter="tooling">⚡ Tooling</button>
+          <button class="filter-chip" data-filter="env">🛡️ Environment</button>
+        </div>
+
         <div class="project-grid project-grid--two">
           <!-- Project 1: Game Dev -->
-          <article class="project-card">
+          <article class="project-card" data-cat="game">
             <div>
               <div class="project-header">
                 <span class="project-badge active">🎮 Game Engine</span>
@@ -1796,7 +1855,7 @@
           </article>
 
           <!-- Project 2: Home Server & Storage -->
-          <article class="project-card">
+          <article class="project-card" data-cat="infra">
             <div>
               <div class="project-header">
                 <span class="project-badge homelab">🖥️ Infrastructure</span>
@@ -1826,7 +1885,7 @@
           </article>
 
           <!-- Project 3: Automation & Utilities -->
-          <article class="project-card">
+          <article class="project-card" data-cat="tooling">
             <div>
               <div class="project-header">
                 <span class="project-badge utility">⚡ Tooling</span>
@@ -1857,7 +1916,7 @@
           </article>
 
           <!-- Project 4: Dotfiles & Environment -->
-          <article class="project-card">
+          <article class="project-card" data-cat="env">
             <div>
               <div class="project-header">
                 <span class="project-badge active">🛡️ Environment</span>
@@ -1953,6 +2012,11 @@
           <img src="https://github-readme-activity-graph.vercel.app/graph?username=micahgen2&theme=github-dark&hide_border=true" alt="Micah's GitHub contribution graph" loading="lazy" onerror="this.style.display='none'" />
           <figcaption>contributions on GitHub — <a href="https://github.com/micahgen2" target="_blank" rel="noopener noreferrer">github.com/micahgen2</a></figcaption>
         </figure>
+
+        <div class="repo-search">
+          <input id="repo-search" type="search" placeholder="filter repos — try python, terminal, swift…" aria-label="Filter repositories" />
+          <span class="repo-count" id="repo-count"></span>
+        </div>
 
         <div class="project-grid">
           <article class="project-card">
@@ -2503,12 +2567,28 @@
     <footer>
       <div class="footer-cat" title="the portal cat approves" aria-hidden="true"><svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="3" height="3" fill="#232f4a" /><rect x="33" y="0" width="3" height="3" fill="#232f4a" /><rect x="0" y="3" width="3" height="3" fill="#232f4a" /><rect x="3" y="3" width="3" height="3" fill="#232f4a" /><rect x="30" y="3" width="3" height="3" fill="#232f4a" /><rect x="33" y="3" width="3" height="3" fill="#232f4a" /><rect x="0" y="6" width="3" height="3" fill="#232f4a" /><rect x="3" y="6" width="3" height="3" fill="#232f4a" /><rect x="6" y="6" width="3" height="3" fill="#232f4a" /><rect x="9" y="6" width="3" height="3" fill="#232f4a" /><rect x="12" y="6" width="3" height="3" fill="#232f4a" /><rect x="15" y="6" width="3" height="3" fill="#232f4a" /><rect x="18" y="6" width="3" height="3" fill="#232f4a" /><rect x="21" y="6" width="3" height="3" fill="#232f4a" /><rect x="24" y="6" width="3" height="3" fill="#232f4a" /><rect x="27" y="6" width="3" height="3" fill="#232f4a" /><rect x="30" y="6" width="3" height="3" fill="#232f4a" /><rect x="33" y="6" width="3" height="3" fill="#232f4a" /><rect x="0" y="9" width="3" height="3" fill="#232f4a" /><rect x="3" y="9" width="3" height="3" fill="#232f4a" /><rect x="6" y="9" width="3" height="3" fill="#232f4a" /><rect x="9" y="9" width="3" height="3" fill="#232f4a" /><rect x="12" y="9" width="3" height="3" fill="#232f4a" /><rect x="15" y="9" width="3" height="3" fill="#232f4a" /><rect x="18" y="9" width="3" height="3" fill="#232f4a" /><rect x="21" y="9" width="3" height="3" fill="#232f4a" /><rect x="24" y="9" width="3" height="3" fill="#232f4a" /><rect x="27" y="9" width="3" height="3" fill="#232f4a" /><rect x="30" y="9" width="3" height="3" fill="#232f4a" /><rect x="33" y="9" width="3" height="3" fill="#232f4a" /><rect x="0" y="12" width="3" height="3" fill="#232f4a" /><rect x="3" y="12" width="3" height="3" fill="#232f4a" /><rect x="6" y="12" width="3" height="3" fill="#232f4a" /><rect x="9" y="12" width="3" height="3" fill="#232f4a" /><rect x="12" y="12" width="3" height="3" fill="#232f4a" /><rect x="15" y="12" width="3" height="3" fill="#232f4a" /><rect x="18" y="12" width="3" height="3" fill="#232f4a" /><rect x="21" y="12" width="3" height="3" fill="#232f4a" /><rect x="24" y="12" width="3" height="3" fill="#232f4a" /><rect x="27" y="12" width="3" height="3" fill="#232f4a" /><rect x="30" y="12" width="3" height="3" fill="#232f4a" /><rect x="33" y="12" width="3" height="3" fill="#232f4a" /><rect x="0" y="15" width="3" height="3" fill="#232f4a" /><rect x="3" y="15" width="3" height="3" fill="#232f4a" /><rect x="6" y="15" width="3" height="3" fill="#232f4a" /><rect x="9" y="15" width="3" height="3" fill="#232f4a" /><rect x="12" y="15" width="3" height="3" fill="#232f4a" /><rect x="15" y="15" width="3" height="3" fill="#232f4a" /><rect x="18" y="15" width="3" height="3" fill="#232f4a" /><rect x="21" y="15" width="3" height="3" fill="#232f4a" /><rect x="24" y="15" width="3" height="3" fill="#232f4a" /><rect x="27" y="15" width="3" height="3" fill="#232f4a" /><rect x="30" y="15" width="3" height="3" fill="#232f4a" /><rect x="33" y="15" width="3" height="3" fill="#232f4a" /><rect x="3" y="18" width="3" height="3" fill="#232f4a" /><rect x="6" y="18" width="3" height="3" fill="#232f4a" /><rect x="9" y="18" width="3" height="3" fill="#232f4a" /><rect x="12" y="18" width="3" height="3" fill="#232f4a" /><rect x="15" y="18" width="3" height="3" fill="#232f4a" /><rect x="18" y="18" width="3" height="3" fill="#232f4a" /><rect x="21" y="18" width="3" height="3" fill="#232f4a" /><rect x="24" y="18" width="3" height="3" fill="#232f4a" /><rect x="27" y="18" width="3" height="3" fill="#232f4a" /><rect x="30" y="18" width="3" height="3" fill="#232f4a" /><rect x="3" y="21" width="3" height="3" fill="#232f4a" /><rect x="6" y="21" width="3" height="3" fill="#232f4a" /><rect x="9" y="21" width="3" height="3" fill="#232f4a" /><rect x="12" y="21" width="3" height="3" fill="#232f4a" /><rect x="15" y="21" width="3" height="3" fill="#232f4a" /><rect x="18" y="21" width="3" height="3" fill="#232f4a" /><rect x="21" y="21" width="3" height="3" fill="#232f4a" /><rect x="24" y="21" width="3" height="3" fill="#232f4a" /><rect x="27" y="21" width="3" height="3" fill="#232f4a" /><rect x="30" y="21" width="3" height="3" fill="#232f4a" /><rect x="3" y="24" width="3" height="3" fill="#232f4a" /><rect x="6" y="24" width="3" height="3" fill="#232f4a" /><rect x="9" y="24" width="3" height="3" fill="#232f4a" /><rect x="12" y="24" width="3" height="3" fill="#232f4a" /><rect x="15" y="24" width="3" height="3" fill="#232f4a" /><rect x="18" y="24" width="3" height="3" fill="#232f4a" /><rect x="21" y="24" width="3" height="3" fill="#232f4a" /><rect x="24" y="24" width="3" height="3" fill="#232f4a" /><rect x="27" y="24" width="3" height="3" fill="#232f4a" /><rect x="30" y="24" width="3" height="3" fill="#232f4a" /><rect x="6" y="27" width="3" height="3" fill="#232f4a" /><rect x="9" y="27" width="3" height="3" fill="#232f4a" /><rect x="12" y="27" width="3" height="3" fill="#232f4a" /><rect x="15" y="27" width="3" height="3" fill="#232f4a" /><rect x="18" y="27" width="3" height="3" fill="#232f4a" /><rect x="21" y="27" width="3" height="3" fill="#232f4a" /><rect x="24" y="27" width="3" height="3" fill="#232f4a" /><rect x="27" y="27" width="3" height="3" fill="#232f4a" /><rect x="3" y="30" width="3" height="3" fill="#232f4a" /><rect x="6" y="30" width="3" height="3" fill="#232f4a" /><rect x="9" y="30" width="3" height="3" fill="#232f4a" /><rect x="12" y="30" width="3" height="3" fill="#232f4a" /><rect x="15" y="30" width="3" height="3" fill="#232f4a" /><rect x="18" y="30" width="3" height="3" fill="#232f4a" /><rect x="21" y="30" width="3" height="3" fill="#232f4a" /><rect x="24" y="30" width="3" height="3" fill="#232f4a" /><rect x="27" y="30" width="3" height="3" fill="#232f4a" /><rect x="30" y="30" width="3" height="3" fill="#232f4a" /><rect x="6" y="33" width="3" height="3" fill="#232f4a" /><rect x="9" y="33" width="3" height="3" fill="#232f4a" /><rect x="12" y="33" width="3" height="3" fill="#232f4a" /><rect x="15" y="33" width="3" height="3" fill="#232f4a" /><rect x="18" y="33" width="3" height="3" fill="#232f4a" /><rect x="21" y="33" width="3" height="3" fill="#232f4a" /><rect x="24" y="33" width="3" height="3" fill="#232f4a" /><rect x="27" y="33" width="3" height="3" fill="#232f4a" /><rect x="9" y="12" width="3" height="3" fill="#38bdf8" /><rect x="24" y="12" width="3" height="3" fill="#38bdf8" /></svg></div>
       <p>&copy; <span id="current-year">2026</span> Micah Gentry. All rights reserved.</p>
-      <p>Last updated November 2026.</p>
+      <p>Last updated November 2026. · Local time <span id="local-time">--:--:--</span></p>
       <div class="footer-badge">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
         <span>Zero tracking • High performance • Self-contained</span>
       </div>
     </footer>
+  </div>
+
+  <!-- Back to top -->
+  <button id="to-top" class="to-top" aria-label="Back to top" title="Back to top">↑</button>
+
+  <!-- Command palette (Ctrl+K) -->
+  <div class="palette-overlay" id="palette-overlay" hidden>
+    <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-input-row">
+        <span aria-hidden="true">›</span>
+        <input id="palette-input" type="text" placeholder="type a command or search…" autocomplete="off" spellcheck="false" aria-label="Command palette" />
+        <kbd>esc</kbd>
+      </div>
+      <ul class="palette-list" id="palette-list" role="listbox"></ul>
+      <div class="palette-footer"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> run</span><span><kbd>esc</kbd> close</span></div>
+    </div>
   </div>
 
   <!-- Toast Notification Popup -->
@@ -2534,6 +2614,7 @@
       "  contact    — how to reach micah",
       "  sudo       — try it",
       "  portal     — ???",
+      "  palette    — open the command palette (ctrl+k)",
       "  clear      — clear the terminal",
       "  help       — show this list"
     ].join("\n");
@@ -2667,6 +2748,7 @@
       const cmd = rawCmd.trim();
       if (!cmd) return;
       termPrint('<div class="term-row"><span style="color: #34d399;">micah@homelab:~$</span> <span class="term-val">' + escapeHtml(cmd) + '</span></div>');
+      if (cmd === 'palette') { openPalette(); return; }
       const out = termResponse(cmd);
       if (out === null) { termBody.innerHTML = ''; return; }
       termPrint(out);
@@ -3163,6 +3245,206 @@
         }, { rootMargin: '-20% 0px -70% 0px' });
         sections.forEach(function (sec) { io.observe(sec); });
       }
+    })();
+
+    // =========================================================================
+    // PROFESSIONAL POLISH — scroll progress, palette, filters, clock, to-top
+    // =========================================================================
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function smoothTo(target) {
+      const top = typeof target === 'number' ? target : target.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top: top, behavior: prefersReduced ? 'auto' : 'smooth' });
+    }
+
+    // --- Scroll progress + navbar state + back-to-top (one rAF-throttled handler) ---
+    (function scrollChrome() {
+      const bar = document.getElementById('scroll-progress');
+      const nav = document.querySelector('.navbar');
+      const toTop = document.getElementById('to-top');
+      let ticking = false;
+      function update() {
+        ticking = false;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const p = max > 0 ? (window.scrollY / max) * 100 : 0;
+        if (bar) bar.style.width = p + '%';
+        if (nav) nav.classList.toggle('scrolled', window.scrollY > 10);
+        if (toTop) toTop.classList.toggle('show', window.scrollY > 600);
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      update();
+      if (toTop) toTop.addEventListener('click', function () { smoothTo(0); });
+    })();
+
+    // --- Footer live clock (his local time, America/New_York) ---
+    (function footerClock() {
+      const el = document.getElementById('local-time');
+      if (!el) return;
+      const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+      function tick() { try { el.textContent = fmt.format(new Date()) + ' ET'; } catch (e) { el.textContent = new Date().toLocaleTimeString(); } }
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    // --- Project filters ---
+    (function projectFilters() {
+      const row = document.getElementById('project-filters');
+      if (!row) return;
+      const cards = Array.prototype.slice.call(document.querySelectorAll('#projects .project-card[data-cat]'));
+      row.addEventListener('click', function (e) {
+        const btn = e.target.closest('.filter-chip');
+        if (!btn) return;
+        row.querySelectorAll('.filter-chip').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        const f = btn.getAttribute('data-filter');
+        cards.forEach(function (card) {
+          card.classList.toggle('is-hidden', f !== 'all' && card.getAttribute('data-cat') !== f);
+        });
+      });
+    })();
+
+    // --- Repo search ---
+    (function repoSearch() {
+      const input = document.getElementById('repo-search');
+      const count = document.getElementById('repo-count');
+      if (!input) return;
+      const cards = Array.prototype.slice.call(document.querySelectorAll('#repos .project-grid .project-card'));
+      function apply() {
+        const q = input.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach(function (card) {
+          const match = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+          card.classList.toggle('is-hidden', !match);
+          if (match) visible++;
+        });
+        if (count) count.textContent = q ? (visible ? visible + ' of ' + cards.length + ' repos' : 'no repos match — try another search') : '';
+      }
+      input.addEventListener('input', apply);
+    })();
+
+    // --- Command palette (Ctrl/⌘K) ---
+    // Top-level so the terminal's `palette` command can open it too.
+    var paletteItems = [];
+    var paletteMatches = [];
+    var paletteSelected = 0;
+    var paletteOpen = false;
+    function openPalette() {
+      const overlay = document.getElementById('palette-overlay');
+      const input = document.getElementById('palette-input');
+      if (!overlay || !input) return;
+      input.value = '';
+      overlay.hidden = false;
+      paletteOpen = true;
+      renderPalette('');
+      input.focus();
+    }
+    function closePalette() {
+      const overlay = document.getElementById('palette-overlay');
+      if (!overlay) return;
+      overlay.hidden = true;
+      paletteOpen = false;
+    }
+    function buildPaletteItems() {
+      paletteItems = [];
+      var sections = [
+        ['About', '#about'], ['Toolbox', '#toolbox'], ['Projects', '#projects'],
+        ['Spotlight: Rec Room Revival', '#spotlight'], ['Open Source', '#repos'],
+        ['Timeline', '#timeline'], ['Homelab', '#homelab'],
+        ['Build Log', '#buildlog'], ['Uses', '#uses'], ['Connect', '#connect']
+      ];
+      sections.forEach(function (s) {
+        paletteItems.push({ label: s[0], kind: 'section', icon: '§', run: function () { var el = document.querySelector(s[1]); if (el) smoothTo(el); } });
+      });
+      document.querySelectorAll('#projects .project-card .project-title').forEach(function (t) {
+        var card = t.closest('.project-card');
+        paletteItems.push({ label: t.textContent.trim(), kind: 'project', icon: '▸', run: function () { if (card) smoothTo(card); } });
+      });
+      document.querySelectorAll('#repos .project-grid .project-card .project-title').forEach(function (t) {
+        var card = t.closest('.project-card');
+        paletteItems.push({ label: t.textContent.trim(), kind: 'repo', icon: '▸', run: function () { if (card) smoothTo(card); } });
+      });
+      paletteItems.push({ label: 'Copy email address', kind: 'action', icon: '✉', run: function () { copyContact('email', 'micah@patrick-gentry.net'); } });
+      paletteItems.push({ label: 'Copy Discord handle', kind: 'action', icon: '💬', run: function () { copyContact('discord', 'micahgen2'); } });
+      paletteItems.push({ label: 'Toggle CRT mode', kind: 'action', icon: '📺', run: function () { var b = document.getElementById('crt-toggle'); if (b) b.click(); } });
+      paletteItems.push({ label: 'Cycle accent theme', kind: 'action', icon: '🎨', run: function () {
+        var themes = ['default', 'emerald', 'violet', 'amber', 'rose'];
+        var names = { default: 'Cyan', emerald: 'Emerald', violet: 'Violet', amber: 'Amber', rose: 'Rose' };
+        var current = (document.getElementById('theme-name') || {}).textContent || 'Cyan';
+        var idx = themes.findIndex(function (t) { return names[t] === current; });
+        applyTheme(themes[(idx + 1) % themes.length]);
+      } });
+      paletteItems.push({ label: 'Open GitHub profile', kind: 'action', icon: '↗', run: function () { window.open('https://github.com/micahgen2', '_blank', 'noopener'); } });
+      paletteItems.push({ label: 'Back to top', kind: 'action', icon: '↑', run: function () { smoothTo(0); } });
+    }
+    function renderPalette(q) {
+      const list = document.getElementById('palette-list');
+      if (!list) return;
+      const query = (q || '').trim().toLowerCase();
+      paletteMatches = paletteItems.filter(function (item) {
+        return !query || item.label.toLowerCase().indexOf(query) !== -1 || item.kind.indexOf(query) !== -1;
+      });
+      paletteSelected = 0;
+      if (!paletteMatches.length) {
+        list.innerHTML = '<li class="palette-empty">no matches — try another search</li>';
+        return;
+      }
+      list.innerHTML = paletteMatches.map(function (item, i) {
+        return '<li class="palette-item' + (i === paletteSelected ? ' selected' : '') + '" role="option" data-i="' + i + '">' +
+          '<span class="palette-icon">' + item.icon + '</span>' +
+          '<span class="palette-label">' + escapeHtml(item.label) + '</span>' +
+          '<span class="palette-kind">' + item.kind + '</span></li>';
+      }).join('');
+    }
+    function selectPalette(i) {
+      const list = document.getElementById('palette-list');
+      if (!list || !paletteMatches.length) return;
+      paletteSelected = (i + paletteMatches.length) % paletteMatches.length;
+      list.querySelectorAll('.palette-item').forEach(function (el, idx) {
+        el.classList.toggle('selected', idx === paletteSelected);
+      });
+      const sel = list.querySelector('.palette-item.selected');
+      if (sel) sel.scrollIntoView({ block: 'nearest' });
+    }
+    function runPaletteSelected() {
+      const item = paletteMatches[paletteSelected];
+      if (!item) return;
+      closePalette();
+      item.run();
+    }
+    (function initPalette() {
+      buildPaletteItems();
+      const overlay = document.getElementById('palette-overlay');
+      const input = document.getElementById('palette-input');
+      const list = document.getElementById('palette-list');
+      const btn = document.getElementById('palette-btn');
+      if (!overlay || !input || !list) return;
+      if (btn) btn.addEventListener('click', openPalette);
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (paletteOpen) closePalette(); else openPalette();
+        } else if (e.key === 'Escape' && paletteOpen) {
+          closePalette();
+        }
+      });
+      overlay.addEventListener('click', function (e) { if (e.target === overlay) closePalette(); });
+      input.addEventListener('input', function () { renderPalette(input.value); });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); selectPalette(paletteSelected + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); selectPalette(paletteSelected - 1); }
+        else if (e.key === 'Enter') { e.preventDefault(); runPaletteSelected(); }
+      });
+      list.addEventListener('click', function (e) {
+        const item = e.target.closest('.palette-item');
+        if (!item) return;
+        paletteSelected = parseInt(item.getAttribute('data-i'), 10) || 0;
+        runPaletteSelected();
+      });
+      list.addEventListener('mousemove', function (e) {
+        const item = e.target.closest('.palette-item');
+        if (!item) return;
+        selectPalette(parseInt(item.getAttribute('data-i'), 10) || 0);
+      });
     })();
   </script>
 </body>
