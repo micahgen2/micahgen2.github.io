@@ -1556,3 +1556,10 @@ body.mode-mac .dock-btn { border-radius: 16px; background: rgba(255,255,255,0.14
 .notepad-btn:hover { border-color: var(--border-accent); }
 .notepad-area { flex: 1; min-height: 240px; resize: none; background: rgba(0,0,0,0.25); color: var(--text-main); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.75rem; font-family: var(--font-mono); font-size: 0.9rem; line-height: 1.6; outline: none; }
 .notepad-area:focus { border-color: var(--border-accent); }
+
+/* Cursor cat — optional, off by default, never blocks clicks */
+#cursor-cat { position: fixed; left: 0; top: 0; font-size: 2rem; line-height: 1; pointer-events: none; z-index: 9999; will-change: transform; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); }
+.cat-toggle { background: rgba(255,255,255,0.07); color: var(--text-main); border: 1px solid var(--border-subtle); border-radius: 999px; padding: 0.25rem 0.6rem; font-family: var(--font-mono); font-size: 0.78rem; cursor: pointer; white-space: nowrap; }
+.cat-toggle:hover { border-color: var(--border-accent); }
+.cat-toggle-classic { position: fixed; bottom: 1rem; left: 1rem; z-index: 50; background: var(--bg-card); }
+body:not(.mode-classic) .cat-toggle-classic { display: none; }
