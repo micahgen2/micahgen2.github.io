@@ -1048,10 +1048,11 @@
         about: { title: 'About — overview.md', icon: '📄', label: 'About', sel: '#about' },
         spotlight: { title: 'Rec Room Spotlight', icon: '⭐', label: 'Rec Room', sel: '#spotlight' },
         timeline: { title: 'Timeline — history.log', icon: '🕐', label: 'Timeline', sel: '#timeline' },
+        music: { title: 'My Favorite Songs', icon: '🎵', label: 'Music', sel: '#music' },
         files: { title: 'Files', icon: '🗂️', label: 'Files', builtin: 'files' }
       };
       var DOCK_ORDER = ['terminal', 'browser', 'sandbox', 'notepad', 'projects', 'repos', 'homelab', 'about', 'files'];
-      var ICON_ORDER = ['terminal', 'browser', 'sandbox', 'notepad', 'projects', 'repos', 'homelab', 'spotlight', 'timeline', 'files'];
+      var ICON_ORDER = ['terminal', 'browser', 'sandbox', 'notepad', 'projects', 'repos', 'homelab', 'spotlight', 'timeline', 'music', 'files'];
       var windows = {};
       var zTop = 10;
       var moved = {}; // appId -> {el, placeholder}
