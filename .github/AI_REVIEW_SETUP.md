@@ -10,12 +10,13 @@ reviews every pull request with Gemini and posts the review as a PR comment.
 2. Click **Create API key**. No credit card needed for the free tier.
 3. Copy the key (starts with `AIza`). You will not see it again.
 
-Model used by default: `gemini-2.5-flash`. Google has been retiring the
-2.5 Flash free tier (from Dec 1, 2026) — if reviews start failing with a
-404 / model-not-found error, set a repository variable named
-`GEMINI_MODEL` to the current free Flash model (for example
-`gemini-3-flash`) in Settings → Secrets and variables → Actions →
-Variables. No code change needed.
+Model used by default: `gemini-3.5-flash-lite`. Google retired
+`gemini-2.5-flash` for new users on Dec 1, 2026 — it now returns a 404
+telling you to use `gemini-3.5-flash-lite` instead, which is what the bot
+uses now. If reviews start failing with a 404 / model-not-found error
+again, set a repository variable named `GEMINI_MODEL` to the current free
+Flash model in Settings → Secrets and variables → Actions → Variables.
+No code change needed.
 
 ## 2. Add it as a repo secret
 

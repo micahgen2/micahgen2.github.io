@@ -21,7 +21,7 @@ import urllib.request
 
 MARKER = "<!-- ai-review-bot -->"
 MAX_DIFF_CHARS = 15000
-MODEL = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
+MODEL = os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
 
 
 def gh_request(method, url, token, data=None, accept="application/vnd.github+json"):
