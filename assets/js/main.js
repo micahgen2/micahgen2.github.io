@@ -1010,6 +1010,7 @@
         raf = requestAnimationFrame(frame);
       }
       function setEnabled(on) {
+        if (touchOnly) on = false; // no cursor on a phone/tablet, nothing to follow
         enabled = !!on;
         try { localStorage.setItem(KEY, enabled ? '1' : '0'); } catch (e) {}
         syncToggles();
@@ -1035,7 +1036,12 @@
           raf = null;
         }
       }
+      // mouse only: on touch screens there is no cursor to follow, and
+      // following a finger would make the cat chase every scroll/drag.
+      var touchOnly = false;
+      try { touchOnly = window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(pointer: fine)').matches; } catch (e) {}
       document.addEventListener('pointermove', function (e) {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
         tx = e.clientX - 16; ty = e.clientY - 16;
       });
       toggles.forEach(function (b) {
@@ -1319,7 +1325,9 @@
           desktop.hidden = true; restoreAll();
         } else {
           desktop.hidden = false;
-          if (!windows.terminal) { openApp('terminal'); openApp('browser'); }
+          // on a phone the two default windows would cover the whole screen,
+          // so leave the desktop empty and let the user tap the dock instead.
+          if (window.innerWidth > 640 && !windows.terminal) { openApp('terminal'); openApp('browser'); }
         }
       }
       document.querySelectorAll('.mode-btn').forEach(function (b) {
@@ -1337,9 +1345,10 @@
       }
       tick(); setInterval(tick, 15000);
 
-      var saved = 'linux';
-      try { saved = localStorage.getItem('micah_desktop_mode') || 'linux'; } catch (e) {}
-      setMode(saved);
+      var saved = null;
+      try { saved = localStorage.getItem('micah_desktop_mode'); } catch (e) {}
+      if (!saved && window.innerWidth <= 640) saved = 'classic';
+      setMode(saved || 'linux');
       window.micah = window.micah || {};
       window.micah.desktop = setMode;
     })();
