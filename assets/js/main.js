@@ -995,8 +995,8 @@
           if (Math.abs(dx) > 4) facing = dx > 0 ? 1 : -1;
           lastMove = now;
         }
-        // sleep if the cursor has not moved for 5s
-        cat.textContent = (now - lastMove > 5000) ? '😴' : '🐱';
+        // sleep if the cursor has not moved for 5s (curled-up cat, not an emoji)
+        cat.classList.toggle('sleeping', now - lastMove > 5000);
         cat.style.transform = 'translate(' + x + 'px, ' + y + 'px) scaleX(' + facing + ')';
         raf = requestAnimationFrame(frame);
       }
