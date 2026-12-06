@@ -1000,18 +1000,37 @@
         cat.style.transform = 'translate(' + x + 'px, ' + y + 'px) scaleX(' + facing + ')';
         raf = requestAnimationFrame(frame);
       }
+      var bootTimer = null;
+      function startCat() {
+        cat.hidden = false;
+        cat.style.willChange = 'transform';
+        tx = window.innerWidth / 2; ty = window.innerHeight - 100;
+        x = tx; y = ty; lastMove = performance.now();
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(frame);
+      }
       function setEnabled(on) {
         enabled = !!on;
         try { localStorage.setItem(KEY, enabled ? '1' : '0'); } catch (e) {}
         syncToggles();
+        if (bootTimer) { clearInterval(bootTimer); bootTimer = null; }
         if (enabled) {
-          cat.hidden = false;
-          tx = window.innerWidth / 2; ty = window.innerHeight - 100;
-          x = tx; y = ty; lastMove = performance.now();
-          if (raf) cancelAnimationFrame(raf);
-          raf = requestAnimationFrame(frame);
+          // do not show the cat until the boot screen is gone — the boot
+          // screen is removed from the DOM when it finishes, so polling
+          // for it is robust no matter where the cat sits in the HTML.
+          if (document.getElementById('boot-screen')) {
+            bootTimer = setInterval(function () {
+              if (!document.getElementById('boot-screen')) {
+                clearInterval(bootTimer); bootTimer = null;
+                if (enabled) startCat();
+              }
+            }, 100);
+          } else {
+            startCat();
+          }
         } else {
           cat.hidden = true;
+          cat.style.willChange = '';
           if (raf) cancelAnimationFrame(raf);
           raf = null;
         }
