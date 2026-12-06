@@ -1547,3 +1547,12 @@ body.mode-mac .dock-btn { border-radius: 16px; background: rgba(255,255,255,0.14
 .oss-text p { color: var(--text-muted); margin: 0; line-height: 1.6; }
 .oss-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .os-top-item { color: var(--text-main); text-decoration: none; }
+
+/* Notepad app */
+.notepad-wrap { display: flex; flex-direction: column; height: 100%; gap: 0.5rem; }
+.notepad-toolbar { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); }
+.notepad-status { flex: 1; min-width: 140px; }
+.notepad-btn { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.3rem 0.6rem; font-family: var(--font-mono); font-size: 0.78rem; cursor: pointer; }
+.notepad-btn:hover { border-color: var(--border-accent); }
+.notepad-area { flex: 1; min-height: 240px; resize: none; background: rgba(0,0,0,0.25); color: var(--text-main); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.75rem; font-family: var(--font-mono); font-size: 0.9rem; line-height: 1.6; outline: none; }
+.notepad-area:focus { border-color: var(--border-accent); }

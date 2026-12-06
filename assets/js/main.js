@@ -980,6 +980,7 @@
         terminal: { title: 'Terminal — micah@homelab', icon: '⌘', label: 'Terminal', sel: '.terminal-card' },
         browser: { title: 'Browser', icon: '🌐', label: 'Browser', builtin: 'browser' },
         sandbox: { title: 'Sandbox — real Linux in your browser', icon: '🧪', label: 'Sandbox', builtin: 'sandbox' },
+        notepad: { title: 'Notepad — notes.txt', icon: '📝', label: 'Notepad', builtin: 'notepad' },
         projects: { title: 'Projects', icon: '📁', label: 'Projects', sel: '#projects' },
         repos: { title: 'Repos — open-source/', icon: '📦', label: 'Repos', sel: '#repos' },
         homelab: { title: 'Homelab', icon: '🖥️', label: 'Homelab', sel: '#homelab' },
@@ -988,8 +989,8 @@
         timeline: { title: 'Timeline — history.log', icon: '🕐', label: 'Timeline', sel: '#timeline' },
         files: { title: 'Files', icon: '🗂️', label: 'Files', builtin: 'files' }
       };
-      var DOCK_ORDER = ['terminal', 'browser', 'sandbox', 'projects', 'repos', 'homelab', 'about', 'files'];
-      var ICON_ORDER = ['terminal', 'browser', 'sandbox', 'projects', 'repos', 'homelab', 'spotlight', 'timeline', 'files'];
+      var DOCK_ORDER = ['terminal', 'browser', 'sandbox', 'notepad', 'projects', 'repos', 'homelab', 'about', 'files'];
+      var ICON_ORDER = ['terminal', 'browser', 'sandbox', 'notepad', 'projects', 'repos', 'homelab', 'spotlight', 'timeline', 'files'];
       var windows = {};
       var zTop = 10;
       var moved = {}; // appId -> {el, placeholder}
@@ -1048,6 +1049,63 @@
         return wrap;
       }
 
+      function buildNotepadBody() {
+        var KEY = 'micah_notepad';
+        var wrap = document.createElement('div');
+        wrap.className = 'notepad-wrap';
+        wrap.innerHTML =
+          '<div class="notepad-toolbar">' +
+            '<span class="notepad-status">local only — saved in this browser</span>' +
+            '<span class="notepad-count"></span>' +
+            '<button class="notepad-btn" data-act="download" title="Download as notes.txt">↓ .txt</button>' +
+            '<button class="notepad-btn" data-act="clear" title="Clear everything">clear</button>' +
+          '</div>' +
+          '<textarea class="notepad-area" placeholder="type here… it saves itself." aria-label="Notepad"></textarea>';
+        var area = wrap.querySelector('.notepad-area');
+        var status = wrap.querySelector('.notepad-status');
+        var count = wrap.querySelector('.notepad-count');
+        function updateCount() {
+          var text = area.value;
+          var words = text.trim() ? text.trim().split(/\s+/).length : 0;
+          count.textContent = words + ' words · ' + text.length + ' chars';
+        }
+        function save() {
+          try { localStorage.setItem(KEY, area.value); } catch (e) { /* private mode / full */ }
+          status.textContent = 'saved ' + new Date().toLocaleTimeString() + ' · local only';
+          updateCount();
+        }
+        var timer = null;
+        area.addEventListener('input', function () {
+          status.textContent = 'saving…';
+          updateCount();
+          clearTimeout(timer);
+          timer = setTimeout(save, 300);
+        });
+        area.addEventListener('blur', save);
+        wrap.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-act]');
+          if (!btn) return;
+          if (btn.getAttribute('data-act') === 'clear') {
+            if (!confirm('clear all notepad text?')) return;
+            area.value = '';
+            try { localStorage.removeItem(KEY); } catch (e) {}
+            status.textContent = 'cleared · local only';
+            updateCount();
+          } else if (btn.getAttribute('data-act') === 'download') {
+            var blob = new Blob([area.value], { type: 'text/plain' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'notes.txt';
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+          }
+        });
+        try { area.value = localStorage.getItem(KEY) || ''; } catch (e) { area.value = ''; }
+        updateCount();
+        if (area.value) status.textContent = 'loaded from this browser · local only';
+        return wrap;
+      }
+
       function buildFilesBody() {
         var wrap = document.createElement('div');
         wrap.className = 'files-list';
@@ -1074,6 +1132,7 @@
         win.style.left = (40 + i * 36) + 'px';
         win.style.top = (24 + i * 28) + 'px';
         if (id === 'terminal') { win.style.height = 'min(620px, 80vh)'; }
+        if (id === 'notepad') { win.style.height = 'min(520px, 80vh)'; }
         win.innerHTML =
           '<div class="os-win-titlebar"><span class="os-win-btns">' +
             '<button class="os-win-btn close" title="Close">×</button>' +
@@ -1084,6 +1143,7 @@
         var body = win.querySelector('.os-win-body');
         if (app.builtin === 'browser') body.appendChild(buildBrowserBody());
         else if (app.builtin === 'sandbox') body.appendChild(buildSandboxBody());
+        else if (app.builtin === 'notepad') body.appendChild(buildNotepadBody());
         else if (app.builtin === 'files') body.appendChild(buildFilesBody());
         else if (app.sel) {
           var el = document.querySelector(app.sel);
