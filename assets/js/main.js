@@ -56,7 +56,7 @@
       if (c === "repos") return '<div class="term-out" style="white-space: pre-wrap;">' + TERM_REPOS + "</div>";
       if (c === "contact") return '<div class="term-out" style="white-space: pre-wrap;">' + TERM_CONTACT + "</div>";
       if (c === "sudo") return '<div class="term-out">micah is not in the sudoers file. This incident will be reported to Micah.</div>';
-      if (c === "portal") return "<div class=\"term-out\">The cake is a lie.<br>Now you\"re thinking with portals.</div>";
+      if (c === "portal") return "<div class=\"term-out\">The cake is a lie.<br>Now you're thinking with portals.</div>";
       return '<div class="term-out">command not found: ' + escapeHtml(cmd.trim()) + " — type 'help'</div>";
     }
     // --- END PURE TERMINAL LOGIC ---
