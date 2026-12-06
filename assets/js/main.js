@@ -1010,6 +1010,7 @@
         raf = requestAnimationFrame(frame);
       }
       function setEnabled(on) {
+        if (touchOnly) on = false; // no cursor on a phone/tablet, nothing to follow
         enabled = !!on;
         try { localStorage.setItem(KEY, enabled ? '1' : '0'); } catch (e) {}
         syncToggles();
@@ -1035,7 +1036,12 @@
           raf = null;
         }
       }
+      // mouse only: on touch screens there is no cursor to follow, and
+      // following a finger would make the cat chase every scroll/drag.
+      var touchOnly = false;
+      try { touchOnly = window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(pointer: fine)').matches; } catch (e) {}
       document.addEventListener('pointermove', function (e) {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
         tx = e.clientX - 16; ty = e.clientY - 16;
       });
       toggles.forEach(function (b) {

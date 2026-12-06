@@ -1572,3 +1572,17 @@ body:not(.mode-classic) .cat-toggle-classic { display: none; }
 
 /* My Favorite Songs — Spotify embed */
 .spotify-embed { width: 100%; height: 352px; border: 0; border-radius: 12px; display: block; }
+
+/* Mobile: smaller cat, tighter top bar so it does not overflow a phone */
+@media (max-width: 640px) {
+  #cursor-cat, #cursor-cat svg { width: 36px; }
+  #cursor-cat { height: 32px; }
+  .os-topbar { gap: 0.5rem; padding: 0 0.5rem; }
+  .os-clock #os-date { display: none; }
+  .cat-toggle { padding: 0.2rem 0.45rem; font-size: 0.72rem; }
+  .mode-btn { padding: 0.25rem 0.4rem; }
+}
+/* Touch-only devices have no mouse cursor for the cat to follow, so hide its toggle */
+@media (pointer: coarse) and (not (pointer: fine)) {
+  .cat-toggle { display: none; }
+}
