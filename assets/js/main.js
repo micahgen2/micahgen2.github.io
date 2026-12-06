@@ -927,6 +927,7 @@
       var APPS = {
         terminal: { title: 'Terminal — micah@homelab', icon: '⌘', label: 'Terminal', sel: '.terminal-card' },
         browser: { title: 'Browser', icon: '🌐', label: 'Browser', builtin: 'browser' },
+        sandbox: { title: 'Sandbox — real Linux in your browser', icon: '🧪', label: 'Sandbox', builtin: 'sandbox' },
         projects: { title: 'Projects', icon: '📁', label: 'Projects', sel: '#projects' },
         repos: { title: 'Repos — open-source/', icon: '📦', label: 'Repos', sel: '#repos' },
         homelab: { title: 'Homelab', icon: '🖥️', label: 'Homelab', sel: '#homelab' },
@@ -935,8 +936,8 @@
         timeline: { title: 'Timeline — history.log', icon: '🕐', label: 'Timeline', sel: '#timeline' },
         files: { title: 'Files', icon: '🗂️', label: 'Files', builtin: 'files' }
       };
-      var DOCK_ORDER = ['terminal', 'browser', 'projects', 'repos', 'homelab', 'about', 'files'];
-      var ICON_ORDER = ['terminal', 'browser', 'projects', 'repos', 'homelab', 'spotlight', 'timeline', 'files'];
+      var DOCK_ORDER = ['terminal', 'browser', 'sandbox', 'projects', 'repos', 'homelab', 'about', 'files'];
+      var ICON_ORDER = ['terminal', 'browser', 'sandbox', 'projects', 'repos', 'homelab', 'spotlight', 'timeline', 'files'];
       var windows = {};
       var zTop = 10;
       var moved = {}; // appId -> {el, placeholder}
@@ -985,6 +986,16 @@
         return wrap;
       }
 
+      function buildSandboxBody() {
+        var wrap = document.createElement('div');
+        wrap.style.cssText = 'display:flex;flex-direction:column;height:100%;';
+        wrap.innerHTML =
+          '<div class="browser-note" style="margin-bottom:0.5rem;">real linux, in your browser, no server. unkernel boots a real linux 7.x kernel compiled to webassembly — alpine, ~10mb, boots in under a second. this is a sandbox: <b>?data=0</b> means a fresh system every time, nothing you do here is saved. needs a modern browser (chrome/edge 137+, firefox 153+, safari 27+). if it stays blank, open it full-screen at unkernel.dev instead.</div>' +
+          '<div style="margin-bottom:0.5rem;"><a href="https://unkernel.dev/" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;font-family:var(--font-mono);font-size:0.8rem;">open unkernel.dev in a new tab ↗</a></div>' +
+          '<iframe class="browser-frame" style="flex:1;height:auto;min-height:320px;" title="Unkernel Linux sandbox" src="https://unkernel.dev/?distro=alpine&data=0"></iframe>';
+        return wrap;
+      }
+
       function buildFilesBody() {
         var wrap = document.createElement('div');
         wrap.className = 'files-list';
@@ -1020,6 +1031,7 @@
           '<div class="os-win-body"></div>';
         var body = win.querySelector('.os-win-body');
         if (app.builtin === 'browser') body.appendChild(buildBrowserBody());
+        else if (app.builtin === 'sandbox') body.appendChild(buildSandboxBody());
         else if (app.builtin === 'files') body.appendChild(buildFilesBody());
         else if (app.sel) {
           var el = document.querySelector(app.sel);
