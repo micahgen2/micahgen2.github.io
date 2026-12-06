@@ -913,3 +913,227 @@
         }
       });
     })();
+
+    // =========================================================================
+    // DESKTOP OS MODE — Linux (default) / macOS / Classic switcher
+    // =========================================================================
+    (function desktopOS() {
+      var desktop = document.getElementById('desktop');
+      var windowsEl = document.getElementById('windows');
+      var dockEl = document.getElementById('dock');
+      var iconsEl = document.getElementById('desktop-icons');
+      if (!desktop || !windowsEl || !dockEl) return;
+
+      var APPS = {
+        terminal: { title: 'Terminal — micah@homelab', icon: '⌘', label: 'Terminal', sel: '.terminal-card' },
+        browser: { title: 'Browser', icon: '🌐', label: 'Browser', builtin: 'browser' },
+        projects: { title: 'Projects', icon: '📁', label: 'Projects', sel: '#projects' },
+        repos: { title: 'Repos — open-source/', icon: '📦', label: 'Repos', sel: '#repos' },
+        homelab: { title: 'Homelab', icon: '🖥️', label: 'Homelab', sel: '#homelab' },
+        about: { title: 'About — overview.md', icon: '📄', label: 'About', sel: '#about' },
+        spotlight: { title: 'Rec Room Spotlight', icon: '⭐', label: 'Rec Room', sel: '#spotlight' },
+        timeline: { title: 'Timeline — history.log', icon: '🕐', label: 'Timeline', sel: '#timeline' },
+        files: { title: 'Files', icon: '🗂️', label: 'Files', builtin: 'files' }
+      };
+      var DOCK_ORDER = ['terminal', 'browser', 'projects', 'repos', 'homelab', 'about', 'files'];
+      var ICON_ORDER = ['terminal', 'browser', 'projects', 'repos', 'homelab', 'spotlight', 'timeline', 'files'];
+      var windows = {};
+      var zTop = 10;
+      var moved = {}; // appId -> {el, placeholder}
+
+      function buildBrowserBody() {
+        var wrap = document.createElement('div');
+        wrap.innerHTML =
+          '<div class="browser-toolbar">' +
+            '<button data-bnav="back" title="Back">←</button>' +
+            '<button data-bnav="forward" title="Forward">→</button>' +
+            '<button data-bnav="reload" title="Reload">↻</button>' +
+            '<input class="browser-addr" value="https://en.wikipedia.org/wiki/Portal_(video_game)" aria-label="Address" />' +
+            '<button data-bnav="go">Go</button>' +
+          '</div>' +
+          '<div class="browser-bookmarks">' +
+            '<button data-url="https://example.com">example.com</button>' +
+            '<button data-url="https://en.wikipedia.org/wiki/Linux">wikipedia: linux</button>' +
+            '<button data-url="https://en.wikipedia.org/wiki/Portal_(video_game)">wikipedia: portal</button>' +
+            '<button data-url="https://micahgen2.github.io/">micahgen2.github.io</button>' +
+            '<button data-url="https://micahgen2.pages.dev/">pages.dev mirror</button>' +
+            '<button data-url="https://micahgen2.netlify.app/">netlify mirror</button>' +
+          '</div>' +
+          '<div class="browser-note">heads up: github, twitter, google and a lot of other sites block being put in an iframe, so they will stay blank here. the bookmarks above are ones that allow it.</div>' +
+          '<iframe class="browser-frame" title="Browser" src="https://en.wikipedia.org/wiki/Portal_(video_game)"></iframe>';
+        var frame = wrap.querySelector('.browser-frame');
+        var addr = wrap.querySelector('.browser-addr');
+        var hist = ['https://en.wikipedia.org/wiki/Portal_(video_game)'];
+        var idx = 0;
+        function go(url) {
+          if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+          frame.src = url; addr.value = url;
+          hist = hist.slice(0, idx + 1); hist.push(url); idx = hist.length - 1;
+        }
+        wrap.addEventListener('click', function (e) {
+          var bm = e.target.closest('[data-url]');
+          if (bm) { go(bm.getAttribute('data-url')); return; }
+          var nav = e.target.closest('[data-bnav]');
+          if (!nav) return;
+          var a = nav.getAttribute('data-bnav');
+          if (a === 'go') go(addr.value.trim());
+          else if (a === 'reload') frame.src = frame.src;
+          else if (a === 'back' && idx > 0) { idx--; frame.src = hist[idx]; addr.value = hist[idx]; }
+          else if (a === 'forward' && idx < hist.length - 1) { idx++; frame.src = hist[idx]; addr.value = hist[idx]; }
+        });
+        addr.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(addr.value.trim()); });
+        return wrap;
+      }
+
+      function buildFilesBody() {
+        var wrap = document.createElement('div');
+        wrap.className = 'files-list';
+        Object.keys(APPS).forEach(function (id) {
+          if (id === 'files') return;
+          var b = document.createElement('button');
+          b.textContent = APPS[id].icon + '  ' + APPS[id].title;
+          b.addEventListener('click', function () { openApp(id); });
+          wrap.appendChild(b);
+        });
+        var note = document.createElement('p');
+        note.style.cssText = 'color: var(--text-dim); font-family: var(--font-mono); font-size: 0.75rem;';
+        note.textContent = 'everything here is the same site, just in windows. switch to Classic up top to get the scrolling site back.';
+        wrap.appendChild(note);
+        return wrap;
+      }
+
+      function createWindow(id) {
+        var app = APPS[id];
+        var win = document.createElement('section');
+        win.className = 'os-window';
+        win.setAttribute('data-app', id);
+        var i = Object.keys(windows).length;
+        win.style.left = (40 + i * 36) + 'px';
+        win.style.top = (24 + i * 28) + 'px';
+        win.innerHTML =
+          '<div class="os-win-titlebar"><span class="os-win-btns">' +
+            '<button class="os-win-btn close" title="Close">×</button>' +
+            '<button class="os-win-btn min" title="Minimize">–</button>' +
+            '<button class="os-win-btn max" title="Maximize">□</button>' +
+          '</span><span class="os-win-title">' + app.icon + ' ' + app.title + '</span></div>' +
+          '<div class="os-win-body"></div>';
+        var body = win.querySelector('.os-win-body');
+        if (app.builtin === 'browser') body.appendChild(buildBrowserBody());
+        else if (app.builtin === 'files') body.appendChild(buildFilesBody());
+        else if (app.sel) {
+          var el = document.querySelector(app.sel);
+          if (el) {
+            var ph = document.createElement('div');
+            ph.setAttribute('data-placeholder-for', id);
+            el.parentNode.insertBefore(ph, el);
+            moved[id] = { el: el, placeholder: ph };
+            body.appendChild(el);
+          } else {
+            body.textContent = 'could not find that section on the page.';
+          }
+        }
+        win.querySelector('.close').addEventListener('click', function () { win.style.display = 'none'; syncDock(); });
+        win.querySelector('.min').addEventListener('click', function () { win.style.display = 'none'; syncDock(); });
+        win.querySelector('.max').addEventListener('click', function () { win.classList.toggle('maximized'); });
+        win.addEventListener('mousedown', function () { win.style.zIndex = ++zTop; });
+        // drag by titlebar
+        var bar = win.querySelector('.os-win-titlebar');
+        bar.addEventListener('mousedown', function (e) {
+          if (e.target.closest('.os-win-btn')) return;
+          if (win.classList.contains('maximized')) return;
+          var sx = e.clientX - win.offsetLeft, sy = e.clientY - win.offsetTop;
+          function mv(ev) { win.style.left = Math.max(-40, ev.clientX - sx) + 'px'; win.style.top = Math.max(0, ev.clientY - sy) + 'px'; }
+          function up() { document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up); }
+          document.addEventListener('mousemove', mv); document.addEventListener('mouseup', up);
+        });
+        windowsEl.appendChild(win);
+        windows[id] = win;
+        return win;
+      }
+
+      function openApp(id) {
+        if (!APPS[id]) return;
+        var win = windows[id] || createWindow(id);
+        win.style.display = 'flex';
+        win.style.zIndex = ++zTop;
+        syncDock();
+      }
+      function syncDock() {
+        dockEl.querySelectorAll('.dock-btn').forEach(function (b) {
+          var w = windows[b.getAttribute('data-open')];
+          b.classList.toggle('open', !!(w && w.style.display !== 'none'));
+        });
+      }
+
+      // dock + desktop icons
+      DOCK_ORDER.forEach(function (id) {
+        var b = document.createElement('button');
+        b.className = 'dock-btn'; b.setAttribute('data-open', id);
+        b.innerHTML = '<span>' + APPS[id].icon + '</span><span class="dock-label">' + APPS[id].label + '</span>';
+        b.addEventListener('click', function () {
+          var w = windows[id];
+          if (w && w.style.display !== 'none') { w.style.display = 'none'; syncDock(); }
+          else openApp(id);
+        });
+        dockEl.appendChild(b);
+      });
+      ICON_ORDER.forEach(function (id) {
+        var b = document.createElement('button');
+        b.className = 'desktop-icon'; b.setAttribute('data-open', id);
+        b.innerHTML = '<span class="d-icon">' + APPS[id].icon + '</span><span>' + APPS[id].label + '</span>';
+        b.addEventListener('dblclick', function () { openApp(id); });
+        b.addEventListener('click', function () { openApp(id); });
+        iconsEl.appendChild(b);
+      });
+      document.querySelectorAll('[data-open-app]').forEach(function (el) {
+        el.addEventListener('click', function () { openApp(el.getAttribute('data-open-app')); });
+      });
+
+      function restoreAll() {
+        Object.keys(moved).forEach(function (id) {
+          var m = moved[id];
+          if (m.placeholder.parentNode) m.placeholder.parentNode.insertBefore(m.el, m.placeholder);
+          if (m.placeholder.parentNode) m.placeholder.parentNode.removeChild(m.placeholder);
+        });
+        moved = {};
+        Object.keys(windows).forEach(function (id) { windows[id].remove(); });
+        windows = {}; zTop = 10; syncDock();
+      }
+
+      function setMode(mode) {
+        if (['linux', 'mac', 'classic'].indexOf(mode) === -1) mode = 'linux';
+        try { localStorage.setItem('micah_desktop_mode', mode); } catch (e) {}
+        document.body.classList.remove('mode-linux', 'mode-mac', 'mode-classic');
+        document.body.classList.add('mode-' + mode);
+        document.getElementById('os-logo').textContent = mode === 'mac' ? ' MicahOS' : '🐧 MicahOS';
+        document.querySelectorAll('.mode-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-mode') === mode); });
+        var classicBtn = document.getElementById('classic-desktop-btn');
+        if (classicBtn) classicBtn.hidden = mode !== 'classic';
+        if (mode === 'classic') {
+          desktop.hidden = true; restoreAll();
+        } else {
+          desktop.hidden = false;
+          if (!windows.terminal) { openApp('terminal'); openApp('browser'); }
+        }
+      }
+      document.querySelectorAll('.mode-btn').forEach(function (b) {
+        b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
+      });
+      var classicBtn = document.getElementById('classic-desktop-btn');
+      if (classicBtn) classicBtn.addEventListener('click', function () { setMode('linux'); });
+
+      // clock
+      function tick() {
+        var d = new Date();
+        var c = document.getElementById('os-clock'), dt = document.getElementById('os-date');
+        if (c) c.textContent = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        if (dt) dt.textContent = d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+      }
+      tick(); setInterval(tick, 15000);
+
+      var saved = 'linux';
+      try { saved = localStorage.getItem('micah_desktop_mode') || 'linux'; } catch (e) {}
+      setMode(saved);
+      window.micah = window.micah || {};
+      window.micah.desktop = setMode;
+    })();

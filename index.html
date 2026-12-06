@@ -45,6 +45,33 @@
   <div id="boot-screen" aria-hidden="true"><pre id="boot-lines"></pre><div class="boot-skip">press any key or click to skip</div></div>
   <div id="crt-overlay" hidden aria-hidden="true"></div>
 
+  <!-- Desktop OS shell: Linux / macOS / Classic switcher, default Linux -->
+  <button id="classic-desktop-btn" class="classic-desktop-btn" hidden title="Open desktop mode">&#128421;&#65039; Desktop</button>
+  <div id="desktop" hidden aria-label="Desktop">
+    <div class="os-topbar">
+      <div class="os-top-left">
+        <span class="os-logo" id="os-logo">🐧 MicahOS</span>
+        <span class="os-top-item" data-open-app="files">Files</span>
+        <span class="os-top-item" data-open-app="terminal">Terminal</span>
+        <span class="os-top-item" data-open-app="browser">Browser</span>
+      </div>
+      <div class="os-clock"><span id="os-clock">--:--</span> <span id="os-date"></span></div>
+      <div class="os-top-right">
+        <div class="mode-switcher" role="group" aria-label="Desktop style">
+          <button class="mode-btn" data-mode="linux">Linux</button>
+          <button class="mode-btn" data-mode="mac">macOS</button>
+          <button class="mode-btn" data-mode="classic">Classic</button>
+        </div>
+      </div>
+    </div>
+    <div class="desktop-area" id="desktop-area">
+      <div class="desktop-icons" id="desktop-icons"></div>
+      <div id="windows"></div>
+      <div class="desktop-hint">double-click an icon, or use the dock below. try the browser app — some sites block framing and will stay blank.</div>
+    </div>
+    <nav class="dock" id="dock" aria-label="Dock"></nav>
+  </div>
+
   <!-- IDE-style file tree (desktop sidebar / mobile slide-over) -->
   <aside class="file-tree" id="file-tree" aria-label="Site file tree">
     <div class="tree-title">Explorer</div>
