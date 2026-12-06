@@ -1531,3 +1531,9 @@ body.mode-mac .dock-btn { border-radius: 16px; background: rgba(255,255,255,0.14
   .desktop-hint { display: none; }
   .dock-btn { width: 46px; height: 46px; font-size: 1.25rem; }
 }
+
+/* Terminal window: single scrollbar, card fills the window, no chopped neofetch */
+.os-window[data-app="terminal"] .os-win-body { padding: 0; display: flex; }
+.os-window[data-app="terminal"] .terminal-card { flex: 1; display: flex; flex-direction: column; border: none; border-radius: 0; box-shadow: none; min-height: 0; }
+.os-window[data-app="terminal"] .terminal-body { max-height: none; flex: 1; overflow-y: auto; min-height: 0; }
+.os-window[data-app="terminal"] .terminal-body > div { flex-shrink: 0; }

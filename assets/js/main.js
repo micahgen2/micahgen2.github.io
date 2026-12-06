@@ -1010,6 +1010,7 @@
         var i = Object.keys(windows).length;
         win.style.left = (40 + i * 36) + 'px';
         win.style.top = (24 + i * 28) + 'px';
+        if (id === 'terminal') { win.style.height = 'min(620px, 80vh)'; }
         win.innerHTML =
           '<div class="os-win-titlebar"><span class="os-win-btns">' +
             '<button class="os-win-btn close" title="Close">×</button>' +
