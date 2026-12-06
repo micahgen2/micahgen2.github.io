@@ -894,6 +894,58 @@
         }
       };
 
+      // Visitor detection — crawler / VPN / datacenter, printed to the console.
+      // How it works: crawlers give themselves away in the user-agent, no network
+      // needed. Your IP can't be known from JS alone, so this does one fetch to
+      // ipwho.is (free, no key, CORS open) to get your IP + ISP/ASN, then guesses
+      // VPN/datacenter from the ISP/ASN name. Best-effort only — a VPN that looks
+      // like a normal ISP won't be caught, and a datacenter IP isn't proof of a VPN.
+      // Nothing is sent to micah's server, it just logs in YOUR console.
+      var BOT_RES = [/googlebot/i, /bingbot/i, /applebot/i, /twitterbot/i, /discordbot/i, /facebookexternalhit/i, /meta-webindexer/i, /slurp/i, /duckduckbot/i, /baiduspider/i, /yandexbot/i, /petalbot/i, /ahrefsbot/i, /semrushbot/i, /dotbot/i, /mj12bot/i, /sogou/i, /exabot/i, /bot\b/i, /crawler/i, /spider/i, /headless/i];
+      var VPN_RES = [/vpn/i, /proton/i, /nordvpn/i, /surfshark/i, /expressvpn/i, /mullvad/i, /private internet/i, /datacamp/i, /m247/i, /leaseweb/i, /digitalocean/i, /vultr/i, /linode/i, /hetzner/i, /ovh/i, /amazon/i, /aws/i, /google cloud/i, /azure/i, /cloudflare/i, /warp/i, /tunnel/i, /proxy/i, /hosting/i, /datacenter/i, /data center/i];
+      function isBotUA(ua) { return BOT_RES.some(function (re) { return re.test(ua); }); }
+      function looksVpn(org, isp) {
+        var s = ((org || '') + ' ' + (isp || '')).toLowerCase();
+        return VPN_RES.some(function (re) { return re.test(s); });
+      }
+      function detectVisitor() {
+        var ua = navigator.userAgent || '';
+        if (isBotUA(ua) || navigator.webdriver) {
+          console.log('%c🤖 crawler detected', 'color:#f59e0b;font-weight:bold;font-size:14px;');
+          console.log('user-agent: ' + ua);
+          console.log('webdriver: ' + !!navigator.webdriver);
+          return Promise.resolve({ type: 'crawler', ua: ua });
+        }
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, 5000);
+        return fetch('https://ipwho.is/', { signal: ctrl.signal })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            clearTimeout(timer);
+            if (!d || !d.success) throw new Error('lookup failed');
+            var org = (d.connection && (d.connection.org || d.connection.isp)) || '';
+            var isp = (d.connection && d.connection.isp) || '';
+            var vpn = looksVpn(org, isp);
+            if (vpn) {
+              console.log('%c🛡️ likely VPN / datacenter', 'color:#a855f7;font-weight:bold;font-size:14px;');
+              console.log('ip: ' + d.ip + ' · isp/org: ' + (isp || org) + ' · asn: ' + (d.connection && d.connection.asn));
+              console.log('best-effort guess — datacenter/vpn isp names are a hint, not proof.');
+            } else {
+              console.log('%c👋 human visitor', 'color:#34d399;font-weight:bold;font-size:14px;');
+              console.log('ip: ' + d.ip + ' · isp: ' + (isp || org) + ' · ' + (d.city || '') + ', ' + (d.country || ''));
+            }
+            return { type: vpn ? 'vpn/datacenter' : 'human', ip: d.ip, org: org, city: d.city, country: d.country };
+          })
+          .catch(function () {
+            clearTimeout(timer);
+            console.log('visitor check: could not look up ip (ipwho.is blocked/offline?) — ua says human, no bot strings found.');
+            return { type: 'unknown', ua: ua };
+          });
+      }
+      try { detectVisitor(); } catch (e) { /* best-effort */ }
+      window.micah.detect = detectVisitor;
+      window.micah.visitor = detectVisitor;
+
       // Konami code: up up down down left right left right b a
       // Toggles CRT mode — the scanlines + glow button up in the header.
       var KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
