@@ -1558,9 +1558,7 @@ body.mode-mac .dock-btn { border-radius: 16px; background: rgba(255,255,255,0.14
 .notepad-area:focus { border-color: var(--border-accent); }
 
 /* Cursor cat — optional, off by default, never blocks clicks */
-#cursor-cat { position: fixed; left: 0; top: 0; width: 56px; height: 48px; pointer-events: none; z-index: 250; will-change: transform; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); }
-/* hide the cat while the boot screen is up (z-index 300) — it appears once the boot screen is removed */
-#boot-screen ~ #cursor-cat { display: none; }
+#cursor-cat { position: fixed; left: 0; top: 0; width: 56px; height: 48px; pointer-events: none; z-index: 250; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); }
 #cursor-cat svg { display: block; width: 56px; height: auto; }
 #cursor-cat .cat-asleep { display: none; }
 #cursor-cat.sleeping .cat-asleep { display: block; }
