@@ -3450,6 +3450,72 @@
         selectPalette(parseInt(item.getAttribute('data-i'), 10) || 0);
       });
     })();
+
+    // =========================================================================
+    // CONSOLE EASTER EGGS — for people who open DevTools and look around
+    // =========================================================================
+    (function consoleEasterEggs() {
+      var style = 'background:#38bdf8;color:#080b12;font-weight:bold;padding:2px 6px;border-radius:4px;';
+      var dim = 'color:#7dd3fc;';
+      try {
+        console.log('%c hey, you found the console. ', style);
+        console.log('%cnicely done — most people never look here.', dim);
+        console.log('%c  __  __ _           _       \n |  \\/  (_)         | |      \n | \\  / |_  ___ __ _| |__    \n | |\\/| | |/ __/ _` | \'_ \\   \n | |  | | | (_| (_| | | | |  \n |_|  |_|_|\\___\\__,_|_| |_|  ', 'color:#38bdf8;font-family:monospace;');
+        console.log('%cthe cake is a lie. try typing micah.help() in here.', dim);
+      } catch (e) { /* console is best-effort */ }
+
+      // Interactive console API: micah.help(), micah.portal(), etc.
+      window.micah = {
+        help: function () {
+          console.log('%cmicah.help()', style);
+          console.log('  micah.whoami()  — who is micah');
+          console.log('  micah.portal()  — ???');
+          console.log('  micah.cake()    — the cake');
+          console.log('  micah.sudo()    — try it');
+          console.log('  micah.konami()  — hint for the classic code');
+          return 'pick one, or just keep poking around.';
+        },
+        whoami: function () {
+          console.log('micah gentry — student, developer & sysadmin. c#, lua, python, arch, docker, zfs, unity.');
+          return 'micah@homelab:~$ whoami → micah';
+        },
+        portal: function () {
+          console.log('%cnow you\'re thinking with portals.', 'color:#f59e0b;font-weight:bold;');
+          return 'the cake is a lie.';
+        },
+        cake: function () {
+          console.log('%cthe cake is a lie.', 'color:#f43f5e;font-weight:bold;');
+          return 'there is no cake. there never was.';
+        },
+        sudo: function () {
+          console.log('micah is not in the sudoers file. this incident will be reported to micah.');
+          return 'nice try.';
+        },
+        konami: function () {
+          console.log('up, up, down, down, left, right, left, right, b, a — try it on the page.');
+          return '↑ ↑ ↓ ↓ ← → ← → b a';
+        }
+      };
+
+      // Konami code: up up down down left right left right b a
+      // Toggles CRT mode — the scanlines + glow button up in the header.
+      var KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+      var konamiPos = 0;
+      document.addEventListener('keydown', function (e) {
+        var key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+        if (key === KONAMI[konamiPos]) {
+          konamiPos++;
+          if (konamiPos === KONAMI.length) {
+            konamiPos = 0;
+            var btn = document.getElementById('crt-toggle');
+            if (btn) btn.click();
+            console.log('%c↑ ↑ ↓ ↓ ← → ← → b a — konami! crt mode toggled.', 'color:#a855f7;font-weight:bold;');
+          }
+        } else {
+          konamiPos = (key === KONAMI[0]) ? 1 : 0;
+        }
+      });
+    })();
   </script>
 </body>
 </html>
