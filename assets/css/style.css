@@ -1430,6 +1430,8 @@
 
     /* Back to top */
     .to-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 90; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-accent); background: var(--bg-surface-elevated); color: var(--accent); font-size: 1.1rem; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity 0.25s ease, transform 0.25s ease; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+/* back-to-top was sitting on top of the "Desktop" button in Classic mode */
+body.mode-classic .to-top { bottom: 5rem; }
     .to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
     .to-top:hover { background: rgba(var(--accent-rgb), 0.16); }
 
@@ -1529,7 +1531,15 @@ body.mode-mac .dock-btn { border-radius: 16px; background: rgba(255,255,255,0.14
   .desktop-icons { flex-direction: row; flex-wrap: wrap; }
   .desktop-icon { width: 68px; }
   .desktop-hint { display: none; }
-  .dock-btn { width: 46px; height: 46px; font-size: 1.25rem; }
+  .dock-btn { width: 44px; height: 44px; font-size: 1.25rem; flex-shrink: 0; }
+  /* top bar scrolls sideways instead of cutting the mode switcher off */
+  .os-topbar { overflow-x: auto; scrollbar-width: none; }
+  .os-topbar::-webkit-scrollbar { display: none; }
+  .os-topbar > * { flex-shrink: 0; }
+  .os-clock { display: none; }
+  /* dock scrolls sideways instead of squeezing 9 icons off-screen */
+  .dock { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .dock::-webkit-scrollbar { display: none; }
 }
 
 /* Terminal window: single scrollbar, card fills the window, no chopped neofetch */
@@ -1572,3 +1582,17 @@ body:not(.mode-classic) .cat-toggle-classic { display: none; }
 
 /* My Favorite Songs — Spotify embed */
 .spotify-embed { width: 100%; height: 352px; border: 0; border-radius: 12px; display: block; }
+
+/* Mobile: smaller cat, tighter top bar so it does not overflow a phone */
+@media (max-width: 640px) {
+  #cursor-cat, #cursor-cat svg { width: 36px; }
+  #cursor-cat { height: 32px; }
+  .os-topbar { gap: 0.5rem; padding: 0 0.5rem; }
+  .os-clock #os-date { display: none; }
+  .cat-toggle { padding: 0.2rem 0.45rem; font-size: 0.72rem; }
+  .mode-btn { padding: 0.25rem 0.4rem; }
+}
+/* Touch-only devices have no mouse cursor for the cat to follow, so hide its toggle */
+@media (pointer: coarse) and (not (pointer: fine)) {
+  .cat-toggle { display: none; }
+}
