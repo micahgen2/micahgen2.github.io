@@ -967,6 +967,67 @@
     })();
 
     // =========================================================================
+    // CURSOR CAT — optional, OFF by default. Turn it on with the
+    // "cat: off/on" button in the top bar (desktop mode) or the floating
+    // button (classic mode). Choice is saved in localStorage, the cat
+    // never leaves your browser and never blocks clicks.
+    (function cursorCat() {
+      var KEY = 'micah_cat';
+      var cat = document.getElementById('cursor-cat');
+      var toggles = document.querySelectorAll('.cat-toggle');
+      if (!cat) return;
+      var enabled = false;
+      try { enabled = localStorage.getItem(KEY) === '1'; } catch (e) {}
+      var tx = window.innerWidth - 80, ty = window.innerHeight - 80; // target (cursor)
+      var x = tx, y = ty; // cat position
+      var lastMove = 0, raf = null, facing = 1;
+      function syncToggles() {
+        toggles.forEach(function (b) {
+          b.textContent = enabled ? '🐱 cat: on' : '🐱 cat: off';
+          b.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+        });
+      }
+      function frame(now) {
+        if (!enabled) return;
+        var dx = tx - x, dy = ty - y, dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist > 2) {
+          x += dx * 0.12; y += dy * 0.12;
+          if (Math.abs(dx) > 4) facing = dx > 0 ? 1 : -1;
+          lastMove = now;
+        }
+        // sleep if the cursor has not moved for 5s
+        cat.textContent = (now - lastMove > 5000) ? '😴' : '🐱';
+        cat.style.transform = 'translate(' + x + 'px, ' + y + 'px) scaleX(' + facing + ')';
+        raf = requestAnimationFrame(frame);
+      }
+      function setEnabled(on) {
+        enabled = !!on;
+        try { localStorage.setItem(KEY, enabled ? '1' : '0'); } catch (e) {}
+        syncToggles();
+        if (enabled) {
+          cat.hidden = false;
+          tx = window.innerWidth / 2; ty = window.innerHeight - 100;
+          x = tx; y = ty; lastMove = performance.now();
+          if (raf) cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(frame);
+        } else {
+          cat.hidden = true;
+          if (raf) cancelAnimationFrame(raf);
+          raf = null;
+        }
+      }
+      document.addEventListener('pointermove', function (e) {
+        tx = e.clientX - 16; ty = e.clientY - 16;
+      });
+      toggles.forEach(function (b) {
+        b.addEventListener('click', function () { setEnabled(!enabled); });
+      });
+      syncToggles();
+      if (enabled) setEnabled(true);
+      window.micah = window.micah || {};
+      window.micah.cat = setEnabled;
+    })();
+
     // DESKTOP OS MODE — Linux (default) / macOS / Classic switcher
     // =========================================================================
     (function desktopOS() {

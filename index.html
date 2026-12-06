@@ -47,6 +47,8 @@
 
   <!-- Desktop OS shell: Linux / macOS / Classic switcher, default Linux -->
   <button id="classic-desktop-btn" class="classic-desktop-btn" hidden title="Open desktop mode">&#128421;&#65039; Desktop</button>
+  <div id="cursor-cat" hidden aria-hidden="true">🐱</div>
+  <button id="cat-toggle-classic" class="cat-toggle cat-toggle-classic" title="Toggle the cursor cat — off by default" aria-pressed="false">🐱 cat: off</button>
   <div id="desktop" hidden aria-label="Desktop">
     <div class="os-topbar">
       <div class="os-top-left">
@@ -58,6 +60,7 @@
       </div>
       <div class="os-clock"><span id="os-clock">--:--</span> <span id="os-date"></span></div>
       <div class="os-top-right">
+        <button id="cat-toggle" class="cat-toggle" title="Toggle the cursor cat — off by default" aria-pressed="false">🐱 cat: off</button>
         <div class="mode-switcher" role="group" aria-label="Desktop style">
           <button class="mode-btn" data-mode="linux">Linux</button>
           <button class="mode-btn" data-mode="mac">macOS</button>
