@@ -76,8 +76,6 @@
             <div style="border-bottom: 1px dashed var(--border-subtle); margin-bottom: 0.4rem;"></div>
             <div class="term-row"><span class="term-key">OS:</span> <span class="term-val">Arch Linux x86_64</span></div>
             <div class="term-row"><span class="term-key">Host:</span> <span class="term-val">Ryzen Homelab Server</span></div>
-            <div class="term-row"><span class="term-key">Kernel:</span> <span class="term-val">6.x.x-zen</span></div>
-            <div class="term-row"><span class="term-key">Uptime:</span> <span class="term-val">42 days, 7 hours</span></div>
             <div class="term-row"><span class="term-key">Shell:</span> <span class="term-val">zsh 5.9</span></div>
             <div class="term-row"><span class="term-key">WM / DE:</span> <span class="term-val">Tiling WM + Wayland</span></div>
             <div class="term-row"><span class="term-key">Memory:</span> <span class="term-val">32GiB ECC DDR4</span></div>
@@ -469,7 +467,7 @@
         '[  OK  ] started wireguard.service — mesh vpn',
         '[  OK  ] reached target graphical interface',
         '',
-        'starting micahgen2.github.io ...'
+        'starting micahgen2.com ...'
       ];
       let i = 0, done = false;
       const iv = setInterval(function () {
@@ -1097,7 +1095,7 @@
             '<button data-url="https://example.com">example.com</button>' +
             '<button data-url="https://en.wikipedia.org/wiki/Linux">wikipedia: linux</button>' +
             '<button data-url="https://en.wikipedia.org/wiki/Portal_(video_game)">wikipedia: portal</button>' +
-            '<button data-url="https://micahgen2.github.io/">micahgen2.github.io</button>' +
+            '<button data-url="https://micahgen2.com/">micahgen2.com</button>' +
             '<button data-url="https://micahgen2.pages.dev/">pages.dev mirror</button>' +
             '<button data-url="https://micahgen2githubio.vercel.app/">vercel mirror</button>' +
           '</div>' +
