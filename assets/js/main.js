@@ -1070,14 +1070,15 @@
         projects: { title: 'Projects', icon: '📁', label: 'Projects', sel: '#projects' },
         repos: { title: 'Repos — open-source/', icon: '📦', label: 'Repos', sel: '#repos' },
         homelab: { title: 'Homelab', icon: '🖥️', label: 'Homelab', sel: '#homelab' },
+        selfhosted: { title: 'Self-Hosted Services', icon: '🛰️', label: 'Self-Hosted', sel: '#selfhosted' },
         about: { title: 'About — overview.md', icon: '📄', label: 'About', sel: '#about' },
         spotlight: { title: 'Rec Room Spotlight', icon: '⭐', label: 'Rec Room', sel: '#spotlight' },
         timeline: { title: 'Timeline — history.log', icon: '🕐', label: 'Timeline', sel: '#timeline' },
         music: { title: 'My Favorite Songs', icon: '🎵', label: 'Music', sel: '#music' },
         files: { title: 'Files', icon: '🗂️', label: 'Files', builtin: 'files' }
       };
-      var DOCK_ORDER = ['terminal', 'browser', 'sandbox', 'notepad', 'projects', 'repos', 'homelab', 'about', 'files'];
-      var ICON_ORDER = ['terminal', 'browser', 'sandbox', 'notepad', 'projects', 'repos', 'homelab', 'spotlight', 'timeline', 'music', 'files'];
+      var DOCK_ORDER = ['terminal', 'browser', 'sandbox', 'notepad', 'projects', 'repos', 'homelab', 'selfhosted', 'about', 'files'];
+      var ICON_ORDER = ['terminal', 'browser', 'sandbox', 'notepad', 'projects', 'repos', 'homelab', 'selfhosted', 'spotlight', 'timeline', 'music', 'files'];
       var windows = {};
       var zTop = 10;
       var moved = {}; // appId -> {el, placeholder}
