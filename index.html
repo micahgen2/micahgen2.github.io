@@ -89,6 +89,7 @@
       <li><a href="#timeline"><span class="tree-icon">🕐</span>history.log</a></li>
       <li><a href="#music"><span class="tree-icon">🎵</span>my-favorite-songs.md</a></li>
       <li><a href="#homelab"><span class="tree-icon">🖥️</span>homelab/</a></li>
+      <li><a href="#selfhosted"><span class="tree-icon">🌐</span>selfhosted/</a></li>
       <li><a href="#buildlog"><span class="tree-icon">🔨</span>build.log</a></li>
       <li><a href="#uses"><span class="tree-icon">🧰</span>uses.md</a></li>
       <li><a href="#connect"><span class="tree-icon">✉️</span>contact</a></li>
@@ -121,6 +122,7 @@
           <li><a href="#projects">Projects</a></li>
           <li><a href="#repos">Repos</a></li>
           <li><a href="#homelab">Homelab</a></li>
+          <li><a href="#selfhosted">Self-Hosted</a></li>
           <li><a href="#connect">Connect</a></li>
         </ul>
 
@@ -1012,11 +1014,106 @@
         </div>
       </section>
 
+      <!-- Self-Hosted Services -->
+      <section id="selfhosted">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-tag">// 08</span> Self-Hosted Services
+          </h2>
+          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">live on micahgen2.com</span>
+        </div>
+        <p class="section-note">real services, running in Docker on my laptop, public via Cloudflare Tunnel. no fake status here — they're up when my laptop is up.</p>
+        <div class="project-grid project-grid--two">
+          <article class="project-card" data-cat="infra">
+            <div>
+              <div class="project-header">
+                <span class="project-badge active">💬 Chat</span>
+                <span style="font-size: 1.2rem;">🐱</span>
+              </div>
+              <h3 class="project-title">Micah's Universe — Meowcord</h3>
+              <p class="project-desc">
+                My own Discord clone, self-hosted. Make an account, join in, and chat — same idea as Discord, but the server is mine.
+              </p>
+              <ul class="project-features">
+                <li>Open registration — no invite needed</li>
+                <li>Runs in Docker, public at chat.micahgen2.com</li>
+                <li>Terms of Service: <a href="/tos">micahgen2.com/tos</a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="project-links">
+                <a href="https://chat.micahgen2.com/" target="_blank" rel="noopener noreferrer">Open chat.micahgen2.com &rarr;</a>
+              </div>
+              <div class="project-tags">
+                <span class="project-tag">Meowcord</span>
+                <span class="project-tag">Docker</span>
+                <span class="project-tag">Self-Hosted</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-cat="infra">
+            <div>
+              <div class="project-header">
+                <span class="project-badge homelab">🐦 Social</span>
+                <span style="font-size: 1.2rem;">✖️</span>
+              </div>
+              <h3 class="project-title">Xitter</h3>
+              <p class="project-desc">
+                My own Twitter clone, self-hosted — the real Twitter web client, running on my own backend. Invite-only, ask me for a code.
+              </p>
+              <ul class="project-features">
+                <li>Invite-only signups, email verification works</li>
+                <li>Runs in Docker, public at xitter.micahgen2.com</li>
+                <li>Posts, replies, likes, DMs — the full Twitter feel</li>
+              </ul>
+            </div>
+            <div>
+              <div class="project-links">
+                <a href="https://xitter.micahgen2.com/" target="_blank" rel="noopener noreferrer">Open xitter.micahgen2.com &rarr;</a>
+              </div>
+              <div class="project-tags">
+                <span class="project-tag">Xitter</span>
+                <span class="project-tag">Docker</span>
+                <span class="project-tag">Self-Hosted</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-cat="infra">
+            <div>
+              <div class="project-header">
+                <span class="project-badge utility">🦋 Social</span>
+                <span style="font-size: 1.2rem;">🌐</span>
+              </div>
+              <h3 class="project-title">Bluesky — @micahgen2.com</h3>
+              <p class="project-desc">
+                Not self-hosted (yet) — but my handle is my own domain. Same account, same posts, just @micahgen2.com instead of @micahgen2.bsky.social.
+              </p>
+              <ul class="project-features">
+                <li>Custom domain handle, verified with a DNS record</li>
+                <li>No ads, chronological timeline</li>
+              </ul>
+            </div>
+            <div>
+              <div class="project-links">
+                <a href="https://bsky.app/profile/micahgen2.com" target="_blank" rel="noopener noreferrer">Follow @micahgen2.com &rarr;</a>
+              </div>
+              <div class="project-tags">
+                <span class="project-tag">Bluesky</span>
+                <span class="project-tag">AT Protocol</span>
+                <span class="project-tag">Custom Domain</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <!-- Build Log -->
       <section id="buildlog">
         <div class="section-header">
           <h2 class="section-title">
-            <span class="section-tag">// 08</span> Build Log
+            <span class="section-tag">// 09</span> Build Log
           </h2>
           <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">build.log</span>
         </div>
@@ -1042,7 +1139,7 @@
       <section id="uses">
         <div class="section-header">
           <h2 class="section-title">
-            <span class="section-tag">// 09</span> Uses
+            <span class="section-tag">// 10</span> Uses
           </h2>
           <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">uses.md</span>
         </div>
@@ -1086,7 +1183,7 @@
       <section id="facts">
         <div class="section-header">
           <h2 class="section-title">
-            <span class="section-tag">// 10</span> Quick Facts & Thoughts
+            <span class="section-tag">// 11</span> Quick Facts & Thoughts
           </h2>
           <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">trivia.txt</span>
         </div>
