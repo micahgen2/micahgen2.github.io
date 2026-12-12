@@ -61,10 +61,9 @@ ul{padding-left:20px;margin:8px 0}
 iframe{max-width:100%;border:2px solid #61364a;background:#fff1f6}
 footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-top:20px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff1f6;padding:8px;z-index:5}
-#cat{position:fixed;left:0;bottom:8px;font-size:22px;pointer-events:none;transition:left 8s linear;z-index:4}
 @media(max-width:1100px){.grid{grid-template-columns:240px minmax(0,1fr)}.right{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
 @media(max-width:900px){.grid{grid-template-columns:1fr}nav{position:static;max-width:none;justify-content:center;margin-bottom:8px}.panel{padding:22px 18px}h1{margin-top:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cat{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -258,16 +257,12 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <p class="small">Last updated December 2026. · Local time <span id="local-time">--:--:--</span></p>
 </footer>
 </div>
-<div id="cat" aria-hidden="true">🐈</div>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 function tick(){document.getElementById('local-time').textContent=new Date().toLocaleTimeString();}
 tick();setInterval(tick,1000);
 var b=document.getElementById('copy-discord');
 b.addEventListener('click',function(){var n=document.getElementById('copy-note');if(navigator.clipboard){navigator.clipboard.writeText('micahgen2').then(function(){n.textContent='copied discord username: micahgen2';},function(){n.textContent='discord: micahgen2';});}else{n.textContent='discord: micahgen2';}});
-var cat=document.getElementById('cat'),right=false;
-function roam(){right=!right;cat.style.left=right?'calc(100vw - 40px)':'0';cat.style.transform=right?'scaleX(1)':'scaleX(-1)';}
-setTimeout(roam,500);setInterval(roam,8500);
 </script>
 </body>
 </html>
