@@ -1,1333 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Micah Gentry - Developer, Sysadmin, and Builder. Portfolio, projects, and homelab showcase." />
-  <meta name="google-site-verification" content="2h0YFNG4thnMdqk1YcFtMj0RohX_hjPSOkYzuHd5ZMk" />
-  <title>Micah Gentry | Developer &amp; Sysadmin</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="theme-color" content="#080b12" />
-  <meta property="og:title" content="Micah Gentry | Developer &amp; Sysadmin" />
-  <meta property="og:description" content="Micah Gentry - Developer, Sysadmin, and Builder. Portfolio, projects, and homelab showcase." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://micahgen2.com/" />
-  <meta property="og:image" content="https://micahgen2.com/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Micah Gentry — dev // sysadmin // builder" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://micahgen2.com/og-image.png" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Micah Gentry",
-    "url": "https://micahgen2.com/",
-    "jobTitle": "Developer & Sysadmin",
-    "sameAs": ["https://github.com/micahgen2", "https://twitter.com/MicahGen2"]
-  }
-  </script>
-  
-  <!-- Preconnect Google Fonts for performance -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <noscript><style>#boot-screen { display: none; } .reveal { opacity: 1 !important; transform: none !important; } #hero-net { display: none; }</style></noscript>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Micah Gentry - Developer, Sysadmin, and Builder. Portfolio, projects, and homelab showcase." />
+<meta name="google-site-verification" content="2h0YFNG4thnMdqk1YcFtMj0RohX_hjPSOkYzuHd5ZMk" />
+<title>Micah Gentry | Developer &amp; Sysadmin</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#f9dbe7" />
+<meta property="og:title" content="Micah Gentry | Developer &amp; Sysadmin" />
+<meta property="og:description" content="Micah Gentry - Developer, Sysadmin, and Builder. Portfolio, projects, and homelab showcase." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://micahgen2.com/" />
+<meta property="og:image" content="https://micahgen2.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Micah Gentry — dev // sysadmin // builder" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://micahgen2.com/og-image.png" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Micah Gentry","url":"https://micahgen2.com/","jobTitle":"Developer & Sysadmin","sameAs":["https://github.com/micahgen2","https://twitter.com/MicahGen2"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#61364a;font:15px/1.8 "IBM Plex Mono",ui-monospace,monospace;background:#fdf4f8;background-image:repeating-conic-gradient(#fbe4ee 0 25%,#fdf4f8 0 50%);background-size:28px 28px}
+a{color:#c06a8d;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover,a:focus-visible{color:#61364a;background:#fff1f6}
+:focus-visible{outline:3px dashed #c06a8d;outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding:24px 20px 40px}
+.panel{background:#f9dbe7;border:2px solid #61364a;border-radius:0;box-shadow:4px 4px 0 #d9a9bd;padding:28px}
+header.panel{background:linear-gradient(180deg,#fff1f6,#fbe4ee);text-align:center;position:relative;margin-bottom:20px;padding:36px 28px 28px}
+nav{position:absolute;top:16px;right:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:60%}
+nav a,.btn{display:inline-block;background:#fff1f6;color:#61364a;border:2px solid #61364a;box-shadow:3px 3px 0 #d9a9bd;padding:2px 10px;text-decoration:none;font-size:13px}
+nav a:hover,.btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 #d9a9bd;background:#f9dbe7}
+h1,h2,h3{font-family:"DotGothic16","Pixelify Sans",monospace;font-weight:400;line-height:1.15}
+h1{font-size:clamp(42px,7vw,68px);margin:28px 0 4px;text-align:center}
+h1 .pink{color:#c06a8d}
+h2{font-size:30px;text-align:center;margin:8px 0 14px}
+h3{font-size:20px;margin:0 0 6px}
+.tagline{text-align:center;margin:0}
+.kaomoji{text-align:center;font-size:17px;letter-spacing:2px;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:260px minmax(0,1fr) 400px;gap:20px;align-items:start}
+.col{display:grid;gap:20px}
+.avatar{width:112px;height:112px;display:block;margin:0 auto 10px;image-rendering:pixelated}
+.center{text-align:center}.small{font-size:13px}.label{color:#c06a8d;text-transform:uppercase;letter-spacing:1px;font-size:12px}
+hr{border:0;border-top:2px dashed #e8b7cb;margin:30px 0}
+ul{padding-left:20px;margin:8px 0}
+.spec{list-style:none;padding:0}.spec li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #e8b7cb;padding:4px 0}
+.card{background:#fff1f6;border:1px dashed #c06a8d;border-radius:6px;padding:16px 18px;margin:14px 0}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{background:#fff1f6;border:1px solid #61364a;padding:1px 9px;font-size:13px}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.b88{width:88px;min-height:31px;display:inline-flex;align-items:center;justify-content:center;text-align:center;background:#fff1f6;border:2px solid #61364a;box-shadow:2px 2px 0 #d9a9bd;color:#61364a;text-decoration:none;font-size:11px;line-height:1.25;padding:3px}
+.b88.alt{background:#61364a;color:#fff1f6}.b88.rose{background:#c06a8d;color:#fff}
+.social{display:block;background:#fff1f6;border:1px dashed #c06a8d;border-radius:6px;padding:12px 16px;margin:10px 0;text-decoration:none;color:#61364a}
+.social b{color:#c06a8d}
+iframe{max-width:100%;border:2px solid #61364a;background:#fff1f6}
+footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-top:20px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff1f6;padding:8px;z-index:5}
+#cat{position:fixed;left:0;bottom:8px;font-size:22px;pointer-events:none;transition:left 8s linear;z-index:4}
+@media(max-width:1100px){.grid{grid-template-columns:240px minmax(0,1fr)}.right{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+@media(max-width:900px){.grid{grid-template-columns:1fr}nav{position:static;max-width:none;justify-content:center;margin-bottom:8px}.panel{padding:22px 18px}h1{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cat{display:none}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#about">Skip to content</a>
-  <div id="scroll-progress" aria-hidden="true"></div>
-
-  <!-- Boot sequence overlay (JS fills the lines, ~1s, click / any key skips) -->
-  <div id="boot-screen" aria-hidden="true"><pre id="boot-lines"></pre><div class="boot-skip">press any key or click to skip</div></div>
-  <div id="crt-overlay" hidden aria-hidden="true"></div>
-
-  <!-- Desktop OS shell: Linux / macOS / Classic switcher, default Linux -->
-  <button id="classic-desktop-btn" class="classic-desktop-btn" hidden title="Open desktop mode">&#128421;&#65039; Desktop</button>
-  <div id="cursor-cat" hidden aria-hidden="true"><span class="cat-awake"><svg viewBox="0 0 72 48" width="56" height="38" aria-hidden="true"><path d="M10 30 Q2 22 6 10" stroke="#d97706" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="34" cy="32" rx="20" ry="11" fill="#f59e0b"/><path d="M28 22 L30 30 M36 21 L37 30 M44 22 L43 30" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/><rect x="22" y="38" width="5" height="8" rx="2" fill="#f59e0b"/><rect x="32" y="38" width="5" height="8" rx="2" fill="#f59e0b"/><rect x="42" y="38" width="5" height="8" rx="2" fill="#f59e0b"/><circle cx="56" cy="24" r="11" fill="#f59e0b"/><path d="M48 16 L47 6 L54 12 Z" fill="#f59e0b"/><path d="M60 14 L63 5 L66 13 Z" fill="#f59e0b"/><path d="M49 14 L48.5 9 L52 12 Z" fill="#fca5a5"/><circle cx="59" cy="22" r="1.8" fill="#1f2937"/><path d="M64 26 L70 24 M64 29 L70 30" stroke="#1f2937" stroke-width="1" opacity="0.6"/></svg></span><span class="cat-asleep"><svg viewBox="0 0 64 44" width="56" height="38" aria-hidden="true"><ellipse cx="30" cy="30" rx="22" ry="10" fill="#f59e0b"/><path d="M12 28 Q8 36 18 36" stroke="#d97706" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="48" cy="26" r="9" fill="#f59e0b"/><path d="M42 19 L41 11 L47 16 Z" fill="#f59e0b"/><path d="M52 18 L54 10 L58 16 Z" fill="#f59e0b"/><path d="M45 25 Q47 27 49 25" stroke="#1f2937" stroke-width="1.5" fill="none" stroke-linecap="round"/><text x="54" y="10" font-size="10" fill="#94a3b8" font-family="monospace">z</text><text x="60" y="4" font-size="8" fill="#94a3b8" font-family="monospace">z</text></svg></span></div>
-  <button id="cat-toggle-classic" class="cat-toggle cat-toggle-classic" title="Toggle the cursor cat — off by default" aria-pressed="false">🐱 cat: off</button>
-  <div id="desktop" hidden aria-label="Desktop">
-    <div class="os-topbar">
-      <div class="os-top-left">
-        <span class="os-logo" id="os-logo">🐧 MicahOS</span>
-        <span class="os-top-item" data-open-app="files">Files</span>
-        <span class="os-top-item" data-open-app="terminal">Terminal</span>
-        <span class="os-top-item" data-open-app="browser">Browser</span>
-        <a class="os-top-item" href="https://github.com/micahgen2/micahgen2.github.io" target="_blank" rel="noopener noreferrer">Open Source</a>
-      </div>
-      <div class="os-clock"><span id="os-clock">--:--</span> <span id="os-date"></span></div>
-      <div class="os-top-right">
-        <button id="cat-toggle" class="cat-toggle" title="Toggle the cursor cat — off by default" aria-pressed="false">🐱 cat: off</button>
-        <div class="mode-switcher" role="group" aria-label="Desktop style">
-          <button class="mode-btn" data-mode="linux">Linux</button>
-          <button class="mode-btn" data-mode="mac">macOS</button>
-          <button class="mode-btn" data-mode="classic">Classic</button>
-        </div>
-      </div>
-    </div>
-    <div class="desktop-area" id="desktop-area">
-      <div class="desktop-icons" id="desktop-icons"></div>
-      <div id="windows"></div>
-      <div class="desktop-hint">double-click an icon, or use the dock below. try the browser app — some sites block framing and will stay blank.</div>
-    </div>
-    <nav class="dock" id="dock" aria-label="Dock"></nav>
-  </div>
-
-  <!-- IDE-style file tree (desktop sidebar / mobile slide-over) -->
-  <aside class="file-tree" id="file-tree" aria-label="Site file tree">
-    <div class="tree-title">Explorer</div>
-    <ul class="tree-list">
-      <li><a href="#about"><span class="tree-icon">📄</span>about.md</a></li>
-      <li><a href="#toolbox"><span class="tree-icon">📄</span>skills.json</a></li>
-      <li class="tree-dir">▾ projects/</li>
-      <li><a href="#spotlight"><span class="tree-icon">⭐</span>recroom-spotlight.md</a></li>
-      <li><a href="#projects"><span class="tree-icon">📁</span>featured</a></li>
-      <li><a href="#repos"><span class="tree-icon">📁</span>open-source/</a></li>
-      <li><a href="#timeline"><span class="tree-icon">🕐</span>history.log</a></li>
-      <li><a href="#music"><span class="tree-icon">🎵</span>my-favorite-songs.md</a></li>
-      <li><a href="#homelab"><span class="tree-icon">🖥️</span>homelab/</a></li>
-      <li><a href="#selfhosted"><span class="tree-icon">🌐</span>selfhosted/</a></li>
-      <li><a href="#buildlog"><span class="tree-icon">🔨</span>build.log</a></li>
-      <li><a href="#uses"><span class="tree-icon">🧰</span>uses.md</a></li>
-      <li><a href="#connect"><span class="tree-icon">✉️</span>contact</a></li>
-    </ul>
-    <div class="tree-foot">micah@homelab: ~<br>dark mode only —<br>light mode was never an option</div>
-  </aside>
-  <div class="tree-backdrop" id="tree-backdrop" hidden></div>
-
-  <!-- Ambient Light Background Grids & Orbs -->
-  <div class="bg-canvas" aria-hidden="true">
-    <div class="bg-grid"></div>
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-    <div class="glow-orb orb-3"></div>
-  </div>
-
-  <div class="container">
-    
-    <!-- Top Navigation Header -->
-    <header>
-      <nav class="navbar" aria-label="Main Navigation">
-        <a href="#" class="nav-brand">
-          <div class="brand-icon">M</div>
-          <span>micah.gentry</span>
-        </a>
-
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#toolbox">Toolbox</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#repos">Repos</a></li>
-          <li><a href="#homelab">Homelab</a></li>
-          <li><a href="#selfhosted">Self-Hosted</a></li>
-          <li><a href="#connect">Connect</a></li>
-        </ul>
-
-        <div class="nav-actions">
-          <button id="hamburger" class="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="file-tree">☰</button>
-          <div class="status-pill" title="Live status">
-            <span class="status-dot"></span>
-            <span>in homelab</span>
-          </div>
-
-          <!-- Theme accent picker (named, persisted in localStorage) -->
-          <div class="theme-picker" id="theme-picker">
-            <button class="theme-picker-btn" id="theme-picker-btn" aria-haspopup="true" aria-expanded="false" title="Switch accent theme">
-              <span class="theme-dot" id="theme-dot"></span>
-              <span id="theme-name">Cyan</span>
-              <span class="theme-caret">▾</span>
-            </button>
-            <div class="theme-menu" id="theme-menu" role="menu" hidden>
-              <button class="theme-option" role="menuitem" data-theme-set="default"><span class="theme-swatch" style="background:#38bdf8"></span>Cyan<span class="theme-check"></span></button>
-              <button class="theme-option" role="menuitem" data-theme-set="emerald"><span class="theme-swatch" style="background:#10b981"></span>Emerald<span class="theme-check"></span></button>
-              <button class="theme-option" role="menuitem" data-theme-set="violet"><span class="theme-swatch" style="background:#a855f7"></span>Violet<span class="theme-check"></span></button>
-              <button class="theme-option" role="menuitem" data-theme-set="amber"><span class="theme-swatch" style="background:#f59e0b"></span>Amber<span class="theme-check"></span></button>
-              <button class="theme-option" role="menuitem" data-theme-set="rose"><span class="theme-swatch" style="background:#f43f5e"></span>Rose<span class="theme-check"></span></button>
-            </div>
-          </div>
-          <button id="crt-toggle" class="crt-toggle" aria-pressed="false" title="CRT mode — scanlines + glow">CRT</button>
-          <button id="palette-btn" class="palette-btn" title="Command palette — Ctrl+K" aria-label="Open command palette">⌘K</button>
-        </div>
-      </nav>
-    </header>
-
-    <!-- Hero Section -->
-    <main>
-      <section class="hero">
-        <canvas id="hero-net" class="hero-net" aria-hidden="true"></canvas>
-        <div class="hero-content">
-          <div class="hero-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
-            </svg>
-            <span id="role-typer">dev // sysadmin // builder</span><span class="type-caret" aria-hidden="true"></span>
-          </div>
-
-          <h1 class="hero-title">
-            Hey, I'm <span class="gradient-text">Micah</span>.
-          </h1>
-
-          <p class="hero-subtitle">
-            Tinkering with backend architecture, self-hosting unreasonable amounts of data, and building games when I'm not fighting system configs.
-          </p>
-
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                <line x1="8" y1="21" x2="16" y2="21"></line>
-                <line x1="12" y1="17" x2="12" y2="21"></line>
-              </svg>
-              <span>Explore Projects</span>
-            </a>
-
-            <button class="btn btn-secondary" onclick="copyContact('email', 'micah@patrick-gentry.net')">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span>Copy Email</span>
-            </button>
-
-            <a href="https://github.com/micahgen2" target="_blank" rel="noopener noreferrer" class="btn-icon" title="GitHub: @micahgen2">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-            </a>
-
-            <a href="https://twitter.com/MicahGen2" target="_blank" rel="noopener noreferrer" class="btn-icon" title="Twitter: @MicahGen2">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
-            </a>
-
-            <a href="#homelab" class="btn-icon" title="Homelab Infrastructure">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                <line x1="6" y1="18" x2="6.01" y2="18"></line>
-              </svg>
-            </a>
-          </div>
-
-          <div class="hero-stats">
-            <span><strong>14</strong> public repos</span>
-            <span><strong>48TB</strong> ZFS homelab</span>
-            <span><strong>C# · Python · Lua</strong></span>
-          </div>
-
-          <!-- EDIT THIS LINE to change the "currently building" project -->
-          <div class="now-building">
-            <span class="now-dot" aria-hidden="true"></span>
-            <span>currently building: <strong>Rec Room revival backend</strong> — a from-scratch Photon replacement</span>
-          </div>
-        </div>
-
-        <!-- Interactive Terminal Widget -->
-        <div class="terminal-card" aria-label="Interactive Terminal">
-          <div class="terminal-header">
-            <div class="terminal-dots">
-              <span class="terminal-dot dot-red"></span>
-              <span class="terminal-dot dot-yellow"></span>
-              <span class="terminal-dot dot-green"></span>
-            </div>
-            <div class="terminal-title">micah@homelab:~ (zsh)</div>
-            <div style="font-size: 0.7rem; color: var(--text-dim);">SSH: 22</div>
-          </div>
-
-          <div class="terminal-tabs">
-            <button class="term-tab active" onclick="switchTermTab('neofetch')">neofetch</button>
-            <button class="term-tab" onclick="switchTermTab('whoami')">whoami</button>
-            <button class="term-tab" onclick="switchTermTab('services')">services</button>
-            <button class="term-tab" onclick="switchTermTab('hobbies')">hobbies</button>
-          </div>
-
-          <div class="terminal-body" id="terminal-content">
-            <!-- No-JS fallback: static neofetch output. With JS, the tabs and the
-                 command line below replace this content. -->
-            <div style="display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap;">
-              <div style="color: var(--accent); font-weight: bold; line-height: 1.2; font-family: monospace; white-space: pre;">      /\
-     /  \
-    /    \
-   /      \
-  /   ,,   \
- /   |  |   \
-/_-''    ''-\</div>
-              <div style="flex: 1; min-width: 200px;">
-                <div class="term-row"><span class="term-key">micah@homelab</span></div>
-                <div style="border-bottom: 1px dashed var(--border-subtle); margin-bottom: 0.4rem;"></div>
-                <div class="term-row"><span class="term-key">OS:</span> <span class="term-val">Arch Linux x86_64</span></div>
-                <div class="term-row"><span class="term-key">Host:</span> <span class="term-val">Ryzen Homelab Server</span></div>
-                <div class="term-row"><span class="term-key">Shell:</span> <span class="term-val">zsh 5.9</span></div>
-                <div class="term-row"><span class="term-key">WM / DE:</span> <span class="term-val">Tiling WM + Wayland</span></div>
-                <div class="term-row"><span class="term-key">Memory:</span> <span class="term-val">32GiB ECC DDR4</span></div>
-                <div class="term-row"><span class="term-key">Storage:</span> <span class="term-val">48TB ZFS Pool</span></div>
-              </div>
-            </div>
-            <div class="term-row"><span style="color: #34d399;">micah@homelab:~$</span> <span class="term-val">echo "Ready to build"</span></div>
-            <div class="term-row"><span class="term-val">Ready to build</span></div>
-            <div class="term-prompt">
-              <span>micah@homelab:~$</span> <span>type 'help' to explore</span>
-            </div>
-          </div>
-          <form class="term-input-line" id="term-form" autocomplete="off">
-            <label class="term-input-prompt" for="term-input">micah@homelab:~$</label>
-            <input id="term-input" type="text" placeholder="type 'help'" spellcheck="false" aria-label="Terminal command" />
-          </form>
-        </div>
-      </section>
-
-      <!-- About Section -->
-      <section id="about">
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="section-tag">// 01</span> About Me
-          </h2>
-          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">overview.md</span>
-        </div>
-
-        <div class="about-grid">
-          <div class="card">
-            <h3 class="card-title">
-              <span>Passionate Systems Developer</span>
-            </h3>
-            <p class="bio-text">
-              I'm a student and developer passionate about low-level systems, robust backend infrastructure, and game logic. I'm gay, he/him.
-              When I'm not writing code in <strong>C#</strong>, <strong>Lua</strong>, or <strong>Python</strong>, I'm usually tweaking desktop environments on <strong>Arch Linux</strong>, configuring my home servers, or hanging out with my dog and cats.
-            </p>
-            <p class="bio-text">
-              I believe in clean architecture, fast execution, self-reliance through self-hosting, and systems that just work without unnecessary overhead.
-            </p>
-          </div>
-
-          <div class="card">
-            <h3 class="card-title" style="font-size: 1.05rem;">
-              <span>System Specs & Vitals</span>
-            </h3>
-            <ul class="spec-list">
-              <li class="spec-item">
-                <span class="spec-name">Primary OS</span>
-                <span class="spec-value mono">Arch Linux</span>
-              </li>
-              <li class="spec-item">
-                <span class="spec-name">Daily Shell</span>
-                <span class="spec-value mono">Zsh + Tmux</span>
-              </li>
-              <li class="spec-item">
-                <span class="spec-name">Core Focus</span>
-                <span class="spec-value">Backend & Games</span>
-              </li>
-              <li class="spec-item">
-                <span class="spec-name">Pronouns</span>
-                <span class="spec-value mono">he/him</span>
-              </li>
-              <li class="spec-item">
-                <span class="spec-name">Companion</span>
-                <span class="spec-value">🐕 Dog + 🐈 Cats</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="card" style="grid-column: 1 / -1;">
-            <h3 class="card-title" style="font-size: 1.05rem;">
-              <span>Contacts</span>
-            </h3>
-            <div class="connect-actions">
-              <a href="mailto:micah@patrick-gentry.net" class="copy-chip">
-                <span>Email: micah@patrick-gentry.net</span>
-              </a>
-              <button class="copy-chip" onclick="copyContact('discord', 'micahgen2')">
-                <span>Discord: @micahgen2</span>
-              </button>
-              <a href="https://github.com/micahgen2" target="_blank" rel="noopener noreferrer" class="copy-chip">
-                <span>GitHub: @micahgen2</span>
-              </a>
-              <a href="https://twitter.com/MicahGen2" target="_blank" rel="noopener noreferrer" class="copy-chip">
-                <span>Twitter: @MicahGen2</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Toolbox & Tech Stack -->
-      <section id="toolbox">
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="section-tag">// 02</span> Toolbox & Tech Stack
-          </h2>
-          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">skills.json</span>
-        </div>
-
-        <div class="stack-grid">
-          <!-- Languages -->
-          <div class="stack-category">
-            <div class="stack-cat-title">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-              <span>Languages</span>
-            </div>
-            <div class="tech-pills">
-              <span class="tech-pill"><strong>C#</strong> (.NET)</span>
-              <span class="tech-pill"><strong>Lua</strong></span>
-              <span class="tech-pill"><strong>Python 3</strong></span>
-              <span class="tech-pill"><strong>Bash / Shell</strong></span>
-              <span class="tech-pill"><strong>SQL</strong> (PostgreSQL)</span>
-              <span class="tech-pill"><strong>HTML5 / CSS3</strong></span>
-            </div>
-          </div>
-
-          <!-- Systems & Infrastructure -->
-          <div class="stack-category">
-            <div class="stack-cat-title">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-              <span>Systems & Infra</span>
-            </div>
-            <div class="tech-pills">
-              <span class="tech-pill"><strong>Arch Linux</strong></span>
-              <span class="tech-pill"><strong>Docker & Compose</strong></span>
-              <span class="tech-pill"><strong>ZFS & NAS Storage</strong></span>
-              <span class="tech-pill"><strong>Self-Hosting</strong></span>
-              <span class="tech-pill"><strong>Caddy / Nginx</strong></span>
-              <span class="tech-pill"><strong>Git & CI/CD</strong></span>
-              <span class="tech-pill"><strong>WireGuard VPN</strong></span>
-            </div>
-          </div>
-
-          <!-- Game Dev & Tools -->
-          <div class="stack-category">
-            <div class="stack-cat-title">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="8" cy="12" r="2"></circle><path d="M15 12h2"></path><path d="M16 11v2"></path></svg>
-              <span>Game Dev & Workflow</span>
-            </div>
-            <div class="tech-pills">
-              <span class="tech-pill"><strong>Unity Engine</strong></span>
-              <span class="tech-pill"><strong>Custom Game Mechanics</strong></span>
-              <span class="tech-pill"><strong>Lua Scripting Sandboxes</strong></span>
-              <span class="tech-pill"><strong>Neovim / VS Code</strong></span>
-              <span class="tech-pill"><strong>System Automation</strong></span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Featured Projects -->
-      <section id="projects">
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="section-tag">// 03</span> Projects & Experiments
-          </h2>
-          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">featured_repos</span>
-        </div>
-
-        <div class="filter-row" id="project-filters" role="group" aria-label="Filter projects">
-          <button class="filter-chip active" data-filter="all">All</button>
-          <button class="filter-chip" data-filter="game">🎮 Game</button>
-          <button class="filter-chip" data-filter="infra">🖥️ Infra</button>
-          <button class="filter-chip" data-filter="tooling">⚡ Tooling</button>
-          <button class="filter-chip" data-filter="env">🛡️ Environment</button>
-        </div>
-
-        <div class="project-grid project-grid--two">
-          <!-- Project 1: Game Dev -->
-          <article class="project-card" data-cat="game">
-            <div>
-              <div class="project-header">
-                <span class="project-badge active">🎮 Game Engine</span>
-                <span style="font-size: 1.2rem;">🕹️</span>
-              </div>
-              <h3 class="project-title">Game Mechanics & Sandboxes</h3>
-              <p class="project-desc">
-                Custom gameplay systems, modular player controllers, and sandbox mechanics in Unity using C# and Lua runtime scripting.
-              </p>
-              <ul class="project-features">
-                <li>Component-based physics and interaction frameworks</li>
-                <li>Embedded Lua scripting for modding & toolkits</li>
-                <li>Dynamic level tools and state management</li>
-              </ul>
-            </div>
-            <div>
-              <div class="project-links">
-                <span class="muted-note">Unity experiments in private repos for now</span>
-              </div>
-              <div class="project-tags">
-                <span class="project-tag">Unity</span>
-                <span class="project-tag">C#</span>
-                <span class="project-tag">Lua</span>
-                <span class="project-tag">Game Logic</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 2: Home Server & Storage -->
-          <article class="project-card" data-cat="infra">
-            <div>
-              <div class="project-header">
-                <span class="project-badge homelab">🖥️ Infrastructure</span>
-                <span style="font-size: 1.2rem;">💾</span>
-              </div>
-              <h3 class="project-title">Private Homelab & Storage Node</h3>
-              <p class="project-desc">
-                Single Ryzen home server with a 48TB encrypted ZFS pool, private Git servers, secure remote tunnels, and container orchestration.
-              </p>
-              <ul class="project-features">
-                <li>Automated encrypted snapshot routines (ZFS)</li>
-                <li>Docker-compose microservice architecture</li>
-                <li>Encrypted mesh networking via WireGuard</li>
-              </ul>
-            </div>
-            <div>
-              <div class="project-links">
-                <a href="#homelab">See the homelab setup &rarr;</a>
-              </div>
-              <div class="project-tags">
-                <span class="project-tag">Arch Linux</span>
-                <span class="project-tag">Docker</span>
-                <span class="project-tag">ZFS</span>
-                <span class="project-tag">Self-Hosted</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3: Automation & Utilities -->
-          <article class="project-card" data-cat="tooling">
-            <div>
-              <div class="project-header">
-                <span class="project-badge utility">⚡ Tooling</span>
-                <span style="font-size: 1.2rem;">⚙️</span>
-              </div>
-              <h3 class="project-title">Automation & System Utilities</h3>
-              <p class="project-desc">
-                Command-line tools for the unglamorous jobs — network diagnostics that name the layer at fault, and safe USB image flashing for Linux.
-              </p>
-              <ul class="project-features">
-                <li>wtfnet: runs the checks you'd run by hand when the internet breaks</li>
-                <li>usb-flasher: .iso, .img, .xz, .gz, .bz2, .zip and .zst support</li>
-                <li>Both open source on GitHub</li>
-              </ul>
-            </div>
-            <div>
-              <div class="project-links">
-                <a href="https://github.com/micahgen2/wtfnet" target="_blank" rel="noopener noreferrer">wtfnet &rarr;</a>
-                <a href="https://github.com/micahgen2/usb-flasher" target="_blank" rel="noopener noreferrer">usb-flasher &rarr;</a>
-              </div>
-              <div class="project-tags">
-                <span class="project-tag">Python</span>
-                <span class="project-tag">Bash</span>
-                <span class="project-tag">Systemd</span>
-                <span class="project-tag">CLI</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 4: Dotfiles & Environment -->
-          <article class="project-card" data-cat="env">
-            <div>
-              <div class="project-header">
-                <span class="project-badge active">🛡️ Environment</span>
-                <span style="font-size: 1.2rem;">💻</span>
-              </div>
-              <h3 class="project-title">Arch Linux Workstation Config</h3>
-              <p class="project-desc">
-                Carefully tuned dotfiles and keyboard-driven window management configurations optimized for zero bloat, high responsiveness, and developer ergonomics.
-              </p>
-              <ul class="project-features">
-                <li>Modular Zsh & Tmux development workflow</li>
-                <li>Custom status monitoring widgets and color tokens</li>
-                <li>Automated deployment scripts for fresh machines</li>
-              </ul>
-            </div>
-            <div>
-              <div class="project-links">
-                <a href="https://github.com/micahgen2/pacgui" target="_blank" rel="noopener noreferrer">pacgui — Arch package manager &rarr;</a>
-                <span class="muted-note">Dotfiles not public yet</span>
-              </div>
-              <div class="project-tags">
-                <span class="project-tag">Arch Linux</span>
-                <span class="project-tag">Zsh</span>
-                <span class="project-tag">Dotfiles</span>
-                <span class="project-tag">Neovim</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Featured Spotlight: Rec Room Revival Backend -->
-      <section id="spotlight">
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="section-tag">// 04</span> Spotlight: Rec Room Revival
-          </h2>
-          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">recroom-backend.md</span>
-        </div>
-
-        <div class="spotlight card">
-          <div class="spotlight-copy">
-            <span class="project-badge active">🚧 In progress</span>
-            <h3>A from-scratch backend for Rec Room</h3>
-            <p class="project-desc">
-              The official servers won't be around forever, so I'm rebuilding the server side from the ground up — reverse-engineered from the game itself, not from docs.
-            </p>
-            <ul class="project-features">
-              <li>ASP.NET Core backend with a custom SignalR replacement for Photon</li>
-              <li>Reverse-engineered via IL2CPP analysis and Wireshark packet capture</li>
-              <li>Runs on an Oracle Cloud Ampere A1 ARM VM, game traffic over UDP 5058</li>
-              <li>Deployed with GitHub Actions CI/CD</li>
-            </ul>
-            <div class="project-tags">
-              <span class="project-tag">ASP.NET Core</span>
-              <span class="project-tag">SignalR</span>
-              <span class="project-tag">C#</span>
-              <span class="project-tag">Oracle A1 ARM</span>
-              <span class="project-tag">UDP 5058</span>
-            </div>
-          </div>
-          <div class="spotlight-diagram" role="img" aria-label="Architecture diagram: the Rec Room game client connects over SignalR and HTTP to an ASP.NET Core backend on an Oracle Ampere A1 ARM VM, deployed by GitHub Actions CI/CD.">
-            <svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
-              <rect class="diag-box" x="30" y="10" width="300" height="52" rx="10" />
-              <text class="diag-text" x="180" y="42" text-anchor="middle">Rec Room game client</text>
-              <text class="diag-arrow" x="180" y="80" text-anchor="middle">↓ SignalR + HTTP</text>
-              <rect class="diag-box diag-accent-box" x="30" y="92" width="300" height="52" rx="10" />
-              <text class="diag-text" x="180" y="118" text-anchor="middle">ASP.NET Core backend</text>
-              <text class="diag-sub" x="180" y="136" text-anchor="middle">custom SignalR Photon replacement</text>
-              <text class="diag-arrow" x="180" y="162" text-anchor="middle">↓ runs on</text>
-              <rect class="diag-box" x="30" y="174" width="300" height="52" rx="10" />
-              <text class="diag-text" x="180" y="200" text-anchor="middle">Oracle Ampere A1 ARM VM</text>
-              <text class="diag-sub" x="180" y="218" text-anchor="middle">game traffic · UDP 5058</text>
-              <rect class="diag-box diag-dashed" x="30" y="248" width="300" height="52" rx="10" />
-              <text class="diag-text" x="180" y="274" text-anchor="middle">GitHub Actions CI/CD</text>
-              <text class="diag-sub" x="180" y="292" text-anchor="middle">build + deploy ↑</text>
-            </svg>
-          </div>
-        </div>
-      </section>
-
-      <!-- Open Source Repos -->
-      <section id="repos">
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="section-tag">// 05</span> Open Source
-          </h2>
-          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">public_repos</span>
-        </div>
-
-        <!-- Contribution graph (third-party image; ghchart.rcti.io is down, so this uses the github-readme-activity-graph service instead. If the image fails, only the image hides — the caption stays.) -->
-        <figure class="contrib-card">
-          <img src="https://github-readme-activity-graph.vercel.app/graph?username=micahgen2&theme=github-dark&hide_border=true" alt="Micah's GitHub contribution graph" loading="lazy" onerror="this.style.display='none'" />
-          <figcaption>contributions on GitHub — <a href="https://github.com/micahgen2" target="_blank" rel="noopener noreferrer">github.com/micahgen2</a></figcaption>
-        </figure>
-
-        <div class="repo-search">
-          <input id="repo-search" type="search" placeholder="filter repos — try python, terminal, swift…" aria-label="Filter repositories" />
-          <span class="repo-count" id="repo-count"></span>
-        </div>
-
-        <div class="project-grid">
-          <article class="project-card">
-            <div>
-              <div class="project-header">
-                <span class="project-badge utility">Swift</span>
-                <span style="font-size: 1.2rem;">&#128421;</span>
-              </div>
-              <h3 class="project-title mono">vmforge</h3>
-              <p class="project-desc">
-                Download OS images and run them as VMs on your Mac. ARM64 guests run at near-native speed, x86_64 guests via QEMU.
-              </p>
-              <div class="repo-meta">Updated Nov 8, 2026 · ★ 0</div>
-              <div class="repo-lang"><span class="lang-dot" style="background:#F05138"></span><span class="lang-name">Swift</span></div>
-            </div>
-            <div>
-              <a class="repo-link" href="https://github.com/micahgen2/vmforge" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
-              <div class="project-tags">
-                <span class="project-tag">Swift</span>
-                <span class="project-tag">macOS</span>
-                <span class="project-tag">Virtualization</span>
-              </div>
-            </div>
-          </article>
-          <article class="project-card">
-            <div>
-              <div class="project-header">
-                <span class="project-badge active">C#</span>
-                <span style="font-size: 1.2rem;">&#9000;</span>
-              </div>
-              <h3 class="project-title mono">WinLinuxTerm</h3>
-              <p class="project-desc">
-                Windows Terminal Emulator with Linux command emulation written in C# (.NET 10).
-              </p>
-              <div class="repo-meta">Updated Sep 5, 2026 · ★ 0</div>
-              <div class="repo-lang"><span class="lang-dot" style="background:#178600"></span><span class="lang-name">C#</span></div>
-            </div>
-            <div>
-              <a class="repo-link" href="https://github.com/micahgen2/WinLinuxTerm" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
-              <div class="project-tags">
-                <span class="project-tag">C#</span>
-                <span class="project-tag">.NET 10</span>
-                <span class="project-tag">Terminal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-header">
-                <span class="project-badge utility">Python</span>
-                <span style="font-size: 1.2rem;">&#128230;</span>
-              </div>
-              <h3 class="project-title mono">pacgui</h3>
-              <p class="project-desc">
-                Modern GTK4 / Libadwaita graphical package manager for Arch Linux &amp; ALPM distributions.
-              </p>
-              <div class="repo-meta">Updated Aug 28, 2026 · ★ 0</div>
-              <div class="repo-lang"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></div>
-            </div>
-            <div>
-              <a class="repo-link" href="https://github.com/micahgen2/pacgui" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
-              <div class="project-tags">
-                <span class="project-tag">Python</span>
-                <span class="project-tag">GTK4</span>
-                <span class="project-tag">Arch Linux</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-header">
-                <span class="project-badge homelab">C#</span>
-                <span style="font-size: 1.2rem;">&#128200;</span>
-              </div>
-              <h3 class="project-title mono">SysMonCSharp</h3>
-              <p class="project-desc">
-                Modern, high-performance system monitor written in C# with an Avalonia desktop GUI, Spectre.Console TUI, and embedded web dashboard.
-              </p>
-              <div class="repo-meta">Updated Aug 13, 2026 · ★ 0</div>
-              <div class="repo-lang"><span class="lang-dot" style="background:#178600"></span><span class="lang-name">C#</span></div>
-            </div>
-            <div>
-              <a class="repo-link" href="https://github.com/micahgen2/SysMonCSharp" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
-              <div class="project-tags">
-                <span class="project-tag">C#</span>
-                <span class="project-tag">Avalonia</span>
-                <span class="project-tag">Monitoring</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-header">
-                <span class="project-badge utility">Python</span>
-                <span style="font-size: 1.2rem;">&#128190;</span>
-              </div>
-              <h3 class="project-title mono">usb-flasher</h3>
-              <p class="project-desc">
-                High-performance, safe USB disk image flasher for Linux supporting .iso, .img, .xz, .gz, .bz2, .zip, and .zst.
-              </p>
-              <div class="repo-meta">Updated Aug 22, 2026 · ★ 0</div>
-              <div class="repo-lang"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></div>
-            </div>
-            <div>
-              <a class="repo-link" href="https://github.com/micahgen2/usb-flasher" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
-              <div class="project-tags">
-                <span class="project-tag">Python</span>
-                <span class="project-tag">Linux</span>
-                <span class="project-tag">CLI</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-header">
-                <span class="project-badge active">TypeScript</span>
-                <span style="font-size: 1.2rem;">&#128172;</span>
-              </div>
-              <h3 class="project-title mono">aethercord</h3>
-              <p class="project-desc">
-                A custom Discord client, built from scratch.
-              </p>
-              <div class="repo-meta">Updated Aug 30, 2026 · ★ 0</div>
-              <div class="repo-lang"><span class="lang-dot" style="background:#3178c6"></span><span class="lang-name">TypeScript</span></div>
-            </div>
-            <div>
-              <a class="repo-link" href="https://github.com/micahgen2/aethercord" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
-              <div class="project-tags">
-                <span class="project-tag">TypeScript</span>
-                <span class="project-tag">Discord</span>
-                <span class="project-tag">Client</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-header">
-                <span class="project-badge utility">Python</span>
-                <span style="font-size: 1.2rem;">&#127760;</span>
-              </div>
-              <h3 class="project-title mono">wtfnet</h3>
-              <p class="project-desc">
-                A network diagnostic battery with an attitude problem. Runs the checks you would run by hand when the internet is broken, shows the exact command and raw output, and names the layer most likely at fault.
-              </p>
-              <div class="repo-meta">Updated Oct 24, 2026 · ★ 0</div>
-              <div class="repo-lang"><span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span></div>
-            </div>
-            <div>
-              <a class="repo-link" href="https://github.com/micahgen2/wtfnet" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
-              <div class="project-tags">
-                <span class="project-tag">Python</span>
-                <span class="project-tag">Networking</span>
-                <span class="project-tag">Diagnostics</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-header">
-                <span class="project-badge active">TypeScript</span>
-                <span style="font-size: 1.2rem;">&#127916;</span>
-              </div>
-              <h3 class="project-title mono">zentube-desktop</h3>
-              <p class="project-desc">
-                A custom, distraction-free, privacy-friendly YouTube desktop client. Ad-free via Invidious and Piped proxies, with a Zen Mode that hides recommendations, sidebars, and comments.
-              </p>
-              <div class="repo-meta">Updated Sep 6, 2026 · ★ 0</div>
-              <div class="repo-lang"><span class="lang-dot" style="background:#3178c6"></span><span class="lang-name">TypeScript</span></div>
-            </div>
-            <div>
-              <a class="repo-link" href="https://github.com/micahgen2/zentube-desktop" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
-              <div class="project-tags">
-                <span class="project-tag">TypeScript</span>
-                <span class="project-tag">Electron</span>
-                <span class="project-tag">React</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-header">
-                <span class="project-badge active">TypeScript</span>
-                <span style="font-size: 1.2rem;">&#127925;</span>
-              </div>
-              <h3 class="project-title mono">aether-spotify</h3>
-              <p class="project-desc">
-                A modern, dark-themed custom Spotify client with direct in-browser playback via the official Spotify Web Playback SDK and zero-backend PKCE auth.
-              </p>
-              <div class="repo-meta">Updated Sep 2, 2026 · ★ 0</div>
-              <div class="repo-lang"><span class="lang-dot" style="background:#3178c6"></span><span class="lang-name">TypeScript</span></div>
-            </div>
-            <div>
-              <a class="repo-link" href="https://github.com/micahgen2/aether-spotify" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
-              <div class="project-tags">
-                <span class="project-tag">TypeScript</span>
-                <span class="project-tag">React</span>
-                <span class="project-tag">Spotify</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-header">
-                <span class="project-badge homelab">C#</span>
-                <span style="font-size: 1.2rem;">&#128187;</span>
-              </div>
-              <h3 class="project-title mono">SysMon</h3>
-              <p class="project-desc">
-                Windows desktop system monitor written in C#. Live CPU, memory, disk, and network cards with sparklines, plus a process list, in a dark WinForms UI.
-              </p>
-              <div class="repo-meta">Updated Aug 29, 2026 · ★ 0</div>
-              <div class="repo-lang"><span class="lang-dot" style="background:#178600"></span><span class="lang-name">C#</span></div>
-            </div>
-            <div>
-              <a class="repo-link" href="https://github.com/micahgen2/SysMon" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
-              <div class="project-tags">
-                <span class="project-tag">C#</span>
-                <span class="project-tag">.NET 10</span>
-                <span class="project-tag">WinForms</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div>
-              <div class="project-header">
-                <span class="project-badge utility">Swift</span>
-                <span style="font-size: 1.2rem;">&#128241;</span>
-              </div>
-              <h3 class="project-title mono">LegacyAppInstaller</h3>
-              <p class="project-desc">
-                iOS app that finds historical App Store builds, downloads authentic .ipa files directly from Apple CDN servers, and installs them on-device with no computer needed.
-              </p>
-              <div class="repo-meta">Updated Aug 18, 2026 · ★ 0</div>
-              <div class="repo-lang"><span class="lang-dot" style="background:#F05138"></span><span class="lang-name">Swift</span></div>
-            </div>
-            <div>
-              <a class="repo-link" href="https://github.com/micahgen2/LegacyAppInstaller" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
-              <div class="project-tags">
-                <span class="project-tag">Swift</span>
-                <span class="project-tag">iOS</span>
-                <span class="project-tag">IPA</span>
-              </div>
-            </div>
-          </article>
-
-
-          <article class="project-card">
-            <div>
-              <div class="project-header">
-                <span class="project-badge homelab">More</span>
-                <span style="font-size: 1.2rem;">&#128025;</span>
-              </div>
-              <h3 class="project-title">Everything else lives on GitHub</h3>
-              <p class="project-desc">
-                Bots, desktop apps, experiments, and works in progress, all under one profile.
-              </p>
-            </div>
-            <div>
-              <a class="repo-link" href="https://github.com/micahgen2?tab=repositories" target="_blank" rel="noopener noreferrer">Browse all repos &rarr;</a>
-              <div class="project-tags">
-                <span class="project-tag">GitHub</span>
-                <span class="project-tag">@micahgen2</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Timeline -->
-      <section id="timeline">
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="section-tag">// 06</span> How I Got Here
-          </h2>
-          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">history.log</span>
-        </div>
-
-        <ol class="timeline">
-          <li class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <span class="timeline-when">ongoing</span>
-            <h3>Mainline Linux kernel patches</h3>
-            <p>Patches accepted upstream for the HP ProBook 450 G8 — audio, Bluetooth, and battery fixes, now part of the kernel.</p>
-          </li>
-          <li class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <span class="timeline-when">ongoing</span>
-            <h3>Nintendo DS emulator, from scratch</h3>
-            <p>CPU and PPU done, audio/SPU in progress. Building a handheld emulator one component at a time.</p>
-          </li>
-          <li class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <span class="timeline-when">in progress</span>
-            <h3>Rec Room revival backend</h3>
-            <p>A from-scratch ASP.NET Core backend replacing Photon, reverse-engineered from the game itself.</p>
-          </li>
-          <li class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <span class="timeline-when">ongoing</span>
-            <h3>Homelab build</h3>
-            <p>Ryzen server, 32GB ECC RAM, 48TB encrypted ZFS pool — self-hosting everything that matters.</p>
-          </li>
-          <li class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <span class="timeline-when">Nov 1, 2026</span>
-            <h3>Windows + CachyOS dual boot</h3>
-            <p>Windows for the anti-cheat games, Linux for everything else. Both on one drive, GRUB in charge.</p>
-          </li>
-        </ol>
-      </section>
-
-      <!-- Homelab Architecture & Services -->
-      <section id="homelab">
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="section-tag">// 07</span> Homelab Topology
-          </h2>
-          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">status: self-hosted</span>
-        </div>
-
-        <div class="homelab-banner">
-          <div class="homelab-header-wrap">
-            <div>
-              <h3 style="font-size: 1.2rem; margin-bottom: 0.25rem;">Dedicated Self-Hosted Stack</h3>
-              <p style="font-size: 0.88rem; color: var(--text-muted);">
-                Running private infrastructure with privacy, performance, and complete data ownership.
-              </p>
-            </div>
-            <div class="status-pill" style="background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.3); color: #38bdf8;">
-              <span>🌐 LAN + WireGuard WAN</span>
-            </div>
-          </div>
-
-          <!-- Recent crawlers panel: hidden until BOTLOG_ENDPOINT (bottom of
-               page) is set to a public HTTPS URL and /bots returns real
-               visits. A failed fetch leaves it hidden — no fake data. -->
-          <div class="botlog-panel" id="botlog-panel" hidden>
-            <div class="botlog-head">
-              <span class="status-pill"><span class="status-dot"></span><span id="botlog-title">recent crawlers…</span></span>
-              <span class="botlog-summary" id="botlog-summary"></span>
-            </div>
-            <ul class="botlog-list" id="botlog-list"></ul>
-          </div>
-
-                    <div class="rack-wrap">
-            <div class="rack" role="list" aria-label="Homelab rack">
-              <button type="button" class="rack-unit" role="listitem" data-unit="ryzen" data-service="" aria-pressed="true">
-                <span class="rack-leds" aria-hidden="true"><span class="led"></span><span class="led led-amber"></span></span>
-                <span class="rack-name">🖥️ Ryzen Server</span>
-                <span class="rack-sub">48TB ZFS · 32GB ECC</span>
-                <span class="rack-status"></span>
-              </button>
-              <button type="button" class="rack-unit" role="listitem" data-unit="zfs" data-service="" aria-pressed="false">
-                <span class="rack-leds" aria-hidden="true"><span class="led"></span><span class="led led-amber"></span></span>
-                <span class="rack-name">💽 ZFS Storage</span>
-                <span class="rack-sub">RAID-Z · scrubs</span>
-                <span class="rack-status"></span>
-              </button>
-              <button type="button" class="rack-unit" role="listitem" data-unit="wireguard" data-service="" aria-pressed="false">
-                <span class="rack-leds" aria-hidden="true"><span class="led"></span><span class="led led-amber"></span></span>
-                <span class="rack-name">🛡️ WireGuard</span>
-                <span class="rack-sub">encrypted mesh</span>
-                <span class="rack-status"></span>
-              </button>
-              <button type="button" class="rack-unit" role="listitem" data-unit="caddy" data-service="Caddy" aria-pressed="false">
-                <span class="rack-leds" aria-hidden="true"><span class="led"></span><span class="led led-amber"></span></span>
-                <span class="rack-name">🚦 Reverse Proxy</span>
-                <span class="rack-sub">Caddy · TLS</span>
-                <span class="rack-status"></span>
-              </button>
-              <button type="button" class="rack-unit" role="listitem" data-unit="git" data-service="" aria-pressed="false">
-                <span class="rack-leds" aria-hidden="true"><span class="led"></span><span class="led led-amber"></span></span>
-                <span class="rack-name">🐙 Private Git</span>
-                <span class="rack-sub">repos + webhooks</span>
-                <span class="rack-status"></span>
-              </button>
-            </div>
-            <div class="rack-detail card">
-              <h4 id="rack-detail-title">Ryzen Server</h4>
-              <p id="rack-detail-text">The heart of the homelab — main compute and storage node.</p>
-              <div class="rack-specs" id="rack-detail-specs">Ryzen CPU · 32GB ECC RAM · 48TB encrypted ZFS pool</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Self-Hosted Services -->
-      <section id="selfhosted">
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="section-tag">// 08</span> Self-Hosted Services
-          </h2>
-          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">live on micahgen2.com</span>
-        </div>
-        <p class="section-note">real services, running in Docker on my laptop, public via Cloudflare Tunnel. no fake status here — they're up when my laptop is up.</p>
-        <div class="project-grid project-grid--two">
-          <article class="project-card" data-cat="infra">
-            <div>
-              <div class="project-header">
-                <span class="project-badge active">💬 Chat</span>
-                <span style="font-size: 1.2rem;">🐱</span>
-              </div>
-              <h3 class="project-title">Micah's Universe — Meowcord</h3>
-              <p class="project-desc">
-                My own Discord clone, self-hosted. Make an account, join in, and chat — same idea as Discord, but the server is mine.
-              </p>
-              <ul class="project-features">
-                <li>Open registration — no invite needed</li>
-                <li>Runs in Docker, public at chat.micahgen2.com</li>
-                <li>Terms of Service: <a href="/tos">micahgen2.com/tos</a></li>
-              </ul>
-            </div>
-            <div>
-              <div class="project-links">
-                <a href="https://chat.micahgen2.com/" target="_blank" rel="noopener noreferrer">Open chat.micahgen2.com &rarr;</a>
-              </div>
-              <div class="project-tags">
-                <span class="project-tag">Meowcord</span>
-                <span class="project-tag">Docker</span>
-                <span class="project-tag">Self-Hosted</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-cat="infra">
-            <div>
-              <div class="project-header">
-                <span class="project-badge homelab">🐦 Social</span>
-                <span style="font-size: 1.2rem;">✖️</span>
-              </div>
-              <h3 class="project-title">Xitter</h3>
-              <p class="project-desc">
-                My own Twitter clone, self-hosted — the real Twitter web client, running on my own backend. Invite-only, ask me for a code.
-              </p>
-              <ul class="project-features">
-                <li>Invite-only signups, email verification works</li>
-                <li>Runs in Docker, public at xitter.micahgen2.com</li>
-                <li>Posts, replies, likes, DMs — the full Twitter feel</li>
-              </ul>
-            </div>
-            <div>
-              <div class="project-links">
-                <a href="https://xitter.micahgen2.com/" target="_blank" rel="noopener noreferrer">Open xitter.micahgen2.com &rarr;</a>
-              </div>
-              <div class="project-tags">
-                <span class="project-tag">Xitter</span>
-                <span class="project-tag">Docker</span>
-                <span class="project-tag">Self-Hosted</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-cat="infra">
-            <div>
-              <div class="project-header">
-                <span class="project-badge utility">🦋 Social</span>
-                <span style="font-size: 1.2rem;">🌐</span>
-              </div>
-              <h3 class="project-title">Bluesky — @micahgen2.com</h3>
-              <p class="project-desc">
-                Not self-hosted (yet) — but my handle is my own domain. Same account, same posts, just @micahgen2.com instead of @micahgen2.bsky.social.
-              </p>
-              <ul class="project-features">
-                <li>Custom domain handle, verified with a DNS record</li>
-                <li>No ads, chronological timeline</li>
-              </ul>
-            </div>
-            <div>
-              <div class="project-links">
-                <a href="https://bsky.app/profile/micahgen2.com" target="_blank" rel="noopener noreferrer">Follow @micahgen2.com &rarr;</a>
-              </div>
-              <div class="project-tags">
-                <span class="project-tag">Bluesky</span>
-                <span class="project-tag">AT Protocol</span>
-                <span class="project-tag">Custom Domain</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Build Log -->
-      <section id="buildlog">
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="section-tag">// 09</span> Build Log
-          </h2>
-          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">build.log</span>
-        </div>
-        <!-- To add more entries, edit the buildlog-entry articles below in index.html. -->
-        <p class="section-note">$ tail -f build.log &nbsp;— short factual log.</p>
-        <div class="buildlog-list">
-          <article class="buildlog-entry">
-            <h3>Kernel patches accepted upstream <span class="buildlog-status">merged</span></h3>
-            <p>Mainline Linux patches for the HP ProBook 450 G8 — audio, Bluetooth, and battery fixes.</p>
-          </article>
-          <article class="buildlog-entry">
-            <h3>DS emulator: CPU + PPU done <span class="buildlog-status">in progress</span></h3>
-            <p>Nintendo DS emulator built from scratch. CPU and PPU are complete; audio/SPU is next.</p>
-          </article>
-          <article class="buildlog-entry">
-            <h3>Rec Room backend: Photon replacement <span class="buildlog-status">in progress</span></h3>
-            <p>From-scratch ASP.NET Core backend with custom SignalR, reverse-engineered via IL2CPP and Wireshark.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- Uses -->
-      <section id="uses">
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="section-tag">// 10</span> Uses
-          </h2>
-          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">uses.md</span>
-        </div>
-        <div class="uses-grid">
-          <div class="uses-card">
-            <h3>lab · HP ProBook 450 G8</h3>
-            <p>The lab machine. Custom kernels, kexec, reinstalls — Secure Boot off, nothing is sacred here.</p>
-            <ul>
-              <li>CachyOS / Arch</li>
-              <li>Custom-built kernels</li>
-            </ul>
-          </div>
-          <div class="uses-card">
-            <h3>stability · Ubuntu box</h3>
-            <p>The separate Ubuntu machine. Secure Boot on, simply not allowed to have problems.</p>
-            <ul>
-              <li>Ubuntu</li>
-              <li>Secure Boot on</li>
-            </ul>
-          </div>
-          <div class="uses-card">
-            <h3>editors</h3>
-            <p>Where the code happens.</p>
-            <ul>
-              <li>Neovim</li>
-              <li>Rider</li>
-            </ul>
-          </div>
-          <div class="uses-card">
-            <h3>shell</h3>
-            <p>Terminal-first workflow.</p>
-            <ul>
-              <li>Zsh + Tmux</li>
-              <li>Tiling WM + Wayland</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Quick Facts & Philosophy -->
-      <section id="facts">
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="section-tag">// 11</span> Quick Facts & Thoughts
-          </h2>
-          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">trivia.txt</span>
-        </div>
-
-        <div class="facts-grid">
-          <div class="fact-card">
-            <div class="fact-header">
-              <span>🥖 Sourdough Bread</span>
-            </div>
-            <p>
-              Criminally underrated. Fermentation, wild yeast, and a crackling crust are peak kitchen engineering.
-            </p>
-          </div>
-
-          <div class="fact-card">
-            <div class="fact-header">
-              <span>🌧️ Ideal Atmosphere</span>
-            </div>
-            <p>
-              Heavy thunderstorm outside, dark room, glowing code editor, and zero ping notifications.
-            </p>
-          </div>
-
-          <div class="fact-card">
-            <div class="fact-header">
-              <span>⚙️ Tech Philosophy</span>
-            </div>
-            <p>
-              If it has an operating system, it can probably run faster, leaner, and with far less bloat.
-            </p>
-          </div>
-
-          <div class="fact-card">
-            <div class="fact-header">
-              <span>🐾 The Crew</span>
-            </div>
-            <p>
-              Accompanied by one loyal dog and mischievous cats keeping debugging sessions lively.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Open Source -->
-      <!-- My Favorite Songs -->
-      <section id="music">
-        <div class="section-header">
-          <h2 class="section-title">My Favorite Songs</h2>
-          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">spotify playlist</span>
-        </div>
-        <p class="project-desc" style="margin-bottom: 1rem;">every song i have liked on spotify, all 69 of them, in one playlist. this is a snapshot from december 5, 2026 — new likes will not show up here automatically.</p>
-        <iframe class="spotify-embed" title="My Favorite Songs — Spotify playlist" src="https://open.spotify.com/embed/playlist/2SUKN0WH3omi6m7BEXcTT4?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        <p style="margin-top: 0.75rem;"><a href="https://open.spotify.com/playlist/2SUKN0WH3omi6m7BEXcTT4" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Open in Spotify ↗</a></p>
-      </section>
-
-      <section id="opensource">
-        <div class="oss-banner">
-          <span class="oss-icon" aria-hidden="true">&lt;/&gt;</span>
-          <div class="oss-text">
-            <h2>This website is open source.</h2>
-            <p>Every line of it — the desktop, the terminal, the browser, the easter eggs — is on GitHub under the MIT License. Fork it, steal ideas from it, break it, make it yours.</p>
-          </div>
-          <div class="oss-actions">
-            <a href="https://github.com/micahgen2/micahgen2.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View source on GitHub</a>
-            <a href="LICENSE" class="btn btn-secondary">MIT License</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Connect Section -->
-      <section id="connect">
-        <div class="connect-box">
-          <span class="hero-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-            <span>Let's Build Something</span>
-          </span>
-
-          <h2 class="connect-title">Get in Touch</h2>
-          <p class="connect-desc">
-            Whether you want to discuss backend systems, self-hosting setups, game mechanics, or sourdough recipes, feel free to drop a line!
-          </p>
-
-          <div class="connect-actions">
-            <a href="mailto:micah@patrick-gentry.net" class="copy-chip">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><path d="M22 6l-10 7L2 6"></path></svg>
-              <span>Email: micah@patrick-gentry.net</span>
-            </a>
-
-            <button class="copy-chip" onclick="copyContact('discord', 'micahgen2')">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6h-5m0 0H8a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h5m0 0h5a4 4 0 0 0 4-4v-4a4 4 0 0 0-4-4z"></path></svg>
-              <span>Discord: @micahgen2</span>
-            </button>
-
-            <a href="https://github.com/micahgen2" target="_blank" rel="noopener noreferrer" class="copy-chip">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-              <span>GitHub: @micahgen2</span>
-            </a>
-
-            <a href="https://twitter.com/MicahGen2" target="_blank" rel="noopener noreferrer" class="copy-chip">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
-              <span>Twitter: @MicahGen2</span>
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer -->
-    <footer>
-      <div class="footer-cat" title="the portal cat approves" aria-hidden="true"><svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="3" height="3" fill="#232f4a" /><rect x="33" y="0" width="3" height="3" fill="#232f4a" /><rect x="0" y="3" width="3" height="3" fill="#232f4a" /><rect x="3" y="3" width="3" height="3" fill="#232f4a" /><rect x="30" y="3" width="3" height="3" fill="#232f4a" /><rect x="33" y="3" width="3" height="3" fill="#232f4a" /><rect x="0" y="6" width="3" height="3" fill="#232f4a" /><rect x="3" y="6" width="3" height="3" fill="#232f4a" /><rect x="6" y="6" width="3" height="3" fill="#232f4a" /><rect x="9" y="6" width="3" height="3" fill="#232f4a" /><rect x="12" y="6" width="3" height="3" fill="#232f4a" /><rect x="15" y="6" width="3" height="3" fill="#232f4a" /><rect x="18" y="6" width="3" height="3" fill="#232f4a" /><rect x="21" y="6" width="3" height="3" fill="#232f4a" /><rect x="24" y="6" width="3" height="3" fill="#232f4a" /><rect x="27" y="6" width="3" height="3" fill="#232f4a" /><rect x="30" y="6" width="3" height="3" fill="#232f4a" /><rect x="33" y="6" width="3" height="3" fill="#232f4a" /><rect x="0" y="9" width="3" height="3" fill="#232f4a" /><rect x="3" y="9" width="3" height="3" fill="#232f4a" /><rect x="6" y="9" width="3" height="3" fill="#232f4a" /><rect x="9" y="9" width="3" height="3" fill="#232f4a" /><rect x="12" y="9" width="3" height="3" fill="#232f4a" /><rect x="15" y="9" width="3" height="3" fill="#232f4a" /><rect x="18" y="9" width="3" height="3" fill="#232f4a" /><rect x="21" y="9" width="3" height="3" fill="#232f4a" /><rect x="24" y="9" width="3" height="3" fill="#232f4a" /><rect x="27" y="9" width="3" height="3" fill="#232f4a" /><rect x="30" y="9" width="3" height="3" fill="#232f4a" /><rect x="33" y="9" width="3" height="3" fill="#232f4a" /><rect x="0" y="12" width="3" height="3" fill="#232f4a" /><rect x="3" y="12" width="3" height="3" fill="#232f4a" /><rect x="6" y="12" width="3" height="3" fill="#232f4a" /><rect x="9" y="12" width="3" height="3" fill="#232f4a" /><rect x="12" y="12" width="3" height="3" fill="#232f4a" /><rect x="15" y="12" width="3" height="3" fill="#232f4a" /><rect x="18" y="12" width="3" height="3" fill="#232f4a" /><rect x="21" y="12" width="3" height="3" fill="#232f4a" /><rect x="24" y="12" width="3" height="3" fill="#232f4a" /><rect x="27" y="12" width="3" height="3" fill="#232f4a" /><rect x="30" y="12" width="3" height="3" fill="#232f4a" /><rect x="33" y="12" width="3" height="3" fill="#232f4a" /><rect x="0" y="15" width="3" height="3" fill="#232f4a" /><rect x="3" y="15" width="3" height="3" fill="#232f4a" /><rect x="6" y="15" width="3" height="3" fill="#232f4a" /><rect x="9" y="15" width="3" height="3" fill="#232f4a" /><rect x="12" y="15" width="3" height="3" fill="#232f4a" /><rect x="15" y="15" width="3" height="3" fill="#232f4a" /><rect x="18" y="15" width="3" height="3" fill="#232f4a" /><rect x="21" y="15" width="3" height="3" fill="#232f4a" /><rect x="24" y="15" width="3" height="3" fill="#232f4a" /><rect x="27" y="15" width="3" height="3" fill="#232f4a" /><rect x="30" y="15" width="3" height="3" fill="#232f4a" /><rect x="33" y="15" width="3" height="3" fill="#232f4a" /><rect x="3" y="18" width="3" height="3" fill="#232f4a" /><rect x="6" y="18" width="3" height="3" fill="#232f4a" /><rect x="9" y="18" width="3" height="3" fill="#232f4a" /><rect x="12" y="18" width="3" height="3" fill="#232f4a" /><rect x="15" y="18" width="3" height="3" fill="#232f4a" /><rect x="18" y="18" width="3" height="3" fill="#232f4a" /><rect x="21" y="18" width="3" height="3" fill="#232f4a" /><rect x="24" y="18" width="3" height="3" fill="#232f4a" /><rect x="27" y="18" width="3" height="3" fill="#232f4a" /><rect x="30" y="18" width="3" height="3" fill="#232f4a" /><rect x="3" y="21" width="3" height="3" fill="#232f4a" /><rect x="6" y="21" width="3" height="3" fill="#232f4a" /><rect x="9" y="21" width="3" height="3" fill="#232f4a" /><rect x="12" y="21" width="3" height="3" fill="#232f4a" /><rect x="15" y="21" width="3" height="3" fill="#232f4a" /><rect x="18" y="21" width="3" height="3" fill="#232f4a" /><rect x="21" y="21" width="3" height="3" fill="#232f4a" /><rect x="24" y="21" width="3" height="3" fill="#232f4a" /><rect x="27" y="21" width="3" height="3" fill="#232f4a" /><rect x="30" y="21" width="3" height="3" fill="#232f4a" /><rect x="3" y="24" width="3" height="3" fill="#232f4a" /><rect x="6" y="24" width="3" height="3" fill="#232f4a" /><rect x="9" y="24" width="3" height="3" fill="#232f4a" /><rect x="12" y="24" width="3" height="3" fill="#232f4a" /><rect x="15" y="24" width="3" height="3" fill="#232f4a" /><rect x="18" y="24" width="3" height="3" fill="#232f4a" /><rect x="21" y="24" width="3" height="3" fill="#232f4a" /><rect x="24" y="24" width="3" height="3" fill="#232f4a" /><rect x="27" y="24" width="3" height="3" fill="#232f4a" /><rect x="30" y="24" width="3" height="3" fill="#232f4a" /><rect x="6" y="27" width="3" height="3" fill="#232f4a" /><rect x="9" y="27" width="3" height="3" fill="#232f4a" /><rect x="12" y="27" width="3" height="3" fill="#232f4a" /><rect x="15" y="27" width="3" height="3" fill="#232f4a" /><rect x="18" y="27" width="3" height="3" fill="#232f4a" /><rect x="21" y="27" width="3" height="3" fill="#232f4a" /><rect x="24" y="27" width="3" height="3" fill="#232f4a" /><rect x="27" y="27" width="3" height="3" fill="#232f4a" /><rect x="3" y="30" width="3" height="3" fill="#232f4a" /><rect x="6" y="30" width="3" height="3" fill="#232f4a" /><rect x="9" y="30" width="3" height="3" fill="#232f4a" /><rect x="12" y="30" width="3" height="3" fill="#232f4a" /><rect x="15" y="30" width="3" height="3" fill="#232f4a" /><rect x="18" y="30" width="3" height="3" fill="#232f4a" /><rect x="21" y="30" width="3" height="3" fill="#232f4a" /><rect x="24" y="30" width="3" height="3" fill="#232f4a" /><rect x="27" y="30" width="3" height="3" fill="#232f4a" /><rect x="30" y="30" width="3" height="3" fill="#232f4a" /><rect x="6" y="33" width="3" height="3" fill="#232f4a" /><rect x="9" y="33" width="3" height="3" fill="#232f4a" /><rect x="12" y="33" width="3" height="3" fill="#232f4a" /><rect x="15" y="33" width="3" height="3" fill="#232f4a" /><rect x="18" y="33" width="3" height="3" fill="#232f4a" /><rect x="21" y="33" width="3" height="3" fill="#232f4a" /><rect x="24" y="33" width="3" height="3" fill="#232f4a" /><rect x="27" y="33" width="3" height="3" fill="#232f4a" /><rect x="9" y="12" width="3" height="3" fill="#38bdf8" /><rect x="24" y="12" width="3" height="3" fill="#38bdf8" /></svg></div>
-      <p>&copy; <span id="current-year">2026</span> Micah Gentry. Open source under the <a href="LICENSE">MIT License</a> — <a href="https://github.com/micahgen2/micahgen2.github.io" target="_blank" rel="noopener noreferrer">view source</a>.</p>
-      <p>Last updated December 2026. · Local time <span id="local-time">--:--:--</span></p>
-      <div class="footer-badge">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        <span>Zero tracking • High performance • Self-contained</span>
-      </div>
-    </footer>
-  </div>
-
-  <!-- Back to top -->
-  <button id="to-top" class="to-top" aria-label="Back to top" title="Back to top">↑</button>
-
-  <!-- Command palette (Ctrl+K) -->
-  <div class="palette-overlay" id="palette-overlay" hidden>
-    <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
-      <div class="palette-input-row">
-        <span aria-hidden="true">›</span>
-        <input id="palette-input" type="text" placeholder="type a command or search…" autocomplete="off" spellcheck="false" aria-label="Command palette" />
-        <kbd>esc</kbd>
-      </div>
-      <ul class="palette-list" id="palette-list" role="listbox"></ul>
-      <div class="palette-footer"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> run</span><span><kbd>esc</kbd> close</span></div>
-    </div>
-  </div>
-
-  <!-- Toast Notification Popup -->
-  <div id="toast" class="toast" role="alert" aria-live="polite">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-    <span id="toast-message">Copied to clipboard!</span>
-  </div>
-
-  <!-- Interactive Client-Side JavaScript -->
-  <script src="assets/js/main.js"></script>
+<a class="skip" href="#about">Skip to content</a>
+<div class="wrap">
+<header class="panel">
+<nav aria-label="Main">
+<a href="#about">about</a><a href="#projects">projects</a><a href="#homelab">homelab</a><a href="#selfhosted">self-hosted</a><a href="#music">music</a><a href="#connect">connect</a>
+</nav>
+<h1>Micah's <span class="pink">website</span></h1>
+<p class="tagline">dev // sysadmin // builder<br>Tinkering with backend architecture, self-hosting unreasonable amounts of data, and building games when I'm not fighting system configs.</p>
+<p class="kaomoji" aria-hidden="true">🐱 ⌨️ 🌀 🎵 ( =①ω①=) ✧･ﾟ: *✧･ﾟ:*</p>
+<p class="small">currently building: <strong>Rec Room revival backend</strong> — a from-scratch Photon replacement</p>
+</header>
+
+<div class="grid">
+<aside class="col" aria-label="Profile">
+<section class="panel center">
+<img class="avatar" src="/favicon.svg" alt="Micah's site icon" width="112" height="112">
+<h2>micah</h2>
+<p class="small">student &amp; developer<br>he/him · I'm gay, he/him.</p>
+<p><span class="pill">14 public repos</span> <span class="pill">48TB ZFS</span></p>
+<p class="small">C# · Python · Lua</p>
+</section>
+<section class="panel">
+<h3>specs &amp; vitals</h3>
+<ul class="spec">
+<li><span>Primary OS</span><span>Arch Linux</span></li>
+<li><span>Daily shell</span><span>Zsh + Tmux</span></li>
+<li><span>Core focus</span><span>Backend &amp; Games</span></li>
+<li><span>Pronouns</span><span>he/him</span></li>
+<li><span>Companion</span><span>🐕 Dog + 🐈 Cats</span></li>
+</ul>
+</section>
+<section class="panel">
+<h3>quick facts</h3>
+<ul>
+<li>🥖 Sourdough bread is criminally underrated.</li>
+<li>🌧️ Ideal atmosphere: heavy thunderstorm, dark room, glowing editor, zero notifications.</li>
+<li>⚙️ If it has an operating system, it can probably run leaner.</li>
+<li>🐾 One loyal dog and mischievous cats keep debugging lively.</li>
+</ul>
+</section>
+<section class="panel">
+<h3>uses</h3>
+<ul>
+<li><strong>lab · HP ProBook 450 G8</strong> — CachyOS / Arch, custom kernels</li>
+<li><strong>stability · Ubuntu box</strong> — Secure Boot on, not allowed to have problems</li>
+<li><strong>editors</strong> — Neovim, Rider</li>
+<li><strong>shell</strong> — Zsh + Tmux, tiling WM + Wayland</li>
+</ul>
+</section>
+</aside>
+
+<main class="panel">
+<section id="about">
+<h2>about me</h2>
+<p>I'm a student and developer passionate about low-level systems, robust backend infrastructure, and game logic. I'm gay, he/him. When I'm not writing code in <strong>C#</strong>, <strong>Lua</strong>, or <strong>Python</strong>, I'm usually tweaking desktop environments on <strong>Arch Linux</strong>, configuring my home servers, or hanging out with my dog and cats.</p>
+<p>I believe in clean architecture, fast execution, self-reliance through self-hosting, and systems that just work without unnecessary overhead.</p>
+</section>
+<hr>
+<section id="toolbox">
+<h2>toolbox</h2>
+<p class="label">languages</p><p class="pills"><span class="pill">C# (.NET)</span><span class="pill">Lua</span><span class="pill">Python 3</span><span class="pill">Bash / Shell</span><span class="pill">SQL (PostgreSQL)</span><span class="pill">HTML5 / CSS3</span></p>
+<p class="label">systems &amp; infra</p><p class="pills"><span class="pill">Arch Linux</span><span class="pill">Docker &amp; Compose</span><span class="pill">ZFS &amp; NAS</span><span class="pill">Self-Hosting</span><span class="pill">Caddy / Nginx</span><span class="pill">Git &amp; CI/CD</span><span class="pill">WireGuard VPN</span></p>
+<p class="label">game dev &amp; workflow</p><p class="pills"><span class="pill">Unity</span><span class="pill">Custom Game Mechanics</span><span class="pill">Lua Scripting Sandboxes</span><span class="pill">Neovim / VS Code</span><span class="pill">System Automation</span></p>
+</section>
+<hr>
+<section id="projects">
+<h2>projects &amp; experiments</h2>
+<div class="card"><h3>🕹️ Game Mechanics &amp; Sandboxes</h3><p>Custom gameplay systems, modular player controllers, and sandbox mechanics in Unity using C# and Lua runtime scripting.</p><ul><li>Component-based physics and interaction frameworks</li><li>Embedded Lua scripting for modding &amp; toolkits</li><li>Dynamic level tools and state management</li></ul><p class="small">Unity experiments in private repos for now</p></div>
+<div class="card"><h3>💾 Private Homelab &amp; Storage Node</h3><p>Single Ryzen home server with a 48TB encrypted ZFS pool, private Git servers, secure remote tunnels, and container orchestration.</p><ul><li>Automated encrypted snapshot routines (ZFS)</li><li>Docker-compose microservice architecture</li><li>Encrypted mesh networking via WireGuard</li></ul><p><a href="#homelab">See the homelab setup →</a></p></div>
+<div class="card"><h3>⚙️ Automation &amp; System Utilities</h3><p>Command-line tools for the unglamorous jobs — network diagnostics that name the layer at fault, and safe USB image flashing for Linux.</p><p><a href="https://github.com/micahgen2/wtfnet" target="_blank" rel="noopener noreferrer">wtfnet →</a> · <a href="https://github.com/micahgen2/usb-flasher" target="_blank" rel="noopener noreferrer">usb-flasher →</a></p></div>
+<div class="card"><h3>💻 Arch Linux Workstation Config</h3><p>Carefully tuned dotfiles and keyboard-driven window management, optimized for zero bloat and developer ergonomics.</p><p><a href="https://github.com/micahgen2/pacgui" target="_blank" rel="noopener noreferrer">pacgui — Arch package manager →</a><br><span class="small">Dotfiles not public yet</span></p></div>
+
+<h2>spotlight: rec room revival</h2>
+<div class="card"><p class="label">🚧 in progress</p><h3>A from-scratch backend for Rec Room</h3><p>The official servers won't be around forever, so I'm rebuilding the server side from the ground up — reverse-engineered from the game itself, not from docs.</p><ul><li>ASP.NET Core backend with a custom SignalR replacement for Photon</li><li>Reverse-engineered via IL2CPP analysis and Wireshark packet capture</li><li>Runs on an Oracle Cloud Ampere A1 ARM VM, game traffic over UDP 5058</li><li>Deployed with GitHub Actions CI/CD</li></ul></div>
+
+<h2>open source</h2>
+<ul>
+<li><a href="https://github.com/micahgen2/vmforge" target="_blank" rel="noopener noreferrer">vmforge</a> — Swift · download OS images and run them as VMs on your Mac</li>
+<li><a href="https://github.com/micahgen2/WinLinuxTerm" target="_blank" rel="noopener noreferrer">WinLinuxTerm</a> — C# · Windows terminal with Linux command emulation</li>
+<li><a href="https://github.com/micahgen2/pacgui" target="_blank" rel="noopener noreferrer">pacgui</a> — Python · GTK4 package manager for Arch Linux</li>
+<li><a href="https://github.com/micahgen2/SysMonCSharp" target="_blank" rel="noopener noreferrer">SysMonCSharp</a> — C# · system monitor with GUI, TUI, and web dashboard</li>
+<li><a href="https://github.com/micahgen2/usb-flasher" target="_blank" rel="noopener noreferrer">usb-flasher</a> — Python · safe USB disk image flasher for Linux</li>
+<li><a href="https://github.com/micahgen2/aethercord" target="_blank" rel="noopener noreferrer">aethercord</a> — TypeScript · a custom Discord client, built from scratch</li>
+<li><a href="https://github.com/micahgen2/wtfnet" target="_blank" rel="noopener noreferrer">wtfnet</a> — Python · network diagnostic battery with an attitude problem</li>
+<li><a href="https://github.com/micahgen2/zentube-desktop" target="_blank" rel="noopener noreferrer">zentube-desktop</a> — TypeScript · distraction-free YouTube desktop client</li>
+<li><a href="https://github.com/micahgen2/aether-spotify" target="_blank" rel="noopener noreferrer">aether-spotify</a> — TypeScript · custom Spotify client with in-browser playback</li>
+<li><a href="https://github.com/micahgen2/SysMon" target="_blank" rel="noopener noreferrer">SysMon</a> — C# · Windows desktop system monitor</li>
+<li><a href="https://github.com/micahgen2/LegacyAppInstaller" target="_blank" rel="noopener noreferrer">LegacyAppInstaller</a> — Swift · historical App Store builds, on-device</li>
+<li><a href="https://github.com/micahgen2?tab=repositories" target="_blank" rel="noopener noreferrer">Browse all repos →</a></li>
+</ul>
+</section>
+<hr>
+<section id="timeline">
+<h2>how i got here</h2>
+<ul>
+<li><strong>ongoing — Mainline Linux kernel patches.</strong> Patches accepted upstream for the HP ProBook 450 G8 — audio, Bluetooth, and battery fixes.</li>
+<li><strong>ongoing — Nintendo DS emulator, from scratch.</strong> CPU and PPU done, audio/SPU in progress.</li>
+<li><strong>in progress — Rec Room revival backend.</strong> From-scratch ASP.NET Core backend replacing Photon.</li>
+<li><strong>ongoing — Homelab build.</strong> Ryzen server, 32GB ECC RAM, 48TB encrypted ZFS pool.</li>
+<li><strong>Nov 1, 2026 — Windows + CachyOS dual boot.</strong> Windows for the anti-cheat games, Linux for everything else.</li>
+</ul>
+<h3>build log</h3>
+<ul>
+<li>Kernel patches accepted upstream — <em>merged</em></li>
+<li>DS emulator: CPU + PPU done — <em>in progress</em></li>
+<li>Rec Room backend: Photon replacement — <em>in progress</em></li>
+</ul>
+</section>
+<hr>
+<section id="homelab">
+<h2>homelab</h2>
+<p>Running private infrastructure with privacy, performance, and complete data ownership. 🌐 LAN + WireGuard WAN</p>
+<div class="card"><h3>🖥️ Ryzen Server</h3><p>The heart of the homelab — main compute and storage node.</p><p class="small">Ryzen CPU · 32GB ECC RAM · 48TB encrypted ZFS pool</p></div>
+<ul>
+<li>💽 <strong>ZFS Storage</strong> — RAID-Z · scrubs</li>
+<li>🛡️ <strong>WireGuard</strong> — encrypted mesh</li>
+<li>🚦 <strong>Reverse Proxy</strong> — Caddy · TLS</li>
+<li>🐙 <strong>Private Git</strong> — repos + webhooks</li>
+</ul>
+</section>
+<hr>
+<section id="selfhosted">
+<h2>self-hosted services</h2>
+<p>real services, running in Docker on my laptop, public via Cloudflare Tunnel. no fake status here — they're up when my laptop is up.</p>
+<div class="card"><h3>🐱 Micah's Universe — Meowcord</h3><p>My own Discord clone, self-hosted. Make an account, join in, and chat — same idea as Discord, but the server is mine. Open registration, no invite needed.</p><p><a href="https://chat.micahgen2.com/" target="_blank" rel="noopener noreferrer">Open chat.micahgen2.com →</a> · <a href="/tos">Terms of Service</a></p></div>
+<div class="card"><h3>🐦 Xitter</h3><p>My own Twitter clone, self-hosted. Invite-only, ask me for a code. Posts, replies, likes, DMs — the full Twitter feel.</p><p><a href="https://xitter.micahgen2.com/" target="_blank" rel="noopener noreferrer">Open xitter.micahgen2.com →</a></p></div>
+<div class="card"><h3>🦋 Bluesky — @micahgen2.com</h3><p>Not self-hosted (yet) — but my handle is my own domain. Custom domain handle, verified with a DNS record. No ads, chronological timeline.</p><p><a href="https://bsky.app/profile/micahgen2.com" target="_blank" rel="noopener noreferrer">Follow @micahgen2.com →</a></p></div>
+<div class="card"><h3>🐙 Forgejo — Micah's Git</h3><p>My self-hosted Git forge.</p><p><a href="https://git.micahgen2.com/" target="_blank" rel="noopener noreferrer">Open git.micahgen2.com →</a></p></div>
+<div class="card"><h3>🔐 Authentik</h3><p>Self-hosted single sign-on for my services.</p><p><a href="https://auth.micahgen2.com/" target="_blank" rel="noopener noreferrer">Open auth.micahgen2.com →</a></p></div>
+</section>
+<hr>
+<section id="music">
+<h2>my favorite songs</h2>
+<p>every song i have liked on spotify, all 69 of them, in one playlist. this is a snapshot from december 5, 2026 — new likes will not show up here automatically.</p>
+<iframe title="My Favorite Songs — Spotify playlist" src="https://open.spotify.com/embed/playlist/2SUKN0WH3omi6m7BEXcTT4?utm_source=generator" width="100%" height="352" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<p><a class="btn" href="https://open.spotify.com/playlist/2SUKN0WH3omi6m7BEXcTT4" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a></p>
+</section>
+<hr>
+<section id="connect">
+<h2>get in touch</h2>
+<p>Whether you want to discuss backend systems, self-hosting setups, game mechanics, or sourdough recipes, feel free to drop a line!</p>
+<p class="pills">
+<a class="btn" href="mailto:micah@patrick-gentry.net">Email: micah@patrick-gentry.net</a>
+<button class="btn" type="button" id="copy-discord">Discord: @micahgen2</button>
+<a class="btn" href="https://github.com/micahgen2" target="_blank" rel="noopener noreferrer">GitHub: @micahgen2</a>
+<a class="btn" href="https://twitter.com/MicahGen2" target="_blank" rel="noopener noreferrer">Twitter: @MicahGen2</a>
+</p>
+<p class="small" id="copy-note" aria-live="polite"></p>
+</section>
+</main>
+
+<aside class="col right" aria-label="Links">
+<section class="panel">
+<h2>buttons</h2>
+<div class="buttons">
+<a class="b88" href="https://chat.micahgen2.com/">meowcord chat</a>
+<a class="b88 alt" href="https://xitter.micahgen2.com/">xitter</a>
+<a class="b88 rose" href="https://git.micahgen2.com/">micah's git</a>
+<a class="b88" href="https://auth.micahgen2.com/">authentik sso</a>
+<a class="b88 alt" href="https://bsky.app/profile/micahgen2.com">bluesky @micahgen2.com</a>
+<a class="b88 rose" href="https://github.com/micahgen2">github micahgen2</a>
+<a class="b88" href="https://twitter.com/MicahGen2">twitter @MicahGen2</a>
+<a class="b88 alt" href="https://open.spotify.com/playlist/2SUKN0WH3omi6m7BEXcTT4">favorite songs</a>
+<a class="b88" href="/tos">terms of service</a>
+<a class="b88 rose" href="https://github.com/micahgen2/micahgen2.github.io">view source</a>
+</div>
+</section>
+<section class="panel">
+<h2>find me</h2>
+<a class="social" href="https://github.com/micahgen2" target="_blank" rel="noopener noreferrer"><b>GitHub</b><br>@micahgen2</a>
+<a class="social" href="https://twitter.com/MicahGen2" target="_blank" rel="noopener noreferrer"><b>Twitter</b><br>@MicahGen2</a>
+<a class="social" href="https://bsky.app/profile/micahgen2.com" target="_blank" rel="noopener noreferrer"><b>Bluesky</b><br>@micahgen2.com</a>
+<a class="social" href="mailto:micah@patrick-gentry.net"><b>Email</b><br>micah@patrick-gentry.net</a>
+<div class="social"><b>Discord</b><br>@micahgen2</div>
+</section>
+<section class="panel">
+<h2>this site</h2>
+<p>This website is open source under the <a href="LICENSE">MIT License</a>. Fork it, steal ideas from it, break it, make it yours.</p>
+<p><a class="btn" href="https://github.com/micahgen2/micahgen2.github.io" target="_blank" rel="noopener noreferrer">View source on GitHub</a></p>
+<p class="small">Zero tracking · self-contained · <a href="/tos">Terms of Service</a></p>
+</section>
+</aside>
+</div>
+
+<footer>
+<p>🐱 the portal cat approves</p>
+<p>© <span id="year">2026</span> Micah Gentry. Open source under the <a href="LICENSE">MIT License</a> — <a href="https://github.com/micahgen2/micahgen2.github.io" target="_blank" rel="noopener noreferrer">view source</a>.</p>
+<p class="small">Last updated December 2026. · Local time <span id="local-time">--:--:--</span></p>
+</footer>
+</div>
+<div id="cat" aria-hidden="true">🐈</div>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+function tick(){document.getElementById('local-time').textContent=new Date().toLocaleTimeString();}
+tick();setInterval(tick,1000);
+var b=document.getElementById('copy-discord');
+b.addEventListener('click',function(){var n=document.getElementById('copy-note');if(navigator.clipboard){navigator.clipboard.writeText('micahgen2').then(function(){n.textContent='copied discord username: micahgen2';},function(){n.textContent='discord: micahgen2';});}else{n.textContent='discord: micahgen2';}});
+var cat=document.getElementById('cat'),right=false;
+function roam(){right=!right;cat.style.left=right?'calc(100vw - 40px)':'0';cat.style.transform=right?'scaleX(1)':'scaleX(-1)';}
+setTimeout(roam,500);setInterval(roam,8500);
+</script>
 </body>
 </html>
