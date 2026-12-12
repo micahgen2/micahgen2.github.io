@@ -59,6 +59,7 @@ ul{padding-left:20px;margin:8px 0}
 .social{display:block;background:#fff1f6;border:1px dashed #c06a8d;border-radius:6px;padding:12px 16px;margin:10px 0;text-decoration:none;color:#61364a}
 .social b{color:#c06a8d}
 iframe{max-width:100%;border:2px solid #61364a;background:#fff1f6}
+.update{border-left:3px dashed #c06a8d;padding:2px 0 2px 14px;margin:14px 0}.update .when{color:#c06a8d;font-size:13px}textarea.embed{width:100%;background:#fff1f6;color:#61364a;border:2px solid #61364a;box-shadow:3px 3px 0 #d9a9bd;font:12px/1.5 "IBM Plex Mono",monospace;padding:8px;resize:vertical}img.mybutton{width:88px;height:31px;image-rendering:pixelated}
 footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-top:20px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff1f6;padding:8px;z-index:5}
 @media(max-width:1100px){.grid{grid-template-columns:240px minmax(0,1fr)}.right{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
@@ -71,7 +72,7 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <div class="wrap">
 <header class="panel">
 <nav aria-label="Main">
-<a href="#about">about</a><a href="#projects">projects</a><a href="#homelab">homelab</a><a href="#selfhosted">self-hosted</a><a href="#music">music</a><a href="#connect">connect</a>
+<a href="#about">about</a><a href="#updates">updates</a><a href="#projects">projects</a><a href="#homelab">homelab</a><a href="#selfhosted">self-hosted</a><a href="#music">music</a><a href="#connect">connect</a><a href="/guestbook">guestbook</a><a href="/now">now</a>
 </nav>
 <h1>Micah's <span class="pink">website</span></h1>
 <p class="tagline">dev // sysadmin // builder<br>Tinkering with backend architecture, self-hosting unreasonable amounts of data, and building games when I'm not fighting system configs.</p>
@@ -123,6 +124,13 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <h2>about me</h2>
 <p>I'm a student and developer passionate about low-level systems, robust backend infrastructure, and game logic. I'm gay, he/him. When I'm not writing code in <strong>C#</strong>, <strong>Lua</strong>, or <strong>Python</strong>, I'm usually tweaking desktop environments on <strong>Arch Linux</strong>, configuring my home servers, or hanging out with my dog and cats.</p>
 <p>I believe in clean architecture, fast execution, self-reliance through self-hosting, and systems that just work without unnecessary overhead.</p>
+</section>
+<hr>
+<section id="updates">
+<h2>updates</h2>
+<div class="update"><p class="when">dec 12, 2026</p><p>restyled the whole site pink, qwq.sh-style. dark desktop era is over, pixel fonts and checkerboard era is now. also added a <a href="/guestbook">guestbook</a> and a <a href="/now">/now page</a> — go sign the guestbook.</p></div>
+<div class="update"><p class="when">dec 9, 2026</p><p>forgejo (git.micahgen2.com) and authentik sso went live, with forgejo login through authentik working. they're down right now while i reinstall cachyos, they'll be back.</p></div>
+<div class="update"><p class="when">dec 8, 2026</p><p>bought micahgen2.com, moved the site onto it, and made it my bluesky handle too: @micahgen2.com. no more github.io in the address bar.</p></div>
 </section>
 <hr>
 <section id="toolbox">
@@ -233,6 +241,11 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <a class="b88" href="/tos">terms of service</a>
 <a class="b88 rose" href="https://github.com/micahgen2/micahgen2.github.io">view source</a>
 </div>
+<hr>
+<h3 class="center">link to me</h3>
+<p class="center"><a href="https://micahgen2.com/"><img class="mybutton" src="/button.svg" alt="micahgen2" width="88" height="31"></a></p>
+<p class="small">got a button wall? put me on it — copy this:</p>
+<textarea class="embed" readonly rows="4" aria-label="Embed code for the micahgen2 88x31 button">&lt;a href=&quot;https://micahgen2.com/&quot;&gt;&lt;img src=&quot;https://micahgen2.com/button.svg&quot; alt=&quot;micahgen2&quot; width=&quot;88&quot; height=&quot;31&quot;&gt;&lt;/a&gt;</textarea>
 </section>
 <section class="panel">
 <h2>find me</h2>
@@ -254,6 +267,7 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <footer>
 <p>🐱 the portal cat approves</p>
 <p>© <span id="year">2026</span> Micah Gentry. Open source under the <a href="LICENSE">MIT License</a> — <a href="https://github.com/micahgen2/micahgen2.github.io" target="_blank" rel="noopener noreferrer">view source</a>.</p>
+<p class="small"><a href="/guestbook">guestbook</a> · <a href="/now">now</a> · <a href="#updates">updates</a></p>
 <p class="small">Last updated December 2026. · Local time <span id="local-time">--:--:--</span></p>
 </footer>
 </div>
