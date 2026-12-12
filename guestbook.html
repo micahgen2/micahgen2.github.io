@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Sign Micah's guestbook." />
+<title>guestbook — Micah's website</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=pink1" />
+<meta name="theme-color" content="#f9dbe7" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&amp;family=Pixelify+Sans:wght@500;700&amp;display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#61364a;font:15px/1.8 "IBM Plex Mono",ui-monospace,monospace;background:#fdf4f8;background-image:repeating-conic-gradient(#fbe4ee 0 25%,#fdf4f8 0 50%);background-size:28px 28px}
+a{color:#c06a8d;text-underline-offset:3px;overflow-wrap:anywhere}a:hover,a:focus-visible{color:#61364a;background:#fff1f6}
+:focus-visible{outline:3px dashed #c06a8d;outline-offset:3px}
+.wrap{max-width:820px;margin:0 auto;padding:24px 20px 40px}
+.panel{background:#f9dbe7;border:2px solid #61364a;box-shadow:4px 4px 0 #d9a9bd;padding:28px;margin-bottom:20px}
+header.panel{background:linear-gradient(180deg,#fff1f6,#fbe4ee);text-align:center}
+h1,h2,h3{font-family:"DotGothic16","Pixelify Sans",monospace;font-weight:400;line-height:1.15}
+h1{font-size:clamp(36px,7vw,56px);margin:8px 0 4px}h1 .pink{color:#c06a8d}
+h2{font-size:28px;text-align:center;margin:8px 0 14px}h3{font-size:20px;margin:0 0 6px}
+.btn{display:inline-block;background:#fff1f6;color:#61364a;border:2px solid #61364a;box-shadow:3px 3px 0 #d9a9bd;padding:2px 12px;text-decoration:none;font-size:14px}
+.btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 #d9a9bd;background:#f9dbe7}
+.card{background:#fff1f6;border:1px dashed #c06a8d;border-radius:6px;padding:16px 18px;margin:14px 0;overflow-wrap:anywhere}
+.small{font-size:13px}.center{text-align:center}.label{color:#c06a8d;text-transform:uppercase;letter-spacing:1px;font-size:12px}
+hr{border:0;border-top:2px dashed #e8b7cb;margin:26px 0}
+footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-top:20px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="panel">
+<h1>guest<span class="pink">book</span></h1>
+<p>( =①ω①=) ✧･ﾟ: *✧･ﾟ:*</p>
+<p>you came to my little corner of the internet, leave a mark. say hi, tell me what you think of the pink, drop your own site if you have one.</p>
+<p><a class="btn" href="https://github.com/micahgen2/micahgen2.github.io/issues/new?title=guestbook%3A%20your%20name&amp;body=hi%20micah%21%0A%0Awrite%20your%20message%20here.%20your%20site%20%28optional%29%3A%20">✍️ sign the guestbook</a></p>
+<p class="small">signing opens a github issue on this site's repo, so you need a github account. keep the title starting with <code>guestbook:</code> so it shows up here. i moderate by closing anything spammy or gross.</p>
+</header>
+<main class="panel">
+<h2>signatures</h2>
+<div id="entries"><p class="center small">loading signatures…</p></div>
+</main>
+<script>
+(function(){
+  var box=document.getElementById('entries');
+  function note(text){box.textContent='';var p=document.createElement('p');p.className='center small';p.textContent=text;box.appendChild(p);}
+  fetch('https://api.github.com/repos/micahgen2/micahgen2.github.io/issues?state=open&per_page=100')
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(issues){
+      var entries=issues.filter(function(it){
+        if(it.pull_request)return false;
+        var labelled=(it.labels||[]).some(function(l){return l.name==='guestbook';});
+        return labelled||/^guestbook:/i.test(it.title||'');
+      });
+      if(!entries.length){note('no signatures yet — be the first to sign!');return;}
+      box.textContent='';
+      entries.forEach(function(it){
+        var card=document.createElement('div');card.className='card';
+        var head=document.createElement('h3');
+        head.textContent=(it.title||'').replace(/^guestbook:\s*/i,'')||'anonymous';
+        var meta=document.createElement('p');meta.className='small';
+        var when=it.created_at?new Date(it.created_at).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'';
+        meta.textContent='@'+(it.user&&it.user.login?it.user.login:'unknown')+(when?' · '+when:'');
+        var body=document.createElement('p');
+        body.style.whiteSpace='pre-wrap';
+        body.textContent=it.body||'';
+        card.appendChild(head);card.appendChild(meta);card.appendChild(body);
+        box.appendChild(card);
+      });
+    })
+    .catch(function(){note('could not load signatures right now — github might be rate-limiting. try again in a bit, or sign anyway with the button above.');});
+})();
+</script>
+<footer>
+<p>🐱 the portal cat approves</p>
+<p class="small"><a href="/">home</a> · <a href="/guestbook">guestbook</a> · <a href="/now">now</a> · © 2026 Micah Gentry</p>
+</footer>
+</div>
+</body>
+</html>
