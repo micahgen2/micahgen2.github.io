@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#080b12"/><text x="32" y="43" font-family="monospace" font-size="30" font-weight="bold" fill="#38bdf8" text-anchor="middle">&gt;_</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="7" y="7" width="52" height="52" fill="#d9a9bd"/>
+  <rect x="3" y="3" width="52" height="52" fill="#fff1f6" stroke="#61364a" stroke-width="3"/>
+  <polyline points="17,19 30,32 17,45" fill="none" stroke="#61364a" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter"/>
+  <line x1="36" y1="45" x2="50" y2="45" stroke="#c06a8d" stroke-width="7" stroke-linecap="square"/>
+</svg>
