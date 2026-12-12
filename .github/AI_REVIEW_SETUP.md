@@ -37,7 +37,12 @@ instead of failing.
 
 ## What it reviews
 
-Only the PR diff, up to ~15,000 characters. It looks for bugs, security
-issues (for example XSS / unsafe `innerHTML`), broken links, accessibility
-problems, and performance issues in this static HTML/CSS/JS site. It is a
-best-effort review, not a replacement for a human looking at the change.
+The PR's changed files, chunked per file: the full changed-file list is
+always sent, plus up to ~120,000 characters of patches in total (at most
+~40,000 per file). A patch that is truncated or omitted for size is
+labelled as such in the prompt and in the review footer, so the model
+does not mistake a cut-off diff for a truncated or missing file. It looks
+for bugs, security issues (for example XSS / unsafe `innerHTML`), broken
+links, accessibility problems, and performance issues in this static
+HTML/CSS/JS site. It is a best-effort review, not a replacement for a
+human looking at the change.
