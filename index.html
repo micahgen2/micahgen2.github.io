@@ -60,6 +60,13 @@ ul{padding-left:20px;margin:8px 0}
 .social b{color:#c06a8d}
 iframe{max-width:100%;border:2px solid #61364a;background:#fff1f6}
 .update{border-left:3px dashed #c06a8d;padding:2px 0 2px 14px;margin:14px 0}.update .when{color:#c06a8d;font-size:13px}textarea.embed{width:100%;background:#fff1f6;color:#61364a;border:2px solid #61364a;box-shadow:3px 3px 0 #d9a9bd;font:12px/1.5 "IBM Plex Mono",monospace;padding:8px;resize:vertical}img.mybutton{width:88px;height:31px;image-rendering:pixelated}
+.np{display:flex;gap:12px;align-items:center;text-align:left}
+.np img{width:56px;height:56px;flex:0 0 56px;border:2px solid #61364a;box-shadow:3px 3px 0 #d9a9bd;background:#fff1f6}
+.np .np-title{font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.np .np-artist{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.np-bar{height:8px;border:2px solid #61364a;background:#fff1f6;margin-top:10px}
+.np-bar-fill{height:100%;width:0;background:#c06a8d}
+.np-status{color:#c06a8d}
 footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-top:20px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff1f6;padding:8px;z-index:5}
 @media(max-width:1100px){.grid{grid-template-columns:240px minmax(0,1fr)}.right{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
@@ -88,6 +95,18 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <p class="small">student &amp; developer<br>he/him · I'm gay, he/him.</p>
 <p><span class="pill">14 public repos</span> <span class="pill">48TB ZFS</span></p>
 <p class="small">C# · Python · Lua</p>
+</section>
+<section class="panel" id="now-playing" hidden aria-label="Spotify now playing">
+<h3 class="center">🎵 now playing</h3>
+<div class="np">
+<img id="np-art" alt="" width="56" height="56" hidden>
+<div>
+<div class="np-title"><a id="np-title" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">…</a></div>
+<div class="np-artist" id="np-artist"></div>
+<div class="small np-status" id="np-status"></div>
+</div>
+</div>
+<div class="np-bar" id="np-bar" hidden aria-hidden="true"><div class="np-bar-fill" id="np-bar-fill"></div></div>
 </section>
 <section class="panel">
 <h3>specs &amp; vitals</h3>
@@ -277,6 +296,61 @@ function tick(){document.getElementById('local-time').textContent=new Date().toL
 tick();setInterval(tick,1000);
 var b=document.getElementById('copy-discord');
 b.addEventListener('click',function(){var n=document.getElementById('copy-note');if(navigator.clipboard){navigator.clipboard.writeText('micahgen2').then(function(){n.textContent='copied discord username: micahgen2';},function(){n.textContent='discord: micahgen2';});}else{n.textContent='discord: micahgen2';}});
+// Spotify now playing: polls /api/now-playing (Cloudflare Pages Function).
+// Hidden until the function reports configured:true, so the site looks
+// normal before the Spotify env vars are set up in Cloudflare.
+(function(){
+var card=document.getElementById('now-playing');
+var art=document.getElementById('np-art');
+var title=document.getElementById('np-title');
+var artist=document.getElementById('np-artist');
+var status=document.getElementById('np-status');
+var bar=document.getElementById('np-bar');
+var fill=document.getElementById('np-bar-fill');
+var state=null;
+function safeSpotifyUrl(u){try{var x=new URL(u);return x.protocol==='https:'&&x.hostname==='open.spotify.com'?x.href:null;}catch(e){return null;}}
+function safeArtUrl(u){try{var x=new URL(u);return x.protocol==='https:'&&/(^|\.)scdn\.co$/.test(x.hostname)?x.href:null;}catch(e){return null;}}
+function renderProgress(){
+  if(!state||!state.durationMs){bar.hidden=true;return;}
+  var progress=state.progressMs||0;
+  if(state.isPlaying&&state.timestamp){progress+=Date.now()-state.timestamp;}
+  var pct=Math.max(0,Math.min(100,(progress/state.durationMs)*100));
+  bar.hidden=false;
+  fill.style.width=pct+'%';
+}
+function render(data){
+  state=data;
+  if(!data||data.configured!==true){card.hidden=true;return;}
+  card.hidden=false;
+  if(data.title){
+    title.textContent=data.title;
+    title.href=safeSpotifyUrl(data.songUrl)||'https://open.spotify.com/';
+    artist.textContent=data.artist||'';
+    status.textContent=data.isPlaying?'▶ playing on spotify':'⏸ paused on spotify';
+    var artUrl=safeArtUrl(data.albumImageUrl);
+    if(artUrl){art.src=artUrl;art.alt=data.album?('Album art for '+data.album):'Album art';art.hidden=false;}
+    else{art.hidden=true;art.removeAttribute('src');}
+  }else{
+    title.textContent='not listening to anything rn';
+    title.href='https://open.spotify.com/';
+    artist.textContent='';
+    status.textContent='spotify is quiet…';
+    art.hidden=true;art.removeAttribute('src');
+  }
+  renderProgress();
+}
+function poll(){
+  if(document.hidden)return;
+  fetch('/api/now-playing',{headers:{'Accept':'application/json'}})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(render)
+    .catch(function(){/* keep last state; next poll retries */});
+}
+poll();
+setInterval(poll,15000);
+setInterval(renderProgress,1000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)poll();});
+})();
 </script>
 </body>
 </html>
