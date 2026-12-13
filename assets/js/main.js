@@ -22,7 +22,7 @@
       "featured projects:",
       "  Game Mechanics & Sandboxes — Unity + C# + Lua (private repos for now)",
       "  Rec Room Revival — from-scratch backend replacing Photon (see Spotlight)",
-      "  Private Homelab & Storage Node — 48TB encrypted ZFS pool",
+      "  Private Homelab & Storage Node",
       "  Automation & System Utilities — wtfnet + usb-flasher",
       "  Arch Linux Workstation Config — dotfiles + pacgui"
     ].join("\n");
@@ -79,7 +79,6 @@
             <div class="term-row"><span class="term-key">Shell:</span> <span class="term-val">zsh 5.9</span></div>
             <div class="term-row"><span class="term-key">WM / DE:</span> <span class="term-val">Tiling WM + Wayland</span></div>
             <div class="term-row"><span class="term-key">Memory:</span> <span class="term-val">32GiB ECC DDR4</span></div>
-            <div class="term-row"><span class="term-key">Storage:</span> <span class="term-val">48TB ZFS Pool</span></div>
           </div>
         </div>
         <div class="term-row"><span style="color: #34d399;">micah@homelab:~$</span> <span class="term-val">echo "Ready to build"</span></div>
@@ -461,7 +460,7 @@
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
       const lines = [
         'sudoOS boot v2.6.17 — micah@homelab',
-        '[  OK  ] mounted /dev/zfs/pool (48TB, encrypted)',
+        '[  OK  ] mounted home storage',
         '[  OK  ] reached target network-online.target',
         '[  OK  ] started caddy.service — reverse proxy',
         '[  OK  ] started wireguard.service — mesh vpn',
@@ -583,7 +582,7 @@
       const specs = document.getElementById('rack-detail-specs');
       if (!units.length || !title || !text) return;
       const DETAILS = {
-        ryzen: { title: 'Ryzen Server', text: 'The heart of the homelab — main compute and storage node.', specs: 'Ryzen CPU · 32GB ECC RAM · 48TB encrypted ZFS pool' },
+        ryzen: { title: 'Ryzen Server', text: 'The heart of the homelab — main compute and storage node.', specs: 'Ryzen CPU · 32GB ECC RAM' },
         zfs: { title: 'ZFS Storage', text: 'Redundant storage pools with automated encrypted snapshots.', specs: 'RAID-Z arrays · scrub jobs · encrypted snapshots' },
         wireguard: { title: 'WireGuard', text: 'Encrypted mesh tunnel for reaching the homelab from anywhere.', specs: 'UDP mesh · key-based auth' },
         caddy: { title: 'Reverse Proxy — Caddy', text: 'Front door for every service: TLS, routing, and rate limits.', specs: 'Automatic TLS · reverse proxy · rate limits' },
