@@ -93,7 +93,7 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <img class="avatar" src="/favicon.svg?v=pink1" alt="Micah's site icon" width="112" height="112">
 <h2>micah</h2>
 <p class="small">student &amp; developer<br>he/him · I'm gay, he/him.</p>
-<p><span class="pill">14 public repos</span> <span class="pill">48TB ZFS</span></p>
+<p><span class="pill">14 public repos</span></p>
 <p class="small">C# · Python · Lua</p>
 </section>
 <section class="panel" id="now-playing" hidden aria-label="Spotify now playing">
@@ -162,7 +162,7 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <section id="projects">
 <h2>projects &amp; experiments</h2>
 <div class="card"><h3>🕹️ Game Mechanics &amp; Sandboxes</h3><p>Custom gameplay systems, modular player controllers, and sandbox mechanics in Unity using C# and Lua runtime scripting.</p><ul><li>Component-based physics and interaction frameworks</li><li>Embedded Lua scripting for modding &amp; toolkits</li><li>Dynamic level tools and state management</li></ul><p class="small">Unity experiments in private repos for now</p></div>
-<div class="card"><h3>💾 Private Homelab &amp; Storage Node</h3><p>Single Ryzen home server with a 48TB encrypted ZFS pool, private Git servers, secure remote tunnels, and container orchestration.</p><ul><li>Automated encrypted snapshot routines (ZFS)</li><li>Docker-compose microservice architecture</li><li>Encrypted mesh networking via WireGuard</li></ul><p><a href="#homelab">See the homelab setup →</a></p></div>
+<div class="card"><h3>💾 Private Homelab &amp; Storage Node</h3><p>Single Ryzen home server with private Git servers, secure remote tunnels, and container orchestration.</p><ul><li>Automated backup routines</li><li>Docker-compose microservice architecture</li><li>Encrypted mesh networking via WireGuard</li></ul><p><a href="#homelab">See the homelab setup →</a></p></div>
 <div class="card"><h3>⚙️ Automation &amp; System Utilities</h3><p>Command-line tools for the unglamorous jobs — network diagnostics that name the layer at fault, and safe USB image flashing for Linux.</p><p><a href="https://github.com/micahgen2/wtfnet" target="_blank" rel="noopener noreferrer">wtfnet →</a> · <a href="https://github.com/micahgen2/usb-flasher" target="_blank" rel="noopener noreferrer">usb-flasher →</a></p></div>
 <div class="card"><h3>💻 Arch Linux Workstation Config</h3><p>Carefully tuned dotfiles and keyboard-driven window management, optimized for zero bloat and developer ergonomics.</p><p><a href="https://github.com/micahgen2/pacgui" target="_blank" rel="noopener noreferrer">pacgui — Arch package manager →</a><br><span class="small">Dotfiles not public yet</span></p></div>
 
@@ -192,7 +192,7 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <li><strong>ongoing — Mainline Linux kernel patches.</strong> Patches accepted upstream for the HP ProBook 450 G8 — audio, Bluetooth, and battery fixes.</li>
 <li><strong>ongoing — Nintendo DS emulator, from scratch.</strong> CPU and PPU done, audio/SPU in progress.</li>
 <li><strong>in progress — Rec Room revival backend.</strong> From-scratch ASP.NET Core backend replacing Photon.</li>
-<li><strong>ongoing — Homelab build.</strong> Ryzen server, 32GB ECC RAM, 48TB encrypted ZFS pool.</li>
+<li><strong>ongoing — Homelab build.</strong> Ryzen server, 32GB ECC RAM.</li>
 <li><strong>Nov 1, 2026 — Windows + CachyOS dual boot.</strong> Windows for the anti-cheat games, Linux for everything else.</li>
 </ul>
 <h3>build log</h3>
@@ -206,9 +206,8 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <section id="homelab">
 <h2>homelab</h2>
 <p>Running private infrastructure with privacy, performance, and complete data ownership. 🌐 LAN + WireGuard WAN</p>
-<div class="card"><h3>🖥️ Ryzen Server</h3><p>The heart of the homelab — main compute and storage node.</p><p class="small">Ryzen CPU · 32GB ECC RAM · 48TB encrypted ZFS pool</p></div>
+<div class="card"><h3>🖥️ Ryzen Server</h3><p>The heart of the homelab — main compute and storage node.</p><p class="small">Ryzen CPU · 32GB ECC RAM</p></div>
 <ul>
-<li>💽 <strong>ZFS Storage</strong> — RAID-Z · scrubs</li>
 <li>🛡️ <strong>WireGuard</strong> — encrypted mesh</li>
 <li>🚦 <strong>Reverse Proxy</strong> — Caddy · TLS</li>
 <li>🐙 <strong>Private Git</strong> — repos + webhooks</li>
