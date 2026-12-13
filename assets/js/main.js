@@ -1096,7 +1096,6 @@
             '<button data-url="https://en.wikipedia.org/wiki/Portal_(video_game)">wikipedia: portal</button>' +
             '<button data-url="https://micahgen2.com/">micahgen2.com</button>' +
             '<button data-url="https://micahgen2.pages.dev/">pages.dev mirror</button>' +
-            '<button data-url="https://micahgen2githubio.vercel.app/">vercel mirror</button>' +
           '</div>' +
           '<div class="browser-note">heads up: github, twitter, google and a lot of other sites block being put in an iframe, so they will stay blank here. the bookmarks above are ones that allow it.</div>' +
           '<iframe class="browser-frame" title="Browser" src="https://en.wikipedia.org/wiki/Portal_(video_game)"></iframe>';
