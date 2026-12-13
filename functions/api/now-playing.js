@@ -1,14 +1,3 @@
-// Cloudflare Pages Function: GET /api/now-playing
-//
-// Returns what Micah is currently playing on Spotify, without ever exposing
-// Spotify credentials to the browser. Secrets live in Cloudflare Pages
-// environment variables (Production):
-//   SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN
-// See docs/spotify-now-playing.md for setup.
-//
-// If the env vars are not set yet, this returns { isPlaying: false,
-// configured: false } with HTTP 200 so the site works before setup and the
-// frontend simply hides the widget.
 
 function json(body) {
   return new Response(JSON.stringify(body), {
