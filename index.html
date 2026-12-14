@@ -307,7 +307,7 @@ var state=null;
 function safeSpotifyUrl(u){try{var x=new URL(u);return x.protocol==='https:'&&x.hostname==='open.spotify.com'?x.href:null;}catch(e){return null;}}
 function safeArtUrl(u){try{var x=new URL(u);return x.protocol==='https:'&&/(^|\.)scdn\.co$/.test(x.hostname)?x.href:null;}catch(e){return null;}}
 function renderProgress(){
-  if(!state||!state.durationMs){bar.hidden=true;return;}
+  if(!state||!state.isPlaying||!state.durationMs){bar.hidden=true;return;}
   var progress=state.progressMs||0;
   if(state.isPlaying&&state.timestamp){progress+=Date.now()-state.timestamp;}
   var pct=Math.max(0,Math.min(100,(progress/state.durationMs)*100));
@@ -318,18 +318,18 @@ function render(data){
   state=data;
   if(!data||data.configured!==true){card.hidden=true;return;}
   card.hidden=false;
-  if(data.title){
+  if(data.title&&data.isPlaying){
     title.textContent=data.title;
     title.href=safeSpotifyUrl(data.songUrl)||'https://open.spotify.com/';
     artist.textContent=data.artist||'';
-    status.textContent=data.isPlaying?'▶ playing on spotify':'⏸ paused on spotify';
+    status.textContent='▶ playing on spotify';
     var artUrl=safeArtUrl(data.albumImageUrl);
     if(artUrl){art.src=artUrl;art.alt=data.album?('Album art for '+data.album):'Album art';art.hidden=false;}
     else{art.hidden=true;art.removeAttribute('src');}
   }else{
-    title.textContent='not listening to anything rn';
+    title.textContent="nothing's playing rn";
     title.href='https://open.spotify.com/';
-    artist.textContent='';
+    artist.textContent=data.title?('last up: '+data.title+(data.artist?' — '+data.artist:'')):'';
     status.textContent='spotify is quiet…';
     art.hidden=true;art.removeAttribute('src');
   }
