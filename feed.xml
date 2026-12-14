@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Micah's blog</title>
+    <link>https://micahgen2.com/blog</link>
+    <description>posts from micahgen2.com — self-hosting, linux, and rebuilding things pink</description>
+    <language>en-us</language>
+    <atom:link href="https://micahgen2.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>i nuked everything and rebuilt it pink</title>
+      <link>https://micahgen2.com/blog/nuked-everything-rebuilt-pink</link>
+      <guid isPermaLink="true">https://micahgen2.com/blog/nuked-everything-rebuilt-pink</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 -0500</pubDate>
+      <description>my cachyos install stopped booting, so i reinstalled, nuked my whole self-hosted stack, and only rebuilt the stuff i actually wanted. pink, obviously.</description>
+    </item>
+    <item>
+      <title>hello world, i have a blog now</title>
+      <link>https://micahgen2.com/blog/hello-world</link>
+      <guid isPermaLink="true">https://micahgen2.com/blog/hello-world</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 -0500</pubDate>
+      <description>first post! why this blog is just static html on my own site instead of some big platform, and what i might write about.</description>
+    </item>
+  </channel>
+</rss>
