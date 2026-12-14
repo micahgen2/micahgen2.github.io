@@ -8,7 +8,8 @@ the blog is just static html, no database, no admin panel, nothing to break. heh
 2. edit the `<title>`, meta description, og tags, date, `<h1>`, and the post body in `<main>`
 3. add a card for it at the top of the posts list in `blog.html` (newest first)
 4. add the post url to `sitemap.xml`
-5. push / open a pr, merge, cloudflare pages deploys it. done owo
+5. add an `<item>` for the post at the top of `feed.xml` (title, link, guid, pubDate, description), newest first, so rss subscribers get it
+6. push / open a pr, merge, cloudflare pages deploys it. done owo
 
 ## handy bits already styled
 
