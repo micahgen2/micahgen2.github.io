@@ -75,10 +75,10 @@
             <div class="term-row"><span class="term-key">micah@homelab</span></div>
             <div style="border-bottom: 1px dashed var(--border-subtle); margin-bottom: 0.4rem;"></div>
             <div class="term-row"><span class="term-key">OS:</span> <span class="term-val">Arch Linux x86_64</span></div>
-            <div class="term-row"><span class="term-key">Host:</span> <span class="term-val">Ryzen Homelab Server</span></div>
+            <div class="term-row"><span class="term-key">Host:</span> <span class="term-val">Homelab Server</span></div>
             <div class="term-row"><span class="term-key">Shell:</span> <span class="term-val">zsh 5.9</span></div>
             <div class="term-row"><span class="term-key">WM / DE:</span> <span class="term-val">Tiling WM + Wayland</span></div>
-            <div class="term-row"><span class="term-key">Memory:</span> <span class="term-val">32GiB ECC DDR4</span></div>
+            <div class="term-row"><span class="term-key">Memory:</span> <span class="term-val">32GiB DDR4</span></div>
           </div>
         </div>
         <div class="term-row"><span style="color: #34d399;">micah@homelab:~$</span> <span class="term-val">echo "Ready to build"</span></div>
@@ -582,7 +582,6 @@
       const specs = document.getElementById('rack-detail-specs');
       if (!units.length || !title || !text) return;
       const DETAILS = {
-        ryzen: { title: 'Ryzen Server', text: 'The heart of the homelab — main compute and storage node.', specs: 'Ryzen CPU · 32GB ECC RAM' },
         zfs: { title: 'ZFS Storage', text: 'Redundant storage pools with automated encrypted snapshots.', specs: 'RAID-Z arrays · scrub jobs · encrypted snapshots' },
         wireguard: { title: 'WireGuard', text: 'Encrypted mesh tunnel for reaching the homelab from anywhere.', specs: 'UDP mesh · key-based auth' },
         caddy: { title: 'Reverse Proxy — Caddy', text: 'Front door for every service: TLS, routing, and rate limits.', specs: 'Automatic TLS · reverse proxy · rate limits' },
