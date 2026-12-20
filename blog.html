@@ -36,6 +36,8 @@ h2{font-size:28px;text-align:center;margin:8px 0 14px}h3{font-size:20px;margin:0
 hr{border:0;border-top:2px dashed #e8b7cb;margin:26px 0}
 footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-top:20px}
 </style>
+<link rel="stylesheet" href="/assets/css/features.css" />
+<script>try{var t=localStorage.getItem('micah-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
@@ -44,16 +46,26 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <p>notes on self-hosting, building things, and whatever else is on my mind.</p>
 <p class="small">(˶ᵔᵕᵔ˶) no schedule, no algorithm, just posts when i feel like it</p>
 <p class="small"><a href="/feed.xml">rss feed</a> — subscribe with any feed reader, no platform needed</p>
+<p class="copy-row"><button class="btn" type="button" data-copy-text="https://micahgen2.com/feed.xml" data-copy-status="rss-copy-status">copy rss url</button><span class="copy-status" id="rss-copy-status" aria-live="polite"></span></p>
 </header>
 <main class="panel">
 <h2>posts</h2>
-<div class="card">
+<div class="search-box">
+<label for="blog-search">filter posts</label>
+<div class="search-row">
+<input type="search" id="blog-search" data-search-input placeholder="try: pink, cachyos, forgejo…" autocomplete="off" />
+<button type="button" id="blog-search-clear" hidden>clear</button>
+</div>
+<p class="search-count" id="blog-search-count" aria-live="polite"></p>
+</div>
+<p class="center small" id="blog-no-results" hidden>no posts match that — try fewer words uwu</p>
+<div class="card post-card" data-search="cachyos reinstall self-hosted forgejo copyparty bluesky pds pink rebuild">
 <p class="when">december 13, 2026</p>
 <h3><a href="/blog/nuked-everything-rebuilt-pink">i nuked everything and rebuilt it pink</a></h3>
 <p>my cachyos install stopped booting, so i reinstalled, nuked my whole self-hosted stack, and only rebuilt the stuff i actually wanted. pink, obviously.</p>
 <p><a href="/blog/nuked-everything-rebuilt-pink">read more →</a></p>
 </div>
-<div class="card">
+<div class="card post-card" data-search="first post static html blog platform self-hosting">
 <p class="when">december 13, 2026</p>
 <h3><a href="/blog/hello-world">hello world, i have a blog now</a></h3>
 <p>first post! why this blog is just static html on my own site instead of some big platform, and what i might write about.</p>
@@ -63,8 +75,9 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 </main>
 <footer>
 <p>🐱 the portal cat approves</p>
-<p class="small"><a href="/">home</a> · <a href="/blog">blog</a> · <a href="/guestbook">guestbook</a> · <a href="/now">now</a> · © 2026 Micah Gentry</p>
+<p class="small"><a href="/">home</a> · <a href="/blog">blog</a> · <a href="/guestbook">guestbook</a> · <a href="/now">now</a> · <a href="/search">search</a> · © 2026 Micah Gentry</p>
 </footer>
 </div>
+<script src="/assets/js/features.js" defer></script>
 </body>
 </html>

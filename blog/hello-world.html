@@ -37,6 +37,8 @@ blockquote{border-left:3px dashed #c06a8d;margin:16px 0;padding:2px 16px;color:#
 hr{border:0;border-top:2px dashed #e8b7cb;margin:26px 0}
 footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-top:20px}
 </style>
+<link rel="stylesheet" href="/assets/css/features.css" />
+<script>try{var t=localStorage.getItem('micah-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
@@ -44,6 +46,8 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <p class="when">december 13, 2026</p>
 <h1>hello world, i have a <span class="pink">blog</span> now</h1>
 <p class="small">(˶ᵔᵕᵔ˶) first post!!</p>
+<p class="reading-time"></p>
+<p class="copy-row"><button class="btn" type="button" data-copy-url data-copy-status="copy-link-status">🔗 copy link to this post</button><span class="copy-status" id="copy-link-status" aria-live="polite"></span></p>
 </header>
 <main class="panel">
 <p>so i have a blog now. it's not wordpress, it's not ghost, it's not some platform that can randomly delete my stuff — it's just static html files sitting in the same repo as the rest of this site. self-hosting will always be better because nobody can randomly delete your stuff, and that goes for blog posts too.</p>
@@ -54,8 +58,9 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 </main>
 <footer>
 <p>🐱 the portal cat approves</p>
-<p class="small"><a href="/">home</a> · <a href="/blog">blog</a> · <a href="/guestbook">guestbook</a> · <a href="/now">now</a> · © 2026 Micah Gentry</p>
+<p class="small"><a href="/">home</a> · <a href="/blog">blog</a> · <a href="/guestbook">guestbook</a> · <a href="/now">now</a> · <a href="/search">search</a> · © 2026 Micah Gentry</p>
 </footer>
 </div>
+<script src="/assets/js/features.js" defer></script>
 </body>
 </html>
