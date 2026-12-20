@@ -8,6 +8,7 @@
 <title>Micah Gentry | Developer &amp; Sysadmin</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=pink1" />
 <link rel="alternate" type="application/rss+xml" title="Micah's blog" href="/feed.xml" />
+<link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#f9dbe7" />
 <meta property="og:title" content="Micah Gentry | Developer &amp; Sysadmin" />
 <meta property="og:description" content="Micah Gentry - Developer, Sysadmin, and Builder. Portfolio, projects, and homelab showcase." />
@@ -74,13 +75,15 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 @media(max-width:900px){.grid{grid-template-columns:1fr}.panel{padding:22px 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="/assets/css/features.css" />
+<script>try{var t=localStorage.getItem('micah-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
 <div class="wrap">
 <header class="panel">
 <nav aria-label="Main">
-<a href="#about">about</a><a href="#updates">updates</a><a href="#projects">projects</a><a href="#homelab">homelab</a><a href="#selfhosted">self-hosted</a><a href="#music">music</a><a href="#connect">connect</a><a href="/blog">blog</a><a href="/guestbook">guestbook</a><a href="/now">now</a>
+<a href="#about">about</a><a href="#updates">updates</a><a href="#projects">projects</a><a href="#homelab">homelab</a><a href="#selfhosted">self-hosted</a><a href="#music">music</a><a href="#connect">connect</a><a href="/blog">blog</a><a href="/guestbook">guestbook</a><a href="/now">now</a><a href="/search">search</a>
 </nav>
 <h1>Micah's <span class="pink">website</span></h1>
 <p class="tagline">dev // sysadmin // builder<br>Tinkering with backend architecture, self-hosting unreasonable amounts of data, and building games when I'm not fighting system configs.</p>
@@ -148,6 +151,7 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <hr>
 <section id="updates">
 <h2>updates</h2>
+<div class="update"><p class="when">dec 19, 2026</p><p>new site features uwu — a dark-pink theme toggle (top of every page, remembers your choice), <a href="/search">site search</a>, blog post filtering, reading progress on posts, and copy-link buttons. still zero tracking, still just static files.</p></div>
 <div class="update"><p class="when">dec 13, 2026</p><p>added a <a href="/blog">blog</a> — just static html in this repo, no platform, no database. first post is up.</p></div>
 <div class="update"><p class="when">dec 13, 2026</p><p>nuked the old self-hosted stack in a cachyos reinstall — clean slate. the self-hosted things now are my <a href="https://files.micahgen2.com/">copyparty file server</a> (login required) and a freshly rebuilt <a href="https://git.micahgen2.com/">forgejo instance</a>, riced pink to match this site and mirroring all my github repos. also added a live spotify now-playing widget to the sidebar, so you can see what i'm listening to.</p></div>
 <div class="update"><p class="when">dec 12, 2026</p><p>restyled the whole site pink, qwq.sh-style. dark desktop era is over, pixel fonts and checkerboard era is now. also added a <a href="/guestbook">guestbook</a> and a <a href="/now">/now page</a> — go sign the guestbook.</p></div>
@@ -282,7 +286,7 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <footer>
 <p>🐱 the portal cat approves</p>
 <p>© <span id="year">2026</span> Micah Gentry. Open source under the <a href="LICENSE">MIT License</a> — <a href="https://github.com/micahgen2/micahgen2.github.io" target="_blank" rel="noopener noreferrer">view source</a>.</p>
-<p class="small"><a href="/blog">blog</a> · <a href="/guestbook">guestbook</a> · <a href="/now">now</a> · <a href="#updates">updates</a></p>
+<p class="small"><a href="/blog">blog</a> · <a href="/guestbook">guestbook</a> · <a href="/now">now</a> · <a href="/search">search</a> · <a href="#updates">updates</a></p>
 <p class="small">Last updated December 2026. · Local time <span id="local-time">--:--:--</span></p>
 </footer>
 </div>
@@ -348,5 +352,6 @@ setInterval(renderProgress,1000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)poll();});
 })();
 </script>
+<script src="/assets/js/features.js" defer></script>
 </body>
 </html>
