@@ -6,12 +6,18 @@
 <meta name="description" content="First post on Micah's blog — why it's static HTML on my own site, and what I might write about." />
 <title>hello world, i have a blog now — Micah's blog</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=pink1" />
+<link rel="canonical" href="https://micahgen2.com/blog/hello-world" />
 <meta name="theme-color" content="#f9dbe7" />
 <meta property="og:title" content="hello world, i have a blog now" />
 <meta property="og:description" content="First post! Why this blog is just static HTML on my own site instead of some big platform." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://micahgen2.com/blog/hello-world" />
 <meta property="og:image" content="https://micahgen2.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Micah Gentry — dev // sysadmin // builder" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://micahgen2.com/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&amp;family=Pixelify+Sans:wght@500;700&amp;display=swap" rel="stylesheet" />
@@ -42,6 +48,7 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 </head>
 <body>
 <div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
 <header class="panel">
 <p class="when">december 13, 2026</p>
 <h1>hello world, i have a <span class="pink">blog</span> now</h1>
@@ -49,7 +56,7 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <p class="reading-time"></p>
 <p class="copy-row"><button class="btn" type="button" data-copy-url data-copy-status="copy-link-status">🔗 copy link to this post</button><span class="copy-status" id="copy-link-status" aria-live="polite"></span></p>
 </header>
-<main class="panel">
+<main class="panel" id="main" tabindex="-1">
 <p>so i have a blog now. it's not wordpress, it's not ghost, it's not some platform that can randomly delete my stuff — it's just static html files sitting in the same repo as the rest of this site. self-hosting will always be better because nobody can randomly delete your stuff, and that goes for blog posts too.</p>
 <p>posts here will probably be about whatever i'm building or self-hosting at the time: the rec room revival backend, my forgejo and copyparty setup, cachyos adventures, and random things i learn along the way. no schedule, no algorithm to please, just writing when i feel like it.</p>
 <p>if you found this, hi. go sign the <a href="/guestbook">guestbook</a> so i know you were here.</p>

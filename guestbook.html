@@ -6,7 +6,18 @@
 <meta name="description" content="Sign Micah's guestbook." />
 <title>guestbook — Micah's website</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=pink1" />
+<link rel="canonical" href="https://micahgen2.com/guestbook" />
 <meta name="theme-color" content="#f9dbe7" />
+<meta property="og:title" content="guestbook — Micah's website" />
+<meta property="og:description" content="Sign Micah's guestbook — signatures live as GitHub issues." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://micahgen2.com/guestbook" />
+<meta property="og:image" content="https://micahgen2.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Micah Gentry — dev // sysadmin // builder" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://micahgen2.com/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&amp;family=Pixelify+Sans:wght@500;700&amp;display=swap" rel="stylesheet" />
@@ -34,6 +45,7 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 </head>
 <body>
 <div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
 <header class="panel">
 <h1>guest<span class="pink">book</span></h1>
 <p>( =①ω①=) ✧･ﾟ: *✧･ﾟ:*</p>
@@ -41,7 +53,7 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <p><a class="btn" href="https://github.com/micahgen2/micahgen2.github.io/issues/new?title=guestbook%3A%20your%20name&amp;body=hi%20micah%21%0A%0Awrite%20your%20message%20here.%20your%20site%20%28optional%29%3A%20">✍️ sign the guestbook</a></p>
 <p class="small">signing opens a github issue on this site's repo, so you need a github account. keep the title starting with <code>guestbook:</code> so it shows up here. i moderate by closing anything spammy or gross.</p>
 </header>
-<main class="panel">
+<main class="panel" id="main" tabindex="-1">
 <h2>signatures</h2>
 <div id="entries"><p class="center small">loading signatures…</p></div>
 </main>

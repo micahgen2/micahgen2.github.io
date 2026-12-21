@@ -242,16 +242,23 @@
     render();
   })();
 
-  /* ---- "/" focuses search, like every good site ---- */
+  /* ---- "/" focuses search, Esc clears it, like every good site ---- */
   document.addEventListener('keydown', function (e) {
-    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
     var target = e.target;
     var tag = target && target.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (target && target.isContentEditable)) return;
+    var inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (target && target.isContentEditable);
+    if (e.key === 'Escape' && target && target.hasAttribute && target.hasAttribute('data-search-input') && target.value) {
+      target.value = '';
+      target.dispatchEvent(new Event('input', { bubbles: true }));
+      return;
+    }
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || inField) return;
     var input = document.querySelector('[data-search-input]');
+    e.preventDefault();
     if (input) {
-      e.preventDefault();
       input.focus();
+    } else if (window.location.pathname !== '/search') {
+      window.location.href = '/search';
     }
   });
 })();
