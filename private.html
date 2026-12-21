@@ -39,6 +39,16 @@ h2{font-size:28px;text-align:center;margin:8px 0 14px}h3{font-size:20px;margin:0
 .small{font-size:13px}.center{text-align:center}.label{color:#c06a8d;text-transform:uppercase;letter-spacing:1px;font-size:12px}
 hr{border:0;border-top:2px dashed #e8b7cb;margin:26px 0}
 footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-top:20px}
+.notes-text{display:block;width:100%;min-height:260px;resize:vertical;background:#fff1f6;color:#61364a;border:2px solid #61364a;box-shadow:3px 3px 0 #d9a9bd;padding:12px 14px;font:inherit;font-size:15px;line-height:1.7}
+.notes-text::placeholder{color:#a06a82}
+.notes-text:disabled{opacity:.6}
+.notes-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 0}
+button.btn{font:inherit;cursor:pointer}
+button.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.notes-status{font-size:13px;color:#c06a8d;margin:10px 0 0;min-height:1.8em}
+html[data-theme="dark"] .notes-text{background:#46263a;color:#ffeef6;border-color:#f0b9d2;box-shadow:3px 3px 0 #170a12}
+html[data-theme="dark"] .notes-text::placeholder{color:#d9a9bd}
+html[data-theme="dark"] .notes-status{color:#ffb7d1}
 
 </style>
 <link rel="stylesheet" href="/assets/css/features.css" />
@@ -50,13 +60,23 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <header class="panel">
 <h1>micah's <span class="pink">private</span> corner uwu</h1>
 <p>( =①ω①=) you made it past the bouncer</p>
-<p class="small">cloudflare access checked your github login at the door, so this page is just for me. no secrets live here though — the repo is public, so this is a cozy starting point, not a vault.</p>
+<p class="small">cloudflare access checked your login at the door, so this page is just for me. the page code is public like the rest of the site, but the notes below live in cloudflare kv and are only served after access login — they never touch the repo uwu</p>
 </header>
 <main class="panel" id="main" tabindex="-1">
+<h2>private notes</h2>
+<p class="small">important things go here. stored in cloudflare kv, fetched only after access login, never in the public repo. kv is eventually consistent, so a save may take a moment to show up on another device. last save wins, so don't edit in two tabs at once hehe</p>
+<label class="label" for="notes-text">notes to self</label>
+<textarea class="notes-text" id="notes-text" placeholder="loading your notes uwu…" disabled></textarea>
+<div class="notes-actions">
+<button class="btn" id="notes-save" type="button" disabled>save notes</button>
+<button class="btn" id="notes-reload" type="button" disabled>reload</button>
+<span class="small" id="notes-count"></span>
+</div>
+<p class="notes-status" id="notes-status" role="status" aria-live="polite">loading…</p>
+<hr>
 <h2>future private tools</h2>
 <div class="card"><p class="label">placeholder</p><h3>dashboard</h3><p>a little home base for links and status cards could go here someday.</p></div>
 <div class="card"><p class="label">placeholder</p><h3>experiments</h3><p>half-finished ideas and test pages that aren't ready for the public site yet.</p></div>
-<div class="card"><p class="label">placeholder</p><h3>notes to self</h3><p>reminders and scratch space, as long as nothing actually secret gets written down.</p></div>
 <hr>
 <p class="center"><a class="btn" href="/">← back home</a> <a class="btn" href="/now">now</a> <a class="btn" href="/guestbook">guestbook</a></p>
 </main>
@@ -65,6 +85,112 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <p class="small"><a href="/">home</a> · <a href="/guestbook">guestbook</a> · <a href="/now">now</a> · © 2026 Micah Gentry</p>
 </footer>
 </div>
+<script>
+(function () {
+  'use strict';
+  var API = '/private/api/notes';
+  var text = document.getElementById('notes-text');
+  var saveBtn = document.getElementById('notes-save');
+  var reloadBtn = document.getElementById('notes-reload');
+  var status = document.getElementById('notes-status');
+  var count = document.getElementById('notes-count');
+  if (!text || !saveBtn || !reloadBtn || !status) return;
+
+  var savedValue = null; // last value known to be in KV
+  var busy = false;
+
+  function setStatus(msg) { status.textContent = msg; }
+  function syncCount() {
+    if (count) count.textContent = text.value.length + ' characters';
+  }
+  function isDirty() { return savedValue !== null && text.value !== savedValue; }
+  function syncButtons() {
+    var ready = savedValue !== null && !busy;
+    text.disabled = !ready;
+    saveBtn.disabled = !ready || !isDirty();
+    reloadBtn.disabled = !ready;
+    syncCount();
+  }
+  function describeError(res) {
+    if (res.status === 401 || res.status === 403) {
+      return 'access said no — your login may have expired, refresh the page to sign in again';
+    }
+    if (res.status === 503) {
+      return 'notes storage is not set up yet (kv binding or access config missing in the dashboard)';
+    }
+    if (res.status === 413) return 'that note is too big, 100 kb max uwu';
+    return 'something went wrong (' + res.status + '), your text is still in the box';
+  }
+  function load() {
+    busy = true;
+    setStatus('loading…');
+    syncButtons();
+    fetch(API, { credentials: 'same-origin', headers: { accept: 'application/json' } })
+      .then(function (res) {
+        if (!res.ok) throw res;
+        return res.json();
+      })
+      .then(function (data) {
+        savedValue = typeof data.notes === 'string' ? data.notes : '';
+        text.value = savedValue;
+        text.placeholder = 'write the important things here uwu';
+        setStatus(data.updatedAt
+          ? 'loaded, last saved ' + new Date(data.updatedAt).toLocaleString()
+          : 'loaded, nothing saved yet — this box is yours :3');
+      })
+      .catch(function (err) {
+        savedValue = null;
+        text.placeholder = 'could not load notes';
+        setStatus(err && err.status ? describeError(err) : 'could not reach the notes api, check your connection and reload');
+      })
+      .then(function () { busy = false; syncButtons(); });
+  }
+  function save() {
+    if (busy || !isDirty()) return;
+    busy = true;
+    setStatus('saving…');
+    syncButtons();
+    var value = text.value;
+    fetch(API, {
+      method: 'PUT',
+      credentials: 'same-origin',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ notes: value })
+    })
+      .then(function (res) {
+        if (!res.ok) throw res;
+        return res.json();
+      })
+      .then(function (data) {
+        savedValue = value;
+        setStatus('saved uwu — may take a moment to appear on another device' +
+          (data.updatedAt ? ' (' + new Date(data.updatedAt).toLocaleTimeString() + ')' : ''));
+      })
+      .catch(function (err) {
+        setStatus(err && err.status ? describeError(err) : 'save failed, check your connection — your text is still in the box');
+      })
+      .then(function () { busy = false; syncButtons(); });
+  }
+
+  text.addEventListener('input', syncButtons);
+  saveBtn.addEventListener('click', save);
+  reloadBtn.addEventListener('click', function () {
+    if (isDirty() && !window.confirm('you have unsaved changes — reload and lose them?')) return;
+    load();
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
+      e.preventDefault();
+      save();
+    }
+  });
+  window.addEventListener('beforeunload', function (e) {
+    if (isDirty()) e.preventDefault();
+  });
+
+  load();
+})();
+</script>
 <script src="/assets/js/features.js" defer></script>
 </body>
 </html>
