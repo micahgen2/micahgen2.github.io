@@ -6,7 +6,18 @@
 <meta name="description" content="What Micah is building, learning, and listening to right now." />
 <title>now — Micah's website</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=pink1" />
+<link rel="canonical" href="https://micahgen2.com/now" />
 <meta name="theme-color" content="#f9dbe7" />
+<meta property="og:title" content="now — Micah's website" />
+<meta property="og:description" content="What Micah is building, learning, and listening to right now." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://micahgen2.com/now" />
+<meta property="og:image" content="https://micahgen2.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Micah Gentry — dev // sysadmin // builder" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://micahgen2.com/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&amp;family=Pixelify+Sans:wght@500;700&amp;display=swap" rel="stylesheet" />
@@ -34,12 +45,13 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 </head>
 <body>
 <div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
 <header class="panel">
 <h1>now</h1>
 <p>what i'm up to right now, as of <strong>december 13, 2026</strong>.</p>
 <p class="small">( =①ω①=) this page changes whenever my current obsessions do</p>
 </header>
-<main class="panel">
+<main class="panel" id="main" tabindex="-1">
 <h2>building</h2>
 <div class="card"><h3>rec room revival backend</h3><p>still the big one — a from-scratch server for rec room, reverse-engineered from the game itself, replacing photon.</p></div>
 <div class="card"><h3>clean slate self-hosting</h3><p>my cachyos install stopped booting, so i reinstalled and nuked the old stack instead of rebuilding it. the self-hosted things now are <a href="https://files.micahgen2.com/">copyparty at files.micahgen2.com</a> — my own file server, login required — and <a href="https://git.micahgen2.com/">forgejo at git.micahgen2.com</a>, rebuilt and riced pink to match this site, mirroring all my github repos with public browsing.</p></div>

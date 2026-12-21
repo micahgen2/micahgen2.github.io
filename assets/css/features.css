@@ -3,6 +3,35 @@
 
 header.panel { position: relative; }
 
+/* skip link: hidden until keyboard focus, on every page */
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip:focus {
+  left: 12px;
+  top: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  background: #fff1f6;
+  color: #61364a;
+  border: 2px solid #61364a;
+  padding: 8px 12px;
+  z-index: 40;
+}
+main:focus { outline: none; }
+::selection { background: #f3b8d0; color: #61364a; }
+html[data-theme="dark"] ::selection { background: #7a4462; color: #ffeef6; }
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px dashed #c06a8d;
+  outline-offset: 3px;
+}
+
 .theme-toggle {
   position: absolute;
   top: 10px;
@@ -168,8 +197,10 @@ html[data-theme="dark"] .skip:focus { background: #46263a; color: #ffeef6; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .to-top { transition: none; }
-  .theme-toggle:hover { transform: none; }
+  .theme-toggle:hover, .btn:hover { transform: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
 @media print {
@@ -177,5 +208,5 @@ html[data-theme="dark"] .skip:focus { background: #46263a; color: #ffeef6; }
   .panel, .card { background: #ffffff !important; color: #000000 !important; border-color: #000000; box-shadow: none; }
   header.panel { background: #ffffff !important; }
   a { color: #000000 !important; }
-  nav, .theme-toggle, .to-top, .reading-progress, .search-box, .copy-row, iframe { display: none !important; }
+  nav, .theme-toggle, .to-top, .reading-progress, .search-box, .copy-row, .skip, iframe { display: none !important; }
 }

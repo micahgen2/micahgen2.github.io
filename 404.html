@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
 <meta name="description" content="This page doesn't exist on micahgen2.com." />
 <title>404 — Not Found | Micah Gentry</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=pink1" />
@@ -34,11 +35,12 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 </head>
 <body>
 <div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
 <header class="panel">
 <h1>404 <span class="pink">:(</span></h1>
 <p>( =①ω①=) ✧･ﾟ: *✧･ﾟ:*</p>
 </header>
-<main class="panel center">
+<main class="panel center" id="main" tabindex="-1">
 <p><strong>micah@homelab:~$</strong> cd <span id="missing-path">/unknown</span></p>
 <p class="small">bash: cd: <span id="missing-path-2">/unknown</span>: No such file or directory</p>
 <p>this page doesn't exist. it may have been moved, renamed, or never existed in the first place — like a clean arch install, it is not coming back.</p>

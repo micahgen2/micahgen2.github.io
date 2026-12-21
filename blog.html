@@ -7,12 +7,18 @@
 <title>blog — Micah's website</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=pink1" />
 <link rel="alternate" type="application/rss+xml" title="Micah's blog" href="/feed.xml" />
+<link rel="canonical" href="https://micahgen2.com/blog" />
 <meta name="theme-color" content="#f9dbe7" />
 <meta property="og:title" content="blog — Micah's website" />
 <meta property="og:description" content="Notes on self-hosting, building things, and whatever else is on my mind." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://micahgen2.com/blog" />
 <meta property="og:image" content="https://micahgen2.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Micah Gentry — dev // sysadmin // builder" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://micahgen2.com/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&amp;family=Pixelify+Sans:wght@500;700&amp;display=swap" rel="stylesheet" />
@@ -41,6 +47,7 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 </head>
 <body>
 <div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
 <header class="panel">
 <h1><span class="pink">blog</span></h1>
 <p>notes on self-hosting, building things, and whatever else is on my mind.</p>
@@ -48,7 +55,7 @@ footer{text-align:center;border-top:2px dashed #e8b7cb;margin-top:28px;padding-t
 <p class="small"><a href="/feed.xml">rss feed</a> — subscribe with any feed reader, no platform needed</p>
 <p class="copy-row"><button class="btn" type="button" data-copy-text="https://micahgen2.com/feed.xml" data-copy-status="rss-copy-status">copy rss url</button><span class="copy-status" id="rss-copy-status" aria-live="polite"></span></p>
 </header>
-<main class="panel">
+<main class="panel" id="main" tabindex="-1">
 <h2>posts</h2>
 <div class="search-box">
 <label for="blog-search">filter posts</label>
