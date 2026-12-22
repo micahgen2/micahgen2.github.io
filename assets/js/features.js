@@ -1,7 +1,3 @@
-/* Shared site features: dark-pink theme toggle, back-to-top, reading
-   progress + reading time on blog posts, copy buttons, blog filter,
-   and the /search page. No dependencies, no tracking, textContent only
-   for anything dynamic so nothing here can inject markup. */
 (function () {
   'use strict';
 
